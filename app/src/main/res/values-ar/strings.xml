@@ -125,7 +125,6 @@
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="label_dynamic_color">الألوان الديناميكية Material You</string>
-    <section_cloud_sync>مزامنة السحابة لأجهزة متعددة</section_cloud_sync>
     <string name="section_cloud_sync">مزامنة السحابة لأجهزة متعددة</string>
     <string name="btn_google_sign_in">تسجيل الدخول بواسطة Google</string>
     <string name="btn_sign_out">تسجيل الخروج</string>

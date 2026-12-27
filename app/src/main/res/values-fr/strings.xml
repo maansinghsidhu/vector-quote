@@ -3,7 +3,7 @@
     <string name="app_name">VectorQuote</string>
     <string name="widget_title">Dernier devis vectoriel</string>
     <string name="widget_description">Affiche votre devis de fabrication DXF ou SVG le plus récent et le temps de cycle machine.</string>
-    <string name="widget_open_canvas">Ouvrir l'atelier CAD</string>
+    <string name="widget_open_canvas">Ouvrir l\'atelier CAD</string>
     <string name="shortcut_import_short">Importer DXF</string>
     <string name="shortcut_import_long">Importer un fichier DXF ou SVG</string>
     <string name="shortcut_ai_short">Croquis IA</string>
@@ -12,9 +12,9 @@
     <string name="cd_import_vector">Importer DXF ou SVG</string>
     <string name="cd_ai_sketch">Devis de croquis par plan IA</string>
     <string name="cd_saved_quotes">Historique des devis enregistrés</string>
-    <string name="cd_settings">Paramètres de l'atelier</string>
-    <string name="cd_fit_canvas">Ajuster la géométrie à l'écran</string>
-    <string name="cd_expand_estimator">Basculer la feuille d'estimation</string>
+    <string name="cd_settings">Paramètres de l\'atelier</string>
+    <string name="cd_fit_canvas">Ajuster la géométrie à l\'écran</string>
+    <string name="cd_expand_estimator">Basculer la feuille d\'estimation</string>
     <string name="cd_cad_canvas">Canevas CAD vectoriel interactif avec panoramique et zoom</string>
     <string name="cd_close_sheet">Fermer</string>
     <string name="cd_delete_quote">Supprimer le devis</string>
@@ -49,7 +49,7 @@
 
     <string name="section_vector_health">Intégrité du contour &amp; Kerf</string>
     <string name="section_layers">Calques vectoriels</string>
-    <string name="section_quick_samples">Pièces d'échantillon d'atelier</string>
+    <string name="section_quick_samples">Pièces d\'échantillon d\'atelier</string>
     <string name="label_kerf_comp">Compensation de largeur de kerf</string>
     <string name="label_kerf_value">Tolérance de kerf : %1$.2f mm</string>
     <string name="label_open_loops_ok">Tous les contours de coupe sont fermés</string>
@@ -65,7 +65,7 @@
     <string name="label_cut_feed">Avance de coupe (mm/min)</string>
     <string name="label_acceleration">Accélération (mm/s²)</string>
     <string name="label_pierce_delay">Délai de perçage (s)</string>
-    <string name="label_shop_rate">Taux horaire de l'atelier ($/h)</string>
+    <string name="label_shop_rate">Taux horaire de l\'atelier ($/h)</string>
     <string name="label_time_cut">Mouvement de coupe</string>
     <string name="label_time_engrave">Gravure</string>
     <string name="label_time_drill">Cycles de perçage</string>
@@ -103,23 +103,23 @@
     <string name="label_rfq_notes">Dimensions RFQ ou notes de matière</string>
     <string name="hint_rfq_notes">ex. Support alu 6061 180x120mm, 6 trous M6</string>
     <string name="btn_analyze_sketch">Analyser le plan</string>
-    <string name="btn_apply_ai_quote">Appliquer à l'estimateur</string>
+    <string name="btn_apply_ai_quote">Appliquer à l\'estimateur</string>
     <string name="ai_offline_badge">Estimation hors ligne</string>
     <string name="ai_live_badge">Gemini 2.5 Flash en direct</string>
 
     <string name="sheet_history_title">Devis enregistrés</string>
     <string name="history_empty_title">Aucun devis enregistré</string>
     <string name="history_empty_body">Inspectez un fichier DXF ou SVG et appuyez sur Enregistrer le devis pour stocker les marges.</string>
-    <string name="analytics_pro_title">Analyse des marges de l'atelier</string>
+    <string name="analytics_pro_title">Analyse des marges de l\'atelier</string>
     <string name="analytics_summary">%1$d devis · Marge moy. %2$.1f%% · Total $%3$.2f</string>
     <string name="confirm_delete_title">Supprimer le devis enregistré ?</string>
-    <string name="confirm_delete_body">Retirer %1$s de l'historique des devis locaux ?</string>
+    <string name="confirm_delete_body">Retirer %1$s de l\'historique des devis locaux ?</string>
     <string name="btn_confirm_delete">Supprimer</string>
     <string name="btn_cancel">Annuler</string>
 
-    <string name="sheet_settings_title">Paramètres de l'atelier &amp; Sync</string>
-    <string name="label_shop_name">Nom de l'atelier / entreprise</string>
-    <string name="label_default_units">Unités d'affichage</string>
+    <string name="sheet_settings_title">Paramètres de l\'atelier &amp; Sync</string>
+    <string name="label_shop_name">Nom de l\'atelier / entreprise</string>
+    <string name="label_default_units">Unités d\'affichage</string>
     <string name="label_theme_mode">Apparence</string>
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>
@@ -141,15 +141,15 @@
     <string name="paywall_subtitle">Pack de devis commercial, analyseur de plans Gemini 2.5 Flash, imbrication &amp; cloud.</string>
     <string name="paywall_plan_monthly">Pro mensuel</string>
     <string name="paywall_plan_yearly">Pro annuel</string>
-    <string name="paywall_plan_lifetime">Licence d'atelier à vie</string>
+    <string name="paywall_plan_lifetime">Licence d\'atelier à vie</string>
     <string name="paywall_best_value">MEILLEURE VALEUR</string>
     <string name="paywall_pending">Achat en attente de confirmation par le store…</string>
     <string name="btn_restore_purchases">Restaurer les achats</string>
-    <string name="btn_unlock_plan">Sélectionner l'offre</string>
+    <string name="btn_unlock_plan">Sélectionner l\'offre</string>
 
-    <string name="msg_quote_saved">%1$s enregistré dans l'historique de l'atelier</string>
+    <string name="msg_quote_saved">%1$s enregistré dans l\'historique de l\'atelier</string>
     <string name="msg_pdf_generated">Devis PDF généré : %1$s</string>
     <string name="msg_dxf_cleaned">DXF nettoyé exporté : %1$s</string>
     <string name="msg_file_too_large">Le fichier dépasse la limite de sécurité de 5 Mo</string>
-    <string name="msg_parse_error">Impossible d'analyser les entités vectorielles du fichier</string>
+    <string name="msg_parse_error">Impossible d\'analyser les entités vectorielles du fichier</string>
 </resources>
