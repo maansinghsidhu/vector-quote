@@ -37,7 +37,7 @@ class BlueprintAiAndBillingTest {
     fun billingManagerSupportsDebugPreviewAndProductIds() = runBlocking {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val prefs = ShopPreferencesRepository(app)
-        prefs.setDebugPreview(false)
+        prefs.setDebugProPreview(false)
         val billing = PlayBillingManager(app, prefs)
 
         assertEquals("vectorquote_pro_monthly", ProPlanId.MONTHLY.productId)

@@ -25,7 +25,7 @@ class VectorWorkbenchUiTest {
     @Before
     fun resetPrefs() = runBlocking {
         val app = ApplicationProvider.getApplicationContext<Application>()
-        ShopPreferencesRepository(app).setDebugPreview(false)
+        ShopPreferencesRepository(app).setDebugProPreview(false)
     }
 
     @Test

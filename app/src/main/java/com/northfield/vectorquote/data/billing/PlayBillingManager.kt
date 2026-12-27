@@ -94,7 +94,7 @@ class PlayBillingManager(
 
     fun setDebugPreviewPro(enabled: Boolean) {
         scope.launch {
-            prefsRepo.setDebugPreview(enabled)
+            prefsRepo.setDebugProPreview(enabled)
         }
     }
 
