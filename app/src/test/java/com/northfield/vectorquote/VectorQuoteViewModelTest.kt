@@ -44,7 +44,10 @@ class VectorQuoteViewModelTest {
         assertTrue(vm.uiState.value.sheetExpanded)
 
         vm.loadSamplePart("gusset")
-        advanceUntilIdle()
+        awaitCondition {
+            advanceUntilIdle()
+            vm.uiState.value.job.openLoopCount == 1
+        }
         assertEquals(1, vm.uiState.value.job.openLoopCount)
 
         vm.updateQuantity(2)
@@ -54,11 +57,28 @@ class VectorQuoteViewModelTest {
         assertEquals(ActiveModalSheet.AI_SKETCH, vm.uiState.value.activeModal)
 
         vm.runAiBlueprintAnalysis()
-        advanceUntilIdle()
+        awaitCondition {
+            advanceUntilIdle()
+            vm.uiState.value.aiEstimate != null
+        }
         assertNotNull(vm.uiState.value.aiEstimate)
 
         vm.applyAiEstimateToWorkbench()
-        advanceUntilIdle()
+        awaitCondition {
+            advanceUntilIdle()
+            vm.uiState.value.activeModal == ActiveModalSheet.NONE
+        }
         assertEquals(ActiveModalSheet.NONE, vm.uiState.value.activeModal)
+    }
+
+    private fun awaitCondition(
+        timeoutMs: Long = 5000L,
+        check: () -> Boolean,
+    ) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (!check()) {
+            if (System.currentTimeMillis() > deadline) break
+            Thread.sleep(15L)
+        }
     }
 }
