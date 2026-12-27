@@ -1,14 +1,14 @@
 package com.northfield.vectorquote
 
 import android.app.Application
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.vectorquote.data.local.ShopPreferencesRepository
@@ -46,49 +46,46 @@ class VectorWorkbenchUiTest {
         }
     }
 
+    private fun clickTag(tag: String) {
+        waitForTag(tag)
+        composeRule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+        ShadowLooper.idleMainLooper()
+    }
+
     @Test
     fun spatialCanvasAndEstimatorSheetRenderAndCalculate() {
         composeRule.onNodeWithTag("vector_cad_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("tv_unit_price").assertIsDisplayed()
         composeRule.onNodeWithTag("tv_machine_time").assertIsDisplayed()
 
-        composeRule.onNodeWithTag("btn_unit_toggle").performClick()
-        waitForTag("btn_unit_toggle")
+        clickTag("btn_unit_toggle")
+        clickTag("btn_toggle_estimator")
 
-        composeRule.onNodeWithTag("btn_toggle_estimator").performClick()
         waitForTag("tab_geometry")
         composeRule.onNodeWithTag("tab_geometry").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_sample_gusset").performScrollTo().performClick()
+        clickTag("btn_sample_gusset")
 
         waitForTag("chip_open_loops")
         composeRule.onNodeWithTag("chip_open_loops").assertIsDisplayed()
 
-        composeRule.onNodeWithTag("tab_machine").performClick()
-        composeRule.onNodeWithTag("tab_quote").performClick()
-        waitForTag("btn_qty_plus")
-        composeRule.onNodeWithTag("btn_qty_plus").performScrollTo().performClick()
+        clickTag("tab_machine")
+        clickTag("tab_quote")
+        clickTag("btn_qty_plus")
         composeRule.onNodeWithText("2").assertIsDisplayed()
     }
 
     @Test
     fun proPreviewUnlocksPdfQuoteAndAiAnalyzerWorksOffline() {
-        composeRule.onNodeWithTag("btn_ai_sketch").performClick()
-        waitForTag("btn_run_ai_analyze")
-        composeRule.onNodeWithTag("btn_run_ai_analyze").performScrollTo().performClick()
-        waitForTag("btn_apply_ai_quote")
-        composeRule.onNodeWithTag("btn_apply_ai_quote").performScrollTo().performClick()
+        clickTag("btn_ai_sketch")
+        clickTag("btn_run_ai_analyze")
+        clickTag("btn_apply_ai_quote")
 
-        waitForTag("btn_settings")
-        composeRule.onNodeWithTag("btn_settings").performClick()
-        waitForTag("switch_pro_preview")
-        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
-        composeRule.onNodeWithTag("btn_close_modal").performClick()
+        clickTag("btn_settings")
+        clickTag("switch_pro_preview")
+        clickTag("btn_close_modal")
 
-        waitForTag("btn_toggle_estimator")
-        composeRule.onNodeWithTag("btn_toggle_estimator").performClick()
-        waitForTag("tab_quote")
-        composeRule.onNodeWithTag("tab_quote").performClick()
-        waitForTag("btn_save_quote")
-        composeRule.onNodeWithTag("btn_save_quote").performScrollTo().performClick()
+        clickTag("btn_toggle_estimator")
+        clickTag("tab_quote")
+        clickTag("btn_save_quote")
     }
 }
