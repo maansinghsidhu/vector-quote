@@ -258,7 +258,7 @@ object DxfParser {
             val v1 = spec.vertices[i]
             val v2 = spec.vertices[(i + 1) % spec.vertices.size]
             if (abs(v1.bulge) > 1e-4) {
-                id = emitBulgeArc(v1, v2.point, spec, layerType, id, out)
+                id = emitBulgeArc(v1, v2.point, spec, id, out)
             } else {
                 val len = v1.point.distanceTo(v2.point)
                 if (len > 1e-4) {
@@ -273,10 +273,10 @@ object DxfParser {
         v1: VertexWithBulge,
         p2: Point2D,
         spec: PolyEmitSpec,
-        layerType: VectorLayerType,
         startId: Int,
         out: MutableList<VectorSegment>,
     ): Int {
+        val layerType = ContourAnalyzer.classifyLayerType(spec.layer)
         val p1 = v1.point
         val bulge = v1.bulge
         val chord = p1.distanceTo(p2)

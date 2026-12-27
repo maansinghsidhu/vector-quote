@@ -97,15 +97,20 @@ fun VectorCadCanvas(
         userPan = Offset.Zero
     }
 
-    val traceProgress by rememberInfiniteTransition(label = "toolpath_tracer").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 4500, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "tracer_progress",
-    )
+    val traceProgress = if (animateToolpath) {
+        val infiniteTransition = rememberInfiniteTransition(label = "toolpath_tracer")
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 4500, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "tracer_progress",
+        ).value
+    } else {
+        0f
+    }
 
     Canvas(
         modifier = modifier

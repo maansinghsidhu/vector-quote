@@ -240,7 +240,7 @@ private fun ExpandedEstimatorBody(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(max = 420.dp),
+            .heightIn(max = 320.dp),
     ) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
         TabRow(selectedTabIndex = state.estimatorTab) {

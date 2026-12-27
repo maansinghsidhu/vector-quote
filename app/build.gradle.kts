@@ -44,9 +44,10 @@ android {
                 keyAlias = envAlias
                 keyPassword = envKeyPassword
             } else if (localPropsFile.exists()) {
-                val props = Properties().apply {
-                    localPropsFile.inputStream().use { load(it) }
-                }
+                val props =
+                    Properties().apply {
+                        localPropsFile.inputStream().use { load(it) }
+                    }
                 val sf = props.getProperty("storeFile")
                 if (!sf.isNullOrBlank()) {
                     storeFile = rootProject.file(sf)
