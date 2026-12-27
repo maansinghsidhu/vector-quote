@@ -1,8 +1,6 @@
 package com.northfield.vectorquote.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -94,7 +92,8 @@ fun EstimatorBottomSheet(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .navigationBarsPadding(),
+            .navigationBarsPadding()
+            .animateContentSize(),
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         tonalElevation = 6.dp,
@@ -102,11 +101,7 @@ fun EstimatorBottomSheet(
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             LiveQuoteHeaderBar(state = state, onToggleExpanded = onToggleExpanded)
-            AnimatedVisibility(
-                visible = state.sheetExpanded,
-                enter = expandVertically(),
-                exit = shrinkVertically(),
-            ) {
+            if (state.sheetExpanded) {
                 ExpandedEstimatorBody(
                     state = state,
                     onSelectTab = onSelectTab,

@@ -46,6 +46,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,21 +80,37 @@ fun WorkbenchModalHost(
     state: VectorWorkbenchUiState,
     viewModel: VectorQuoteViewModel,
 ) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     when (state.activeModal) {
         ActiveModalSheet.NONE -> Unit
-        ActiveModalSheet.IMPORT -> ModalBottomSheet(onDismissRequest = viewModel::closeModal) {
+        ActiveModalSheet.IMPORT -> ModalBottomSheet(
+            onDismissRequest = viewModel::closeModal,
+            sheetState = sheetState,
+        ) {
             ImportVectorSheetContent(viewModel = viewModel)
         }
-        ActiveModalSheet.AI_SKETCH -> ModalBottomSheet(onDismissRequest = viewModel::closeModal) {
+        ActiveModalSheet.AI_SKETCH -> ModalBottomSheet(
+            onDismissRequest = viewModel::closeModal,
+            sheetState = sheetState,
+        ) {
             AiSketchSheetContent(state = state, viewModel = viewModel)
         }
-        ActiveModalSheet.HISTORY -> ModalBottomSheet(onDismissRequest = viewModel::closeModal) {
+        ActiveModalSheet.HISTORY -> ModalBottomSheet(
+            onDismissRequest = viewModel::closeModal,
+            sheetState = sheetState,
+        ) {
             SavedQuotesSheetContent(state = state, viewModel = viewModel)
         }
-        ActiveModalSheet.SETTINGS -> ModalBottomSheet(onDismissRequest = viewModel::closeModal) {
+        ActiveModalSheet.SETTINGS -> ModalBottomSheet(
+            onDismissRequest = viewModel::closeModal,
+            sheetState = sheetState,
+        ) {
             SettingsSheetContent(state = state, viewModel = viewModel)
         }
-        ActiveModalSheet.PAYWALL -> ModalBottomSheet(onDismissRequest = viewModel::closeModal) {
+        ActiveModalSheet.PAYWALL -> ModalBottomSheet(
+            onDismissRequest = viewModel::closeModal,
+            sheetState = sheetState,
+        ) {
             PaywallSheetContent(state = state, viewModel = viewModel)
         }
     }

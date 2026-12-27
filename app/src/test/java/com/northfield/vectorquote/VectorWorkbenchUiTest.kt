@@ -16,8 +16,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h915dp")
 class VectorWorkbenchUiTest {
 
     @get:Rule
@@ -29,78 +32,56 @@ class VectorWorkbenchUiTest {
         ShopPreferencesRepository(app).setDebugProPreview(false)
     }
 
+    private fun waitForTag(tag: String) {
+        composeRule.waitUntil(5000) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
     @Test
     fun spatialCanvasAndEstimatorSheetRenderAndCalculate() {
         composeRule.onNodeWithTag("vector_cad_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("tv_unit_price").assertIsDisplayed()
         composeRule.onNodeWithTag("tv_machine_time").assertIsDisplayed()
 
-        // Toggle units mm -> in
         composeRule.onNodeWithTag("btn_unit_toggle").performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("btn_unit_toggle").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_unit_toggle")
 
-        // Expand estimator sheet & switch through all 3 tabs
         composeRule.onNodeWithTag("btn_toggle_estimator").performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("tab_geometry").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("tab_geometry")
         composeRule.onNodeWithTag("tab_geometry").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_sample_gusset").performScrollTo().performClick()
 
-        // Open contour warning chip appears for gusset sample
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("chip_open_loops").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("chip_open_loops")
         composeRule.onNodeWithTag("chip_open_loops").assertIsDisplayed()
 
-        // Switch to Machine & Quote tabs and increment quantity
         composeRule.onNodeWithTag("tab_machine").performClick()
         composeRule.onNodeWithTag("tab_quote").performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("btn_qty_plus").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_qty_plus")
         composeRule.onNodeWithTag("btn_qty_plus").performScrollTo().performClick()
         composeRule.onNodeWithText("2").assertIsDisplayed()
     }
 
     @Test
     fun proPreviewUnlocksPdfQuoteAndAiAnalyzerWorksOffline() {
-        // Open AI sketch sheet and run deterministic analysis
         composeRule.onNodeWithTag("btn_ai_sketch").performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("btn_run_ai_analyze").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_run_ai_analyze")
         composeRule.onNodeWithTag("btn_run_ai_analyze").performScrollTo().performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("btn_apply_ai_quote").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_apply_ai_quote")
         composeRule.onNodeWithTag("btn_apply_ai_quote").performScrollTo().performClick()
 
-        // Enable Pro Preview in Settings
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("btn_settings").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_settings")
         composeRule.onNodeWithTag("btn_settings").performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("switch_pro_preview")
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_close_modal").performClick()
 
-        // Open Quote tab and save quote
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("btn_toggle_estimator").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_toggle_estimator")
         composeRule.onNodeWithTag("btn_toggle_estimator").performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("tab_quote").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("tab_quote")
         composeRule.onNodeWithTag("tab_quote").performClick()
-        composeRule.waitUntil(5000) {
-            composeRule.onAllNodesWithTag("btn_save_quote").fetchSemanticsNodes().isNotEmpty()
-        }
+        waitForTag("btn_save_quote")
         composeRule.onNodeWithTag("btn_save_quote").performScrollTo().performClick()
     }
 }
