@@ -1,6 +1,6 @@
 package com.northfield.vectorquote.ui.screens
 
-import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -55,7 +55,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -552,7 +551,7 @@ private fun SettingsCloudAndProSection(
     state: VectorWorkbenchUiState,
     viewModel: VectorQuoteViewModel,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     HorizontalDivider()
     Text(stringResource(R.string.section_cloud_sync), style = MaterialTheme.typography.titleMedium)
     Text(
@@ -629,7 +628,7 @@ private fun PaywallSheetContent(
     state: VectorWorkbenchUiState,
     viewModel: VectorQuoteViewModel,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
 
     Column(
         modifier = Modifier
