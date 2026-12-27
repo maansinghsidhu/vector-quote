@@ -1,0 +1,5 @@
+İlk v1.0.0 sürümü:
+- Açık döngü ve yinelenen segment algılamalı uzamsal kaydırma/yakınlaştırma DXF ve SVG CAD denetçisi
+- Trapez makine kinematiği, kesim payı telafisi ve malzeme sacı maliyet tahmincisi
+- .dxf/.svg ekleri için paylaşım hedefi ve birlikte-aç desteği ile ana ekran Glance bileşeni
+- Pro PDF imalat teklifleri, temiz DXF dışa aktarımı, parti yerleşimi, Gemini 2.5 Flash taslak analizcisi ve bulut senkronizasyonu

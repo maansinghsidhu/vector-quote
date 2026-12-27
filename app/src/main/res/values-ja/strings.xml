@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">最新のベクトル見積り</string>
+    <string name="widget_description">最新のDXF/SVG加工見積りとマシンサイクルタイムを表示します。</string>
+    <string name="widget_open_canvas">CADワークベンチを開く</string>
+    <string name="shortcut_import_short">DXFインポート</string>
+    <string name="shortcut_import_long">DXFまたはSVGファイルをインポート</string>
+    <string name="shortcut_ai_short">AIスケッチ</string>
+    <string name="shortcut_ai_long">AI図面見積り</string>
+
+    <string name="cd_import_vector">DXFまたはSVGをインポート</string>
+    <string name="cd_ai_sketch">AI図面スケッチ見積り</string>
+    <string name="cd_saved_quotes">保存された見積り履歴</string>
+    <string name="cd_settings">ショップ設定</string>
+    <string name="cd_fit_canvas">形状を画面に合わせる</string>
+    <string name="cd_expand_estimator">見積りシートの開閉</string>
+    <string name="cd_cad_canvas">インタラクティブパン・ズームベクトルCADキャンバス</string>
+    <string name="cd_close_sheet">閉じる</string>
+    <string name="cd_delete_quote">見積りを削除</string>
+    <string name="cd_decrease_qty">数量を減らす</string>
+    <string name="cd_increase_qty">数量を増やす</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">in</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_cut">切断</string>
+    <string name="filter_engrave">刻印</string>
+    <string name="filter_drill">穴あけ</string>
+    <string name="chip_pierce_order">ピアッシング順序</string>
+    <string name="chip_animate_path">パーストレース</string>
+    <string name="warning_open_loops">オープンループ %1$d 個</string>
+    <string name="warning_duplicates">重複要素 %1$d 個を除去</string>
+
+    <string name="hud_footprint">フットプリント</string>
+    <string name="hud_cut_length">切断パス</string>
+    <string name="hud_pierces">ピアース数</string>
+    <string name="hud_machine_time">サイクルタイム</string>
+    <string name="hud_unit_price">単価見積り</string>
+    <string name="hud_batch_total">バッチ合計</string>
+    <string name="action_expand_estimator">見積り</string>
+    <string name="action_collapse_estimator">折り畳む</string>
+
+    <string name="tab_geometry">ジオメトリ</string>
+    <string name="tab_machine">マシン</string>
+    <string name="tab_quote">見積り</string>
+
+    <string name="section_vector_health">輪郭の整合性 &amp; カーフ</string>
+    <string name="section_layers">ベクターレイヤー</string>
+    <string name="section_quick_samples">ショップサンプル部品</string>
+    <string name="label_kerf_comp">カーフ幅補正</string>
+    <string name="label_kerf_value">カーフ許容値: %1$.2f mm</string>
+    <string name="label_open_loops_ok">すべての切断輪郭が閉じられています</string>
+    <string name="label_layer_stats">%1$d エンティティ · %2$d ピアース</string>
+    <string name="sample_flange">フランジブラケット (DXF)</string>
+    <string name="sample_gusset">ガセットオープンループ (DXF)</string>
+    <string name="sample_panel">コントロールパネル (SVG)</string>
+    <string name="btn_import_dxf_svg">DXF / SVGファイルを開く</string>
+
+    <string name="section_machine_preset">マシン加工プリセット</string>
+    <string name="section_kinematics">台形 kinematics (運動学)</string>
+    <string name="section_time_breakdown">サイクルタイム内訳</string>
+    <string name="label_cut_feed">切断送り速度 (mm/min)</string>
+    <string name="label_acceleration">加速度 (mm/s²)</string>
+    <string name="label_pierce_delay">ピアース遅延 (s)</string>
+    <string name="label_shop_rate">ショップ時間単価 ($/hr)</string>
+    <string name="label_time_cut">切断移動</string>
+    <string name="label_time_engrave">刻印</string>
+    <string name="label_time_drill">穴あけサイクル</string>
+    <string name="label_time_rapid">早送り</string>
+    <string name="label_time_pierce">ピアース滞留</string>
+
+    <string name="section_material_spec">材料シート</string>
+    <string name="section_pricing_controls">価格設定 &amp; バッチ制御</string>
+    <string name="section_cost_breakdown">項目別コスト概要</string>
+    <string name="label_quantity">バッチ数量</string>
+    <string name="label_setup_fee">段取り費用 ($)</string>
+    <string name="label_margin_pct" formatted="false">利益率 (%)</string>
+    <string name="label_batch_nesting">Pro バッチシートネスティング</string>
+    <string name="label_nesting_summary">%1$d/シート · %2$d シート · 使用率 %3$.0f%%</string>
+    <string name="label_cost_machine">マシン稼働時間</string>
+    <string name="label_cost_consumables">ガス、電力 &amp; 刃具摩耗</string>
+    <string name="label_cost_material">材料費分担</string>
+    <string name="label_cost_setup">按分段取り費</string>
+    <string name="label_gross_profit">推定売上総利益</string>
+
+    <string name="btn_save_quote">見積りを保存</string>
+    <string name="btn_share_text">テキストを共有</string>
+    <string name="btn_export_csv">CSVエクスポート</string>
+    <string name="btn_export_pdf">PDF見積り</string>
+    <string name="btn_export_dxf">クリーンDXF</string>
+
+    <string name="sheet_import_title">ベクター部品のインポート</string>
+    <string name="sheet_import_subtitle">.dxfまたは.svgファイルを読み込むか、CADマークアップを貼り付けるか、ショップサンプルを試します。</string>
+    <string name="label_paste_vector">生DXFまたはSVGを貼り付け</string>
+    <string name="btn_parse_pasted">マークアップを解析</string>
+
+    <string name="sheet_ai_title">AI図面見積りツール</string>
+    <string name="sheet_ai_subtitle">Gemini 2.5 Flash搭載 — ショップのスケッチやRFQメモを寸法と大まかな見積りに変換します。</string>
+    <string name="btn_pick_sketch_photo">スケッチ写真を選択</string>
+    <string name="label_rfq_notes">RFQ寸法または材料メモ</string>
+    <string name="hint_rfq_notes">例: 180x120mm アルミニウム6061ブラケット、M6穴6個</string>
+    <string name="btn_analyze_sketch">図面を分析</string>
+    <string name="btn_apply_ai_quote">見積りに適用</string>
+    <string name="ai_offline_badge">オフラインプレビュー見積り</string>
+    <string name="ai_live_badge">Gemini 2.5 Flashライブ</string>
+
+    <string name="sheet_history_title">保存されたショップ見積り</string>
+    <string name="history_empty_title">保存された見積りはありません</string>
+    <string name="history_empty_body">DXFまたはSVGファイルを検査し、「見積りを保存」をタップして加工マージンをローカルに保存します。</string>
+    <string name="analytics_pro_title">ショップマージン分析</string>
+    <string name="analytics_summary">見積り %1$d 件 · 平均マージン %2$.1f%% · 合計 $%3$.2f</string>
+    <string name="confirm_delete_title">保存された見積りを削除しますか？</string>
+    <string name="confirm_delete_body">ローカル見積り履歴から %1$s を削除しますか？</string>
+    <string name="btn_confirm_delete">削除</string>
+    <string name="btn_cancel">キャンセル</string>
+
+    <string name="sheet_settings_title">ショップ設定 &amp; 同期</string>
+    <string name="label_shop_name">ショップ / 会社名</string>
+    <string name="label_default_units">表示単位</string>
+    <string name="label_theme_mode">外観</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="label_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="section_cloud_sync">マルチデバイスクラウド同期</string>
+    <string name="btn_google_sign_in">Googleでサインイン</string>
+    <string name="btn_sign_out">サインアウト</string>
+    <string name="btn_sync_now">今すぐ見積りを同期</string>
+    <string name="cloud_signed_in_as">サインイン中: %1$s</string>
+    <string name="cloud_signed_out">オフラインモード — ショップ見積りのバックアップには任意でサインインしてください。</string>
+    <string name="cloud_signed_in_fallback">Googleアカウント</string>
+    <string name="section_subscription">VectorQuote Proライセンス</string>
+    <string name="btn_open_paywall">Proプランを表示</string>
+    <string name="label_debug_pro_preview">開発者 / オフラインProプレビュー</string>
+    <string name="label_debug_pro_desc">オフラインでのQA検証用にローカルでPro機能をアンロックします。</string>
+
+    <string name="paywall_title">VectorQuote Proにアップグレード</string>
+    <string name="paywall_subtitle">商用見積りパケット、Gemini 2.5 Flash図面アナライザー、バッチネスティング &amp; クラウド同期。</string>
+    <string name="paywall_plan_monthly">月額Pro</string>
+    <string name="paywall_plan_yearly">年間Pro</string>
+    <string name="paywall_plan_lifetime">永続ショップライセンス</string>
+    <string name="paywall_best_value">ベストバリュー</string>
+    <string name="paywall_pending">ストアの確認を待っています…</string>
+    <string name="btn_restore_purchases">購入を復元</string>
+    <string name="btn_unlock_plan">プランを選択</string>
+
+    <string name="msg_quote_saved">%1$s をショップ履歴に保存しました</string>
+    <string name="msg_pdf_generated">PDF見積りを作成しました: %1$s</string>
+    <string name="msg_dxf_cleaned">クリーンDXFをエクスポートしました: %1$s</string>
+    <string name="msg_file_too_large">ファイルが5MBの安全制限を超えています</string>
+    <string name="msg_parse_error">ファイルからベクターエンティティを解析できませんでした</string>
+</resources>

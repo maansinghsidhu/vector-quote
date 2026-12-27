@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">Última Cotação Vetorial</string>
+    <string name="widget_description">Mostra sua cotação de fabricação DXF ou SVG mais recente e o tempo de ciclo da máquina.</string>
+    <string name="widget_open_canvas">Abrir Área de Trabalho CAD</string>
+    <string name="shortcut_import_short">Importar DXF</string>
+    <string name="shortcut_import_long">Importar arquivo DXF ou SVG</string>
+    <string name="shortcut_ai_short">Esboço IA</string>
+    <string name="shortcut_ai_long">Cotação por Projeto IA</string>
+
+    <string name="cd_import_vector">Importar DXF ou SVG</string>
+    <string name="cd_ai_sketch">Cotação de esboço por projeto IA</string>
+    <string name="cd_saved_quotes">Histórico de cotações salvas</string>
+    <string name="cd_settings">Configurações da oficina</string>
+    <string name="cd_fit_canvas">Ajustar geometria à tela</string>
+    <string name="cd_expand_estimator">Alternar folha de estimativa</string>
+    <string name="cd_cad_canvas">Tela CAD vetorial interativa com zoom e pan</string>
+    <string name="cd_close_sheet">Fechar</string>
+    <string name="cd_delete_quote">Excluir cotação</string>
+    <string name="cd_decrease_qty">Diminuir quantidade</string>
+    <string name="cd_increase_qty">Aumentar quantidade</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRÁTIS</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">pol</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_cut">Corte</string>
+    <string name="filter_engrave">Gravação</string>
+    <string name="filter_drill">Furo</string>
+    <string name="chip_pierce_order">Ordem de perfuração</string>
+    <string name="chip_animate_path">Rastrear caminho</string>
+    <string name="warning_open_loops">%1$d loop(s) aberto(s)</string>
+    <string name="warning_duplicates">%1$d duplicado(s) removido(s)</string>
+
+    <string name="hud_footprint">Dimensões</string>
+    <string name="hud_cut_length">Caminho de corte</string>
+    <string name="hud_pierces">Furos</string>
+    <string name="hud_machine_time">Tempo de ciclo</string>
+    <string name="hud_unit_price">Preço unitário</string>
+    <string name="hud_batch_total">Total do lote</string>
+    <string name="action_expand_estimator">Estimador</string>
+    <string name="action_collapse_estimator">Recolher</string>
+
+    <string name="tab_geometry">Geometria</string>
+    <string name="tab_machine">Máquina</string>
+    <string name="tab_quote">Cotação</string>
+
+    <string name="section_vector_health">Integridade do contorno &amp; Kerf</string>
+    <string name="section_layers">Camadas vetoriais</string>
+    <string name="section_quick_samples">Peças de amostra da oficina</string>
+    <string name="label_kerf_comp">Compensação de largura de kerf</string>
+    <string name="label_kerf_value">Folga de kerf: %1$.2f mm</string>
+    <string name="label_open_loops_ok">Todos os contornos de corte estão fechados</string>
+    <string name="label_layer_stats">%1$d entidades · %2$d furos</string>
+    <string name="sample_flange">Suporte de flange (DXF)</string>
+    <string name="sample_gusset">Gusset de loop aberto (DXF)</string>
+    <string name="sample_panel">Painel de controle (SVG)</string>
+    <string name="btn_import_dxf_svg">Abrir arquivo DXF / SVG</string>
+
+    <string name="section_machine_preset">Predefinição de processo da máquina</string>
+    <string name="section_kinematics">Cinemática trapezoidal</string>
+    <string name="section_time_breakdown">Detalhamento do tempo de ciclo</string>
+    <string name="label_cut_feed">Avanço de corte (mm/min)</string>
+    <string name="label_acceleration">Aceleração (mm/s²)</string>
+    <string name="label_pierce_delay">Atraso de perfuração (s)</string>
+    <string name="label_shop_rate">Taxa horária da oficina ($/h)</string>
+    <string name="label_time_cut">Movimento de corte</string>
+    <string name="label_time_engrave">Gravação</string>
+    <string name="label_time_drill">Ciclos de furo</string>
+    <string name="label_time_rapid">Deslocamento rápido</string>
+    <string name="label_time_pierce">Espera de perfuração</string>
+
+    <string name="section_material_spec">Chapa de material</string>
+    <string name="section_pricing_controls">Controles de preços &amp; lotes</string>
+    <string name="section_cost_breakdown">Resumo de custos detalhado</string>
+    <string name="label_quantity">Quantidade do lote</string>
+    <string name="label_setup_fee">Taxa de configuração ($)</string>
+    <string name="label_margin_pct" formatted="false">Margem de lucro (%)</string>
+    <string name="label_batch_nesting">Aninhamento de chapas Pro</string>
+    <string name="label_nesting_summary">%1$d/chapa · %2$d chapa(s) · %3$.0f%% usado</string>
+    <string name="label_cost_machine">Tempo de máquina</string>
+    <string name="label_cost_consumables">Gás, energia &amp; desgaste</string>
+    <string name="label_cost_material">Parcela de material</string>
+    <string name="label_cost_setup">Configuração amortizada</string>
+    <string name="label_gross_profit">Lucro bruto est.</string>
+
+    <string name="btn_save_quote">Salvar cotação</string>
+    <string name="btn_share_text">Compartilhar texto</string>
+    <string name="btn_export_csv">Exportar CSV</string>
+    <string name="btn_export_pdf">Cotação PDF</string>
+    <string name="btn_export_dxf">DXF limpo</string>
+
+    <string name="sheet_import_title">Importar peça vetorial</string>
+    <string name="sheet_import_subtitle">Carregue um arquivo .dxf ou .svg, cole código CAD ou teste uma amostra da oficina.</string>
+    <string name="label_paste_vector">Colar DXF ou SVG bruto</string>
+    <string name="btn_parse_pasted">Analisar código</string>
+
+    <string name="sheet_ai_title">Estimador de projetos IA</string>
+    <string name="sheet_ai_subtitle">Desenvolvido por Gemini 2.5 Flash — transforme esboços ou notas RFQ em dimensões e cotações brutas.</string>
+    <string name="btn_pick_sketch_photo">Selecionar foto do esboço</string>
+    <string name="label_rfq_notes">Dimensões RFQ ou notas de material</string>
+    <string name="hint_rfq_notes">ex. Suporte de alumínio 6061 de 180x120mm, 6 furos M6</string>
+    <string name="btn_analyze_sketch">Analisar projeto</string>
+    <string name="btn_apply_ai_quote">Aplicar ao estimador</string>
+    <string name="ai_offline_badge">Estimativa offline prévia</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash ao vivo</string>
+
+    <string name="sheet_history_title">Cotações salvas</string>
+    <string name="history_empty_title">Nenhuma cotação salva</string>
+    <string name="history_empty_body">Inspecione um arquivo DXF ou SVG e toque em Salvar cotação para armazenar margens localmente.</string>
+    <string name="analytics_pro_title">Análise de margem da oficina</string>
+    <string name="analytics_summary">%1$d cotações · Margem média %2$.1f%% · Total $%3$.2f</string>
+    <string name="confirm_delete_title">Excluir cotação salva?</string>
+    <string name="confirm_delete_body">Remover %1$s do histórico de cotações locais?</string>
+    <string name="btn_confirm_delete">Excluir</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <string name="sheet_settings_title">Configurações da oficina &amp; Sincronização</string>
+    <string name="label_shop_name">Nome da oficina / empresa</string>
+    <string name="label_default_units">Unidades de exibição</string>
+    <string name="label_theme_mode">Aparência</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="label_dynamic_color">Cor dinâmica Material You</string>
+    <string name="section_cloud_sync">Sincronização em nuvem multidispositivo</string>
+    <string name="btn_google_sign_in">Entrar com o Google</string>
+    <string name="btn_sign_out">Sair</string>
+    <string name="btn_sync_now">Sincronizar cotações agora</string>
+    <string name="cloud_signed_in_as">Conectado: %1$s</string>
+    <string name="cloud_signed_out">Modo offline — entre opcionalmente para fazer backup das cotações.</string>
+    <string name="cloud_signed_in_fallback">Conta do Google</string>
+    <string name="section_subscription">Licença VectorQuote Pro</string>
+    <string name="btn_open_paywall">Ver planos Pro</string>
+    <string name="label_debug_pro_preview">Prévia Pro de desenvolvedor / offline</string>
+    <string name="label_debug_pro_desc">Desbloqueie recursos Pro localmente para verificação de QA offline.</string>
+
+    <string name="paywall_title">Atualizar para o VectorQuote Pro</string>
+    <string name="paywall_subtitle">Pacote de cotação comercial, analisador de projetos Gemini 2.5 Flash, aninhamento e sincronização em nuvem.</string>
+    <string name="paywall_plan_monthly">Pro mensal</string>
+    <string name="paywall_plan_yearly">Pro anual</string>
+    <string name="paywall_plan_lifetime">Licença de oficina vitalícia</string>
+    <string name="paywall_best_value">MELHOR VALOR</string>
+    <string name="paywall_pending">Compra pendente de confirmação da loja…</string>
+    <string name="btn_restore_purchases">Restaurar compras</string>
+    <string name="btn_unlock_plan">Selecionar plano</string>
+
+    <string name="msg_quote_saved">%1$s salvo no histórico da oficina</string>
+    <string name="msg_pdf_generated">Cotação em PDF gerada: %1$s</string>
+    <string name="msg_dxf_cleaned">DXF limpo exportado: %1$s</string>
+    <string name="msg_file_too_large">O arquivo excede o limite de segurança de 5 MB</string>
+    <string name="msg_parse_error">Não foi possível analisar as entidades vetoriais do arquivo</string>
+</resources>

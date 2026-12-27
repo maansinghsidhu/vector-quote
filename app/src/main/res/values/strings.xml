@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">Latest Vector Quote</string>
+    <string name="widget_description">Shows your most recent DXF or SVG fabrication quote and machine cycle time.</string>
+    <string name="widget_open_canvas">Open CAD Workbench</string>
+    <string name="shortcut_import_short">Import DXF</string>
+    <string name="shortcut_import_long">Import DXF or SVG file</string>
+    <string name="shortcut_ai_short">AI Sketch</string>
+    <string name="shortcut_ai_long">AI Blueprint Quote</string>
+
+    <string name="cd_import_vector">Import DXF or SVG</string>
+    <string name="cd_ai_sketch">AI Blueprint Sketch Quote</string>
+    <string name="cd_saved_quotes">Saved Quotes History</string>
+    <string name="cd_settings">Shop Settings</string>
+    <string name="cd_fit_canvas">Fit Geometry to Screen</string>
+    <string name="cd_expand_estimator">Toggle Estimator Sheet</string>
+    <string name="cd_cad_canvas">Interactive Pan and Zoom Vector CAD Canvas</string>
+    <string name="cd_close_sheet">Close</string>
+    <string name="cd_delete_quote">Delete Quote</string>
+    <string name="cd_decrease_qty">Decrease Quantity</string>
+    <string name="cd_increase_qty">Increase Quantity</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">in</string>
+    <string name="filter_all">All</string>
+    <string name="filter_cut">Cut</string>
+    <string name="filter_engrave">Engrave</string>
+    <string name="filter_drill">Drill</string>
+    <string name="chip_pierce_order">Pierce Order</string>
+    <string name="chip_animate_path">Trace Path</string>
+    <string name="warning_open_loops">%1$d Open Loop(s)</string>
+    <string name="warning_duplicates">%1$d Duplicate(s) Stripped</string>
+
+    <string name="hud_footprint">Footprint</string>
+    <string name="hud_cut_length">Cut Path</string>
+    <string name="hud_pierces">Pierces</string>
+    <string name="hud_machine_time">Cycle Time</string>
+    <string name="hud_unit_price">Unit Quote</string>
+    <string name="hud_batch_total">Batch Total</string>
+    <string name="action_expand_estimator">Estimator</string>
+    <string name="action_collapse_estimator">Collapse</string>
+
+    <string name="tab_geometry">Geometry</string>
+    <string name="tab_machine">Machine</string>
+    <string name="tab_quote">Quote</string>
+
+    <string name="section_vector_health">Contour Health &amp; Kerf</string>
+    <string name="section_layers">Vector Layers</string>
+    <string name="section_quick_samples">Shop Sample Parts</string>
+    <string name="label_kerf_comp">Kerf Width Compensation</string>
+    <string name="label_kerf_value">Kerf Allowance: %1$.2f mm</string>
+    <string name="label_open_loops_ok">All cut contours are closed</string>
+    <string name="label_layer_stats">%1$d entities · %2$d pierces</string>
+    <string name="sample_flange">Flange Bracket (DXF)</string>
+    <string name="sample_gusset">Gusset Open Loop (DXF)</string>
+    <string name="sample_panel">Control Panel (SVG)</string>
+    <string name="btn_import_dxf_svg">Open DXF / SVG File</string>
+
+    <string name="section_machine_preset">Machine Process Preset</string>
+    <string name="section_kinematics">Trapezoidal Kinematics</string>
+    <string name="section_time_breakdown">Cycle Time Breakdown</string>
+    <string name="label_cut_feed">Cut Feed (mm/min)</string>
+    <string name="label_acceleration">Acceleration (mm/s²)</string>
+    <string name="label_pierce_delay">Pierce Delay (s)</string>
+    <string name="label_shop_rate">Shop Hourly Rate ($/hr)</string>
+    <string name="label_time_cut">Cut Motion</string>
+    <string name="label_time_engrave">Engrave</string>
+    <string name="label_time_drill">Drill Cycles</string>
+    <string name="label_time_rapid">Rapid Travel</string>
+    <string name="label_time_pierce">Pierce Dwell</string>
+
+    <string name="section_material_spec">Material Sheet</string>
+    <string name="section_pricing_controls">Pricing &amp; Batch Controls</string>
+    <string name="section_cost_breakdown">Itemized Cost Summary</string>
+    <string name="label_quantity">Batch Quantity</string>
+    <string name="label_setup_fee">Setup Fee ($)</string>
+    <string name="label_margin_pct" formatted="false">Profit Margin (%)</string>
+    <string name="label_batch_nesting">Pro Batch Sheet Nesting</string>
+    <string name="label_nesting_summary">%1$d/sheet · %2$d sheet(s) · %3$.0f%% used</string>
+    <string name="label_cost_machine">Machine Runtime</string>
+    <string name="label_cost_consumables">Gas, Power &amp; Bit Wear</string>
+    <string name="label_cost_material">Material Share</string>
+    <string name="label_cost_setup">Amortized Setup</string>
+    <string name="label_gross_profit">Est. Gross Profit</string>
+
+    <string name="btn_save_quote">Save Quote</string>
+    <string name="btn_share_text">Share Text</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="btn_export_pdf">PDF Quote</string>
+    <string name="btn_export_dxf">Clean DXF</string>
+
+    <string name="sheet_import_title">Import Vector Part</string>
+    <string name="sheet_import_subtitle">Load a .dxf or .svg file, paste raw CAD markup, or test a shop sample.</string>
+    <string name="label_paste_vector">Paste Raw DXF or SVG</string>
+    <string name="btn_parse_pasted">Parse Markup</string>
+
+    <string name="sheet_ai_title">AI Blueprint Estimator</string>
+    <string name="sheet_ai_subtitle">Powered by Gemini 2.5 Flash — turn shop sketches or RFQ notes into dimensions and rough quotes.</string>
+    <string name="btn_pick_sketch_photo">Pick Sketch Photo</string>
+    <string name="label_rfq_notes">RFQ Dimensions or Material Notes</string>
+    <string name="hint_rfq_notes">e.g. 180x120mm Aluminum 6061 bracket, 6 M6 holes</string>
+    <string name="btn_analyze_sketch">Analyze Blueprint</string>
+    <string name="btn_apply_ai_quote">Apply to Estimator</string>
+    <string name="ai_offline_badge">Offline Preview Estimate</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+
+    <string name="sheet_history_title">Saved Shop Quotes</string>
+    <string name="history_empty_title">No Saved Quotes Yet</string>
+    <string name="history_empty_body">Inspect a DXF or SVG file and tap Save Quote to store fabrication margins locally.</string>
+    <string name="analytics_pro_title">Shop Margin Analytics</string>
+    <string name="analytics_summary">%1$d quotes · Avg margin %2$.1f%% · Total $%3$.2f</string>
+    <string name="confirm_delete_title">Delete Saved Quote?</string>
+    <string name="confirm_delete_body">Remove %1$s from local quote history?</string>
+    <string name="btn_confirm_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <string name="sheet_settings_title">Shop Settings &amp; Sync</string>
+    <string name="label_shop_name">Shop / Company Name</string>
+    <string name="label_default_units">Display Units</string>
+    <string name="label_theme_mode">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="label_dynamic_color">Material You Dynamic Color</string>
+    <string name="section_cloud_sync">Multi-Device Cloud Sync</string>
+    <string name="btn_google_sign_in">Sign in with Google</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="btn_sync_now">Sync Quotes Now</string>
+    <string name="cloud_signed_in_as">Signed in: %1$s</string>
+    <string name="cloud_signed_out">Offline mode — sign in optionally to back up shop quotes.</string>
+    <string name="cloud_signed_in_fallback">Google Account</string>
+    <string name="section_subscription">VectorQuote Pro License</string>
+    <string name="btn_open_paywall">View Pro Plans</string>
+    <string name="label_debug_pro_preview">Developer / Offline Pro Preview</string>
+    <string name="label_debug_pro_desc">Unlock Pro features locally for offline QA verification.</string>
+
+    <string name="paywall_title">Upgrade to VectorQuote Pro</string>
+    <string name="paywall_subtitle">Commercial quoting packet, Gemini 2.5 Flash blueprint analyzer, batch nesting &amp; cloud sync.</string>
+    <string name="paywall_plan_monthly">Monthly Pro</string>
+    <string name="paywall_plan_yearly">Annual Pro</string>
+    <string name="paywall_plan_lifetime">Lifetime Shop License</string>
+    <string name="paywall_best_value">BEST VALUE</string>
+    <string name="paywall_pending">Purchase pending store confirmation…</string>
+    <string name="btn_restore_purchases">Restore Purchases</string>
+    <string name="btn_unlock_plan">Select Plan</string>
+
+    <string name="msg_quote_saved">Saved %1$s to shop history</string>
+    <string name="msg_pdf_generated">Generated PDF quote: %1$s</string>
+    <string name="msg_dxf_cleaned">Exported cleaned DXF: %1$s</string>
+    <string name="msg_file_too_large">File exceeds 5 MB safety limit</string>
+    <string name="msg_parse_error">Could not parse vector entities from file</string>
+</resources>

@@ -1,0 +1,16 @@
+VectorQuote turns any DXF or SVG file into an instant CNC router, laser, or plasma fabrication quote right on your phone—100% offline with zero ads and zero mandatory sign-up.
+
+INSPECT CAD FILES ON THE SHOP FLOOR
+- Open .dxf and .svg attachments straight from email, WhatsApp, or Files via Android Share & Open-With integration.
+- Pan and pinch-zoom on a hardware-accelerated Machinist Blueprint CAD canvas.
+- Automatically detect open cut contours with gap halos, strip duplicate overlapping segments, and preview pierce start order (P1, P2...) across CUT, ENGRAVE, and DRILL layers.
+
+REALISTIC MACHINE KINEMATICS & KERF ENGINE
+- Trapezoidal acceleration-limited cycle time estimation with sharp-corner slowdown and rapid traverse calculation.
+- Kerf width compensation for closed cut loops plus pierce dwell, gas/power, and bit/nozzle wear costs.
+- Customizable presets for CO2 Laser, Fiber Laser, CNC Router, and CNC Plasma.
+
+PRO SHOP TOOLS
+- Generate client-ready branded PDF fabrication quotes with an embedded part sketch and export cleaned DXF contours.
+- Analyze shop napkin sketches, engineering drawings, or RFQ notes with Gemini 2.5 Flash into rough dimensions and hole counts.
+- Multi-part batch sheet nesting utilization & optional Google Sign-In cloud quote sync.

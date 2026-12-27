@@ -1,0 +1,5 @@
+Version initiale v1.0.0 :
+- Inspecteur CAD DXF & SVG avec détection des contours ouverts
+- Cinématique machine, compensation de kerf et estimateur de coûts
+- Support de partage et widget d'écran d'accueil
+- Devis PDF Pro, export DXF nettoyé et analyse de croquis par Gemini 2.5 Flash

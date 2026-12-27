@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">أحدث تسعير متجهي</string>
+    <string name="widget_description">يعرض أحدث تسعير لتصنيع DXF أو SVG ووقت دورة الآلة الخاص بك.</string>
+    <string name="widget_open_canvas">فتح طاولة عمل CAD</string>
+    <string name="shortcut_import_short">استيراد DXF</string>
+    <string name="shortcut_import_long">استيراد ملف DXF أو SVG</string>
+    <string name="shortcut_ai_short">رسم بالذكاء الاصطناعي</string>
+    <string name="shortcut_ai_long">تسعير مخطط هندسي بالذكاء الاصطناعي</string>
+
+    <string name="cd_import_vector">استيراد DXF أو SVG</string>
+    <string name="cd_ai_sketch">تسعير رسم مخطط هندسي بالذكاء الاصطناعي</string>
+    <string name="cd_saved_quotes">سجل التسعيرات المحفوظة</string>
+    <string name="cd_settings">إعدادات الورشة</string>
+    <string name="cd_fit_canvas">ملائمة الهندسة للشاشة</string>
+    <string name="cd_expand_estimator">تبديل ورقة التقدير</string>
+    <string name="cd_cad_canvas">لوحة رسم CAD متجهة تفاعلية للتحريك والتكبير</string>
+    <string name="cd_close_sheet">إغلاق</string>
+    <string name="cd_delete_quote">حذف التسعير</string>
+    <string name="cd_decrease_qty">تقليل الكمية</string>
+    <string name="cd_increase_qty">زيادة الكمية</string>
+
+    <string name="badge_pro">احترافي</string>
+    <string name="badge_free">مجاني</string>
+    <string name="unit_mm">مم</string>
+    <string name="unit_inch">بوصة</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_cut">قص</string>
+    <string name="filter_engrave">نقش</string>
+    <string name="filter_drill">ثقب</string>
+    <string name="chip_pierce_order">ترتيب الاختراق</string>
+    <string name="chip_animate_path">تتبع المسار</string>
+    <string name="warning_open_loops">%1$d حلقة مفتوحة</string>
+    <string name="warning_duplicates">تمت إزالة %1$d عنصر مكرر</string>
+
+    <string name="hud_footprint">المساحة المشغولة</string>
+    <string name="hud_cut_length">مسار القص</string>
+    <string name="hud_pierces">نقاط الاختراق</string>
+    <string name="hud_machine_time">وقت الدورة</string>
+    <string name="hud_unit_price">تسعير الوحدة</string>
+    <string name="hud_batch_total">إجمالي الدفعة</string>
+    <string name="action_expand_estimator">المقدر</string>
+    <string name="action_collapse_estimator">طي</string>
+
+    <string name="tab_geometry">الهندسة</string>
+    <string name="tab_machine">الآلة</string>
+    <string name="tab_quote">التسعير</string>
+
+    <string name="section_vector_health">صحة المحيط الهندسي &amp; هامش القطع</string>
+    <string name="section_layers">طبقات المتجهات</string>
+    <string name="section_quick_samples">قطع عينة الورشة</string>
+    <string name="label_kerf_comp">تعويض عرض هامش القطع</string>
+    <string name="label_kerf_value">بدل هامش القطع: %1$.2f مم</string>
+    <string name="label_open_loops_ok">جميع محيطات القطع مغلقة</string>
+    <string name="label_layer_stats">%1$d عنصر · %2$d نقطة اختراق</string>
+    <string name="sample_flange">قوس شفة (DXF)</string>
+    <string name="sample_gusset">حشوة حلقة مفتوحة (DXF)</string>
+    <string name="sample_panel">لوحة التحكم (SVG)</string>
+    <string name="btn_import_dxf_svg">فتح ملف DXF / SVG</string>
+
+    <string name="section_machine_preset">إعداد مسبق لعملية الآلة</string>
+    <string name="section_kinematics">حركيات شبه المنحرف</string>
+    <string name="section_time_breakdown">تفصيل وقت الدورة</string>
+    <string name="label_cut_feed">تغذية القطع (مم/دقيقة)</string>
+    <string name="label_acceleration">التسارع (مم/ث²)</string>
+    <string name="label_pierce_delay">تأخير الاختراق (ث)</string>
+    <string name="label_shop_rate">سعر ساعة الورشة ($/ساعة)</string>
+    <string name="label_time_cut">حركة القطع</string>
+    <string name="label_time_engrave">نقش</string>
+    <string name="label_time_drill">دورات الثقب</string>
+    <string name="label_time_rapid">حركة سريعة</string>
+    <string name="label_time_pierce">زمن مكوث الاختراق</string>
+
+    <string name="section_material_spec">صفيحة المواد</string>
+    <string name="section_pricing_controls">عناصر التحكم في التسعير &amp; الدفعات</string>
+    <string name="section_cost_breakdown">ملخص التكاليف التفصيلي</string>
+    <string name="label_quantity">كمية الدفعة</string>
+    <string name="label_setup_fee">رسوم الإعداد ($)</string>
+    <string name="label_margin_pct" formatted="false">هامش الربح (%)</string>
+    <string name="label_batch_nesting">تعشيش صفائح الدفعات الاحترافي</string>
+    <string name="label_nesting_summary">%1$d/صفيحة · %2$d صفيحة · %3$.0f%% مستخدم</string>
+    <string name="label_cost_machine">وقت تشغيل الآلة</string>
+    <string name="label_cost_consumables">الغاز والطاقة وتآكل رأس الحفر</string>
+    <string name="label_cost_material">حصة المواد</string>
+    <string name="label_cost_setup">إعداد مهمل (موزع)</string>
+    <string name="label_gross_profit">إجمالي الربح المقدر</string>
+
+    <string name="btn_save_quote">حفظ التسعير</string>
+    <string name="btn_share_text">مشاركة النص</string>
+    <string name="btn_export_csv">تصدير CSV</string>
+    <string name="btn_export_pdf">تسعير PDF</string>
+    <string name="btn_export_dxf">ملف DXF نظيف</string>
+
+    <string name="sheet_import_title">استيراد جزء متجي</string>
+    <string name="sheet_import_subtitle">تحميل ملف .dxf أو .svg، لصق ترميز CAD خام، أو اختبار عينة ورشة.</string>
+    <string name="label_paste_vector">لصق رمز DXF أو SVG خام</string>
+    <string name="btn_parse_pasted">تحليل الترميز</string>
+
+    <string name="sheet_ai_title">مقدر المخططات الهندسة بالذكاء الاصطناعي</string>
+    <string name="sheet_ai_subtitle">مدعوم بواسطة Gemini 2.5 Flash — تحويل رسومات الورشة أو ملاحظات طلبات الأسعار إلى أبعاد وتسعيرات تقريبية.</string>
+    <string name="btn_pick_sketch_photo">اختيار صورة الرسم</string>
+    <string name="label_rfq_notes">أبعاد طلب الأسعار أو ملاحظات المواد</string>
+    <string name="hint_rfq_notes">مثال: قوس ألومنيوم 6061 مقاس 180x120 مم، 6 فتحات M6</string>
+    <string name="btn_analyze_sketch">تحليل المخطط الهندسي</string>
+    <string name="btn_apply_ai_quote">تطبيق على المقدر</string>
+    <string name="ai_offline_badge">تقدير المعاينة دون اتصال</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash مباشر</string>
+
+    <string name="sheet_history_title">تسعيرات الورشة المحفوظة</string>
+    <string name="history_empty_title">لا توجد تسعيرات محفوظة بعد</string>
+    <string name="history_empty_body">افحص ملف DXF أو SVG وانقر فوق حفظ التسعير لتخزين هوامش التصنيع محلياً.</string>
+    <string name="analytics_pro_title">تحليلات هوامش الورشة</string>
+    <string name="analytics_summary">%1$d تسعيرة · متوسط الهامش %2$.1f%% · الإجمالي $%3$.2f</string>
+    <string name="confirm_delete_title">حذف التسعير المحفوظ؟</string>
+    <string name="confirm_delete_body">إزالة %1$s من سجل التسعيرات المحلي؟</string>
+    <string name="btn_confirm_delete">حذف</string>
+    <string name="btn_cancel">إلغاء</string>
+
+    <string name="sheet_settings_title">إعدادات الورشة &amp; المزامنة</string>
+    <string name="label_shop_name">اسم الورشة / الشركة</string>
+    <string name="label_default_units">وحدات العرض</string>
+    <string name="label_theme_mode">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="label_dynamic_color">الألوان الديناميكية Material You</string>
+    <section_cloud_sync>مزامنة السحابة لأجهزة متعددة</section_cloud_sync>
+    <string name="section_cloud_sync">مزامنة السحابة لأجهزة متعددة</string>
+    <string name="btn_google_sign_in">تسجيل الدخول بواسطة Google</string>
+    <string name="btn_sign_out">تسجيل الخروج</string>
+    <string name="btn_sync_now">مزامنة التسعيرات الآن</string>
+    <string name="cloud_signed_in_as">مسجل الدخول باسم: %1$s</string>
+    <string name="cloud_signed_out">وضع عدم الاتصال — سجل الدخول اختيارياً لنسخ تسعيرات الورشة احتياطياً.</string>
+    <string name="cloud_signed_in_fallback">حساب Google</string>
+    <string name="section_subscription">ترخيص VectorQuote الاحترافي</string>
+    <string name="btn_open_paywall">عرض الخطط الاحترافية</string>
+    <string name="label_debug_pro_preview">معاينة الاحترافي للمطورين / بدون اتصال</string>
+    <string name="label_debug_pro_desc">فتح الميزات الاحترافية محلياً للتحقق من ضمان الجودة دون اتصال.</string>
+
+    <string name="paywall_title">الترقية إلى VectorQuote Pro</string>
+    <string name="paywall_subtitle">حزمة تسعير تجارية، محلل المخططات Gemini 2.5 Flash، تعشيش الدفعات &amp; مزامنة سحابية.</string>
+    <string name="paywall_plan_monthly">شهري احترافي</string>
+    <string name="paywall_plan_yearly">سنوي احترافي</string>
+    <string name="paywall_plan_lifetime">ترخيص الورشة مدى الحياة</string>
+    <string name="paywall_best_value">أفضل قيمة</string>
+    <string name="paywall_pending">عملية الشراء في انتظار تأكيد المتجر…</string>
+    <string name="btn_restore_purchases">استعادة المشتريات</string>
+    <string name="btn_unlock_plan">اختر الخطة</string>
+
+    <string name="msg_quote_saved">تم حفظ %1$s في سجل الورشة</string>
+    <string name="msg_pdf_generated">تم إنشاء تسعير PDF: %1$s</string>
+    <string name="msg_dxf_cleaned">تم تصدير ملف DXF النظيف: %1$s</string>
+    <string name="msg_file_too_large">الملف يتجاوز حد الأمان 5 ميجابايت</string>
+    <string name="msg_parse_error">تعذر تحليل الكيانات المتجهة من الملف</string>
+</resources>

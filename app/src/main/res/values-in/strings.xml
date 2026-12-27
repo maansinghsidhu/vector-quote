@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">Kutipan Vektor Terbaru</string>
+    <string name="widget_description">Menampilkan kutipan fabrikasi DXF atau SVG terbaru dan waktu siklus mesin Anda.</string>
+    <string name="widget_open_canvas">Buka Meja Kerja CAD</string>
+    <string name="shortcut_import_short">Impor DXF</string>
+    <string name="shortcut_import_long">Impor berkas DXF atau SVG</string>
+    <string name="shortcut_ai_short">Sketsa AI</string>
+    <string name="shortcut_ai_long">Kutipan Cetak Biru AI</string>
+
+    <string name="cd_import_vector">Impor DXF atau SVG</string>
+    <string name="cd_ai_sketch">Kutipan Sketsa Cetak Biru AI</string>
+    <string name="cd_saved_quotes">Riwayat Kutipan Tersimpan</string>
+    <string name="cd_settings">Pengaturan Bengkel</string>
+    <string name="cd_fit_canvas">Paskan Geometri ke Layar</string>
+    <string name="cd_expand_estimator">Alihkan Lembar Estimator</string>
+    <string name="cd_cad_canvas">Kanvas CAD Vektor Geser &amp; Cubit Interaktif</string>
+    <string name="cd_close_sheet">Tutup</string>
+    <string name="cd_delete_quote">Hapus Kutipan</string>
+    <string name="cd_decrease_qty">Kurangi Kuantitas</string>
+    <string name="cd_increase_qty">Tambah Kuantitas</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">inci</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_cut">Potong</string>
+    <string name="filter_engrave">Ukir</string>
+    <string name="filter_drill">Bor</string>
+    <string name="chip_pierce_order">Urutan Penusukan</string>
+    <string name="chip_animate_path">Jejaki Jalur</string>
+    <string name="warning_open_loops">%1$d Lingkaran Terbuka</string>
+    <string name="warning_duplicates">%1$d Duplikat Dihapus</string>
+
+    <string name="hud_footprint">Jejak Kaki</string>
+    <string name="hud_cut_length">Jalur Potong</string>
+    <string name="hud_pierces">Penusukan</string>
+    <string name="hud_machine_time">Waktu Siklus</string>
+    <string name="hud_unit_price">Kutipan Satuan</string>
+    <string name="hud_batch_total">Total Batch</string>
+    <string name="action_expand_estimator">Estimator</string>
+    <string name="action_collapse_estimator">Ciutkan</string>
+
+    <string name="tab_geometry">Geometri</string>
+    <string name="tab_machine">Mesin</string>
+    <string name="tab_quote">Kutipan</string>
+
+    <string name="section_vector_health">Kesehatan Kontur &amp; Kerf</string>
+    <string name="section_layers">Layer Vektor</string>
+    <string name="section_quick_samples">Contoh Suku Cadang Bengkel</string>
+    <string name="label_kerf_comp">Kompensasi Lebar Kerf</string>
+    <string name="label_kerf_value">Tunjangan Kerf: %1$.2f mm</string>
+    <string name="label_open_loops_ok">Semua kontur potong tertutup</string>
+    <string name="label_layer_stats">%1$d entitas · %2$d penusukan</string>
+    <string name="sample_flange">Braket Flens (DXF)</string>
+    <string name="sample_gusset">Gusset Lingkaran Terbuka (DXF)</string>
+    <string name="sample_panel">Panel Kontrol (SVG)</string>
+    <string name="btn_import_dxf_svg">Buka Berkas DXF / SVG</string>
+
+    <string name="section_machine_preset">Preset Proses Mesin</string>
+    <string name="section_kinematics">Kinematika Trapesium</string>
+    <string name="section_time_breakdown">Rincian Waktu Siklus</string>
+    <string name="label_cut_feed">Umpan Potong (mm/menit)</string>
+    <string name="label_acceleration">Akselerasi (mm/s²)</string>
+    <string name="label_pierce_delay">Penundaan Penusukan (d)</string>
+    <string name="label_shop_rate">Tarif Per Jam Bengkel ($/jam)</string>
+    <string name="label_time_cut">Gerakan Potong</string>
+    <string name="label_time_engrave">Ukir</string>
+    <string name="label_time_drill">Siklus Bor</string>
+    <string name="label_time_rapid">Perjalanan Cepat</string>
+    <string name="label_time_pierce">Waktu Tinggal Penusukan</string>
+
+    <string name="section_material_spec">Lembar Material</string>
+    <string name="section_pricing_controls">Kontrol Harga &amp; Batch</string>
+    <string name="section_cost_breakdown">Ringkasan Biaya Terperinci</string>
+    <string name="label_quantity">Kuantitas Batch</string>
+    <string name="label_setup_fee">Biaya Pemasangan ($)</string>
+    <string name="label_margin_pct" formatted="false">Margin Keuntungan (%)</string>
+    <string name="label_batch_nesting">Nesting Lembar Batch Pro</string>
+    <string name="label_nesting_summary">%1$d/lembar · %2$d lembar · %3$.0f%% digunakan</string>
+    <string name="label_cost_machine">Waktu Aktif Mesin</string>
+    <string name="label_cost_consumables">Gas, Daya &amp; Keausan Mata Bor</string>
+    <string name="label_cost_material">Bagian Material</string>
+    <string name="label_cost_setup">Pemasangan Diamortisasi</string>
+    <string name="label_gross_profit">Perkiraan Laba Kotor</string>
+
+    <string name="btn_save_quote">Simpan Kutipan</string>
+    <string name="btn_share_text">Bagikan Teks</string>
+    <string name="btn_export_csv">Ekspor CSV</string>
+    <string name="btn_export_pdf">Kutipan PDF</string>
+    <string name="btn_export_dxf">DXF Bersih</string>
+
+    <string name="sheet_import_title">Impor Bagian Vektor</string>
+    <string name="sheet_import_subtitle">Muat berkas .dxf atau .svg, tempel markup CAD mentah, atau uji sampel bengkel.</string>
+    <string name="label_paste_vector">Tempel DXF atau SVG Mentah</string>
+    <string name="btn_parse_pasted">Urai Markup</string>
+
+    <string name="sheet_ai_title">Estimator Cetak Biru AI</string>
+    <string name="sheet_ai_subtitle">Didukung oleh Gemini 2.5 Flash — ubah sketsa bengkel atau catatan RFQ menjadi dimensi dan perkiraan kasar.</string>
+    <string name="btn_pick_sketch_photo">Pilih Foto Sketsa</string>
+    <string name="label_rfq_notes">Dimensi RFQ atau Catatan Material</string>
+    <string name="hint_rfq_notes">cth. 180x120mm braket Aluminium 6061, 6 lubang M6</string>
+    <string name="btn_analyze_sketch">Analisis Cetak Biru</string>
+    <string name="btn_apply_ai_quote">Terapkan ke Estimator</string>
+    <string name="ai_offline_badge">Estimasi Pratinjau Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Langsung</string>
+
+    <string name="sheet_history_title">Kutipan Bengkel Tersimpan</string>
+    <string name="history_empty_title">Belum Ada Kutipan Tersimpan</string>
+    <string name="history_empty_body">Periksa berkas DXF atau SVG dan ketuk Simpan Kutipan untuk menyimpan margin fabrikasi secara lokal.</string>
+    <string name="analytics_pro_title">Analitik Margin Bengkel</string>
+    <string name="analytics_summary">%1$d kutipan · Rata-rata margin %2$.1f%% · Total $%3$.2f</string>
+    <string name="confirm_delete_title">Hapus Kutipan Tersimpan?</string>
+    <string name="confirm_delete_body">Hapus %1$s dari riwayat kutipan lokal?</string>
+    <string name="btn_confirm_delete">Hapus</string>
+    <string name="btn_cancel">Batal</string>
+
+    <string name="sheet_settings_title">Pengaturan Bengkel &amp; Sinkronisasi</string>
+    <string name="label_shop_name">Nama Bengkel / Perusahaan</string>
+    <string name="label_default_units">Unit Tampilan</string>
+    <string name="label_theme_mode">Tampilan</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="label_dynamic_color">Warna Dinamis Material You</string>
+    <string name="section_cloud_sync">Sinkronisasi Cloud Multi-Perangkat</string>
+    <string name="btn_google_sign_in">Masuk dengan Google</string>
+    <string name="btn_sign_out">Keluar</string>
+    <string name="btn_sync_now">Sinkronkan Kutipan Sekarang</string>
+    <string name="cloud_signed_in_as">Masuk sebagai: %1$s</string>
+    <string name="cloud_signed_out">Mode offline — masuk secara opsional untuk mencadangkan kutipan bengkel.</string>
+    <string name="cloud_signed_in_fallback">Akun Google</string>
+    <string name="section_subscription">Lisensi Pro VectorQuote</string>
+    <string name="btn_open_paywall">Lihat Paket Pro</string>
+    <string name="label_debug_pro_preview">Pratinjau Pro Pengembang / Offline</string>
+    <string name="label_debug_pro_desc">Buka kunci fitur Pro secara lokal untuk verifikasi QA offline.</string>
+
+    <string name="paywall_title">Tingkatkan ke VectorQuote Pro</string>
+    <string name="paywall_subtitle">Paket kutipan komersial, penganalisis cetak biru Gemini 2.5 Flash, nesting batch &amp; sinkronisasi cloud.</string>
+    <string name="paywall_plan_monthly">Pro Bulanan</string>
+    <string name="paywall_plan_yearly">Pro Tahunan</string>
+    <string name="paywall_plan_lifetime">Lisensi Bengkel Seumur Hidup</string>
+    <string name="paywall_best_value">NILAI TERBAIK</string>
+    <string name="paywall_pending">Pembelian tertunda konfirmasi toko…</string>
+    <string name="btn_restore_purchases">Pulihkan Pembelian</string>
+    <string name="btn_unlock_plan">Pilih Paket</string>
+
+    <string name="msg_quote_saved">Menyimpan %1$s ke riwayat bengkel</string>
+    <string name="msg_pdf_generated">Kutipan PDF dihasilkan: %1$s</string>
+    <string name="msg_dxf_cleaned">DXF bersih diekspor: %1$s</string>
+    <string name="msg_file_too_large">Berkas melebihi batas keamanan 5 MB</string>
+    <string name="msg_parse_error">Tidak dapat mengurai entitas vektor dari berkas</string>
+</resources>

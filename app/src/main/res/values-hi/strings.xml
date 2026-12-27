@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">नवीनतम वेक्टर कोट</string>
+    <string name="widget_description">आपका सबसे हालिया DXF या SVG फैब्रिकेशन कोट और मशीन चक्र समय दिखाता है।</string>
+    <string name="widget_open_canvas">CAD वर्कबेंच खोलें</string>
+    <string name="shortcut_import_short">DXF आयात करें</string>
+    <string name="shortcut_import_long">DXF या SVG फ़ाइल आयात करें</string>
+    <string name="shortcut_ai_short">AI स्केच</string>
+    <string name="shortcut_ai_long">AI ब्लूप्रिंट कोट</string>
+
+    <string name="cd_import_vector">DXF या SVG आयात करें</string>
+    <string name="cd_ai_sketch">AI ब्लूप्रिंट स्केच कोट</string>
+    <string name="cd_saved_quotes">सहेजे गए कोट्स का इतिहास</string>
+    <string name="cd_settings">शॉप सेटिंग्स</string>
+    <string name="cd_fit_canvas">ज्यामिति को स्क्रीन पर फिट करें</string>
+    <string name="cd_expand_estimator">एস্টিमेटर शीट टॉगल करें</string>
+    <string name="cd_cad_canvas">इंटरैक्टिव पैन और ज़ूम वेक्टर CAD कैनवास</string>
+    <string name="cd_close_sheet">बंद करें</string>
+    <string name="cd_delete_quote">कोट हटाएं</string>
+    <string name="cd_decrease_qty">मात्रा घटाएं</string>
+    <string name="cd_increase_qty">मात्रा बढ़ाएं</string>
+
+    <string name="badge_pro">प्रो</string>
+    <string name="badge_free">फ्री</string>
+    <string name="unit_mm">मिमी</string>
+    <string name="unit_inch">इंच</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_cut">कट</string>
+    <string name="filter_engrave">नक्काशी</string>
+    <string name="filter_drill">ड्रिल</string>
+    <string name="chip_pierce_order">पियर्स क्रम</string>
+    <string name="chip_animate_path">पाथ ट्रेस करें</string>
+    <string name="warning_open_loops">%1$d खुले लूप</string>
+    <string name="warning_duplicates">%1$d डुप्लीकेट हटाए गए</string>
+
+    <string name="hud_footprint">फुटप्रिंट</string>
+    <string name="hud_cut_length">कट पाथ</string>
+    <string name="hud_pierces">पियर्स</string>
+    <string name="hud_machine_time">चक्र समय</string>
+    <string name="hud_unit_price">यूनिट कोट</string>
+    <string name="hud_batch_total">बैच कुल</string>
+    <string name="action_expand_estimator">एस्टीमेटर</string>
+    <string name="action_collapse_estimator">सं सिकोड़ें</string>
+
+    <string name="tab_geometry">ज्यामिति</string>
+    <string name="tab_machine">मशीन</string>
+    <string name="tab_quote">कोट</string>
+
+    <string name="section_vector_health">कंटूर स्वास्थ्य एवं kerf</string>
+    <string name="section_layers">वेक्टर लेयर्स</string>
+    <string name="section_quick_samples">शॉप सैंपल पार्ट्स</string>
+    <string name="label_kerf_comp">Kerf चौड़ाई समायोजन</string>
+    <string name="label_kerf_value">Kerf भत्ते: %1$.2f मिमी</string>
+    <string name="label_open_loops_ok">सभी कट कंटूर बंद हैं</string>
+    <string name="label_layer_stats">%1$d एंटिटीज · %2$d पियर्स</string>
+    <string name="sample_flange">फ्लैंज ब्रैकेट (DXF)</string>
+    <string name="sample_gusset">गसेट खुला लूप (DXF)</string>
+    <string name="sample_panel">कंट्रोल पैनल (SVG)</string>
+    <string name="btn_import_dxf_svg">DXF / SVG फ़ाइल खोलें</string>
+
+    <string name="section_machine_preset">मशीन प्रक्रिया प्रीसेट</string>
+    <string name="section_kinematics">ट्रैपेज़ॉइडल कीनेमैटिक्स</string>
+    <string name="section_time_breakdown">चक्र समय विवरण</string>
+    <string name="label_cut_feed">कट फीड (मिमी/मिनट)</string>
+    <string name="label_acceleration">त्वरण (मिमी/सेकंड²)</string>
+    <string name="label_pierce_delay">पियर्स विलंब (सेकंड)</string>
+    <string name="label_shop_rate">शॉप प्रति घंटा दर ($/घंटा)</string>
+    <string name="label_time_cut">कट गति</string>
+    <string name="label_time_engrave">नक्काशी</string>
+    <string name="label_time_drill">ड्रिल चक्र</string>
+    <string name="label_time_rapid">रैपिड ट्रैवल</string>
+    <string name="label_time_pierce">पियर्स ड्वेल</string>
+
+    <string name="section_material_spec">मटेरियल शीट</string>
+    <string name="section_pricing_controls">मूल्य निर्धारण और बैच नियंत्रण</string>
+    <string name="section_cost_breakdown">आइटमवार लागत सारांश</string>
+    <string name="label_quantity">बैच मात्रा</string>
+    <string name="label_setup_fee">सेटअप शुल्क ($)</string>
+    <string name="label_margin_pct" formatted="false">लाभ मार्जिन (%)</string>
+    <string name="label_batch_nesting">प्रो बैच शीट नेस्टिंग</string>
+    <string name="label_nesting_summary">%1$d/शीट · %2$d शीट · %3$.0f%% उपयोग</string>
+    <string name="label_cost_machine">मशीन रनटाइम</string>
+    <string name="label_cost_consumables">गैस, बिजली और बिट घिसाव</string>
+    <string name="label_cost_material">मटेरियल शेयर</string>
+    <string name="label_cost_setup">अमोर्टीकृत सेटअप</string>
+    <string name="label_gross_profit">अनुमानित सकल लाभ</string>
+
+    <string name="btn_save_quote">कोट सहेजें</string>
+    <string name="btn_share_text">टेक्स्ट साझा करें</string>
+    <string name="btn_export_csv">CSV निर्यात करें</string>
+    <string name="btn_export_pdf">PDF कोट</string>
+    <string name="btn_export_dxf">स्वच्छ DXF</string>
+
+    <string name="sheet_import_title">वेक्टर पार्ट आयात करें</string>
+    <string name="sheet_import_subtitle">.dxf या .svg फ़ाइल लोड करें, कच्चा CAD मार्कअप पेस्ट करें, या शॉप सैंपल टेस्ट करें।</string>
+    <string name="label_paste_vector">कच्चा DXF या SVG पेस्ट करें</string>
+    <string name="btn_parse_pasted">मार्कअप पार्स करें</string>
+
+    <string name="sheet_ai_title">AI ब्लूप्रिंट एस्टीमेटर</string>
+    <string name="sheet_ai_subtitle">Gemini 2.5 Flash द्वारा संचालित — शॉप स्केच या RFQ नोट्स को आयाम और रफ कोट्स में बदलें।</string>
+    <string name="btn_pick_sketch_photo">स्केच फोटो चुनें</string>
+    <string name="label_rfq_notes">RFQ आयाम या मटेरियल नोट्स</string>
+    <string name="hint_rfq_notes">उदा. 180x120mm एल्युमिनियम 6061 ब्रैकेट, 6 M6 छेद</string>
+    <string name="btn_analyze_sketch">ब्लूप्रिंट विश्लेषण करें</string>
+    <string name="btn_apply_ai_quote">एस्टीमेटर पर लागू करें</string>
+    <string name="ai_offline_badge">ऑफ़लाइन पूर्वावलोकन अनुमान</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash लाइव</string>
+
+    <string name="sheet_history_title">सहेजे गए शॉप कोट्स</string>
+    <string name="history_empty_title">अभी तक कोई कोट सहेजा नहीं गया</string>
+    <string name="history_empty_body">DXF या SVG फ़ाइल का निरीक्षण करें और स्थानीय स्तर पर फैब्रिकेशन मार्जिन स्टोर करने के लिए कोट सहेजें टैप करें।</string>
+    <string name="analytics_pro_title">शॉप मार्जिन एनालिटिक्स</string>
+    <string name="analytics_summary">%1$d कोट्स · औसत मार्जिन %2$.1f%% · कुल $%3$.2f</string>
+    <string name="confirm_delete_title">सहेजा गया कोट हटाएं?</string>
+    <string name="confirm_delete_body">स्थानीय कोट इतिहास से %1$s हटाएं?</string>
+    <string name="btn_confirm_delete">हटाएं</string>
+    <string name="btn_cancel">रद्द करें</string>
+
+    <string name="sheet_settings_title">शॉप सेटिंग्स और सिंक</string>
+    <string name="label_shop_name">शॉप / कंपनी का नाम</string>
+    <string name="label_default_units">डिस्प्ले इकाइयां</string>
+    <string name="label_theme_mode">दिखावट</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="label_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="section_cloud_sync">multi-device क्लाउड सिंक</string>
+    <string name="btn_google_sign_in">Google से साइन इन करें</string>
+    <string name="btn_sign_out">साइन आउट</string>
+    <string name="btn_sync_now">कोट्स अभी सिंक करें</string>
+    <string name="cloud_signed_in_as">साइन इन किया गया: %1$s</string>
+    <string name="cloud_signed_out">ऑफ़लाइन मोड — शॉप कोट्स का बैकअप लेने के लिए वैकल्पिक रूप से साइन इन करें।</string>
+    <string name="cloud_signed_in_fallback">Google खाता</string>
+    <string name="section_subscription">VectorQuote प्रो लाइसेंस</string>
+    <string name="btn_open_paywall">प्रो प्लान देखें</string>
+    <string name="label_debug_pro_preview">डवलपर / ऑफ़लाइन प्रो पूर्वावलोकन</string>
+    <string name="label_debug_pro_desc">ऑफ़लाइन QA सत्यापन के लिए स्थानीय रूप से प्रो सुविधाएं अनलॉक करें।</string>
+
+    <string name="paywall_title">VectorQuote Pro में अपग्रेड करें</string>
+    <string name="paywall_subtitle">कमर्शियल कोटिंग पैकेट, Gemini 2.5 Flash ब्लूप्रिंट एनालाइज़र, बैच नेस्टिंग और क्लाउड सिंक।</string>
+    <string name="paywall_plan_monthly">मासिक प्रो</string>
+    <string name="paywall_plan_yearly">वार्षिक प्रो</string>
+    <string name="paywall_plan_lifetime">लाइफटाइम शॉप लाइसेंस</string>
+    <string name="paywall_best_value">सर्वश्रेष्ठ मूल्य</string>
+    <string name="paywall_pending">स्टोर पुष्टि लंबित…</string>
+    <string name="btn_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="btn_unlock_plan">प्लान चुनें</string>
+
+    <string name="msg_quote_saved">%1$s को शॉप इतिहास में सहेजा गया</string>
+    <string name="msg_pdf_generated">PDF कोट जनरेट किया गया: %1$s</string>
+    <string name="msg_dxf_cleaned">स्वच्छ DXF निर्यात किया गया: %1$s</string>
+    <string name="msg_file_too_large">फ़ाइल 5 MB सुरक्षा सीमा से अधिक है</string>
+    <string name="msg_parse_error">फ़ाइल से वेक्टर एंटिटीज़ पार्स नहीं की जा सकीं</string>
+</resources>

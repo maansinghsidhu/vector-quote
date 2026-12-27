@@ -1,0 +1,5 @@
+Rilascio iniziale v1.0.0:
+- Ispettore CAD DXF e SVG con zoom/pan e rilevamento contorni aperti e duplicati
+- Cinematica macchina trapezoidale, compensazione kerf e stima costi materiali
+- Supporto Share-Target e Open-With per file .dxf/.svg e widget Glance per la schermata home
+- Preventivi PDF professionali, esportazione DXF pulito, nesting lotti, analizzatore schizzi Gemini 2.5 Flash e sincronizzazione cloud

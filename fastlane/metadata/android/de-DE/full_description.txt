@@ -1,0 +1,16 @@
+VectorQuote verwandelt jede DXF- oder SVG-Datei direkt auf Ihrem Smartphone in ein sofortiges CNC-Fräs-, Laser- oder Plasmaschneideangebot – 100 % offline, ohne Werbung und ohne Registrierungszwang.
+
+CAD-DATEIEN IN DER WERKSTATT PRÜFEN
+- Öffnen Sie .dxf- und .svg-Dateien direkt aus E-Mail, WhatsApp oder dem Dateimanager.
+- Hardware-beschleunigte CAD-Vektorenleinwand zum Schwenken und Zoomen.
+- Automatische Erkennung offener Schnittkonturen, Entfernung von Duplikaten und Vorschau der Einstechreihenfolge.
+
+KINEMATIK & SCHNITTFUGENKOMPENSATION
+- Zykluszeitberechnung mit trapezförmiger Beschleunigung und Eckendefinition.
+- Schnittfugenkompensation (Kerf) für geschlossene Schleifen und Verschleißkosten.
+- Anpassbare Voreinstellungen für CO2-Laser, Faserlaser, CNC-Fräsen und Plasmaschneiden.
+
+PROFESSIONELLE WERKSTATTWERKZEUGE
+- Erstellen Sie professionelle PDF-Angebote mit Vorschaubild und exportieren Sie saubere DXF-Dateien.
+- Analysieren Sie Werkstattskizzen oder RFQ-Notizen mit Gemini 2.5 Flash für Maße und Stückzahlen.
+- Plattennestung für Chargen und optionale Cloud-Synchronisierung.

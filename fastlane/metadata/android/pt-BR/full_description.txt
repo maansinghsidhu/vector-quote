@@ -1,0 +1,16 @@
+O VectorQuote converte qualquer arquivo DXF ou SVG em uma cotação instantânea de corte a laser, plasma ou fresadora CNC direto no seu celular: 100% offline, sem anúncios e sem cadastros obrigatórios.
+
+INSPECIONE ARQUIVOS CAD NA OFICINA
+- Abra arquivos .dxf e .svg diretamente do e-mail, WhatsApp ou arquivos via Android.
+- Tela CAD tátil com zoom e pan acelerados por hardware.
+- Detecta automaticamente contornos abertos com halos de folga, remove duplicados e visualiza a ordem de perfuração.
+
+CINEMÁTICA E COMPENSAÇÃO DE KERF
+- Estimativa de tempo de ciclo com aceleração trapezoidal e desaceleração em cantos.
+- Compensación de largura de kerf para loops de corte fechados e custos de consumíveis.
+- Predefinições personalizables para laser CO2, laser de fibra, router e plasma CNC.
+
+FERRAMENTAS PROFISSIONAIS DE OFICINA
+- Gere cotações em PDF profissionais com miniatura e exporte DXF limpos.
+- Analise esboços de oficina ou notas RFQ com o Gemini 2.5 Flash para obter dimensões aproximadas.
+- Aninhamento de chapas para múltiplos lotes e sincronização opcional na nuvem.

@@ -1,0 +1,5 @@
+Initial v1.0.0 release:
+- Spatial pan/zoom DXF & SVG CAD inspector with open-loop and duplicate segment detection
+- Trapezoidal machine kinematics, kerf compensation, and material sheet cost estimator
+- Share-target & Open-With support for .dxf/.svg attachments plus home screen Glance widget
+- Pro PDF fabrication quotes, cleaned DXF export, batch nesting, Gemini 2.5 Flash sketch analyzer, and cloud sync
