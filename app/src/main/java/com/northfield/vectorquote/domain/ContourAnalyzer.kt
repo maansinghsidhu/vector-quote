@@ -140,49 +140,10 @@ object ContourAnalyzer {
         val remaining = segments.toMutableList()
         val rawLoops = mutableListOf<ContourLoop>()
         var nextId = 1
-
         while (remaining.isNotEmpty()) {
-            val seed = remaining.removeAt(0)
-            val chain = mutableListOf(seed)
-            var currentStart = seed.start
-            var currentEnd = seed.end
-            var extended = true
-
-            while (extended && currentStart.distanceTo(currentEnd) > ENDPOINT_TOLERANCE_MM) {
-                val fwd = popConnected(remaining, seed.layer, currentEnd, matchStartFirst = true)
-                if (fwd != null) {
-                    chain.add(fwd)
-                    currentEnd = fwd.end
-                } else {
-                    val bwd = popConnected(remaining, seed.layer, currentStart, matchStartFirst = false)
-                    if (bwd != null) {
-                        chain.add(0, bwd)
-                        currentStart = bwd.start
-                    } else {
-                        extended = false
-                    }
-                }
-            }
-
-            val gap = currentStart.distanceTo(currentEnd)
-            val closed = gap <= ENDPOINT_TOLERANCE_MM && chain.size >= 1
-            rawLoops.add(
-                ContourLoop(
-                    id = nextId++,
-                    segments = chain,
-                    isClosed = closed,
-                    gapMm = if (closed) 0.0 else gap,
-                    perimeterMm = chain.sumOf { it.lengthMm },
-                    startPoint = currentStart,
-                    endPoint = currentEnd,
-                    layer = seed.layer,
-                    layerType = seed.layerType,
-                    pierceOrder = 0,
-                ),
-            )
+            rawLoops.add(chainSingleContour(remaining, nextId++))
         }
 
-        // Order contours by nearest-neighbor travel starting from origin (0, 0)
         val ordered = mutableListOf<ContourLoop>()
         val pool = rawLoops.toMutableList()
         var cursor = Point2D(0.0, 0.0)
@@ -194,6 +155,45 @@ object ContourAnalyzer {
             cursor = chosen.endPoint
         }
         return ordered
+    }
+
+    private fun chainSingleContour(remaining: MutableList<VectorSegment>, id: Int): ContourLoop {
+        val seed = remaining.removeAt(0)
+        val chain = mutableListOf(seed)
+        var currentStart = seed.start
+        var currentEnd = seed.end
+        var extended = true
+
+        while (extended && currentStart.distanceTo(currentEnd) > ENDPOINT_TOLERANCE_MM) {
+            val fwd = popConnected(remaining, seed.layer, currentEnd, matchStartFirst = true)
+            if (fwd != null) {
+                chain.add(fwd)
+                currentEnd = fwd.end
+            } else {
+                val bwd = popConnected(remaining, seed.layer, currentStart, matchStartFirst = false)
+                if (bwd != null) {
+                    chain.add(0, bwd)
+                    currentStart = bwd.start
+                } else {
+                    extended = false
+                }
+            }
+        }
+
+        val gap = currentStart.distanceTo(currentEnd)
+        val closed = gap <= ENDPOINT_TOLERANCE_MM && chain.isNotEmpty()
+        return ContourLoop(
+            id = id,
+            segments = chain,
+            isClosed = closed,
+            gapMm = if (closed) 0.0 else gap,
+            perimeterMm = chain.sumOf { it.lengthMm },
+            startPoint = currentStart,
+            endPoint = currentEnd,
+            layer = seed.layer,
+            layerType = seed.layerType,
+            pierceOrder = 0,
+        )
     }
 
     private fun popConnected(

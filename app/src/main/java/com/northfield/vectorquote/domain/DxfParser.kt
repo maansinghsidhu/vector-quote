@@ -14,6 +14,12 @@ object DxfParser {
 
     private data class VertexWithBulge(val point: Point2D, val bulge: Double = 0.0)
 
+    private data class ParseContext(
+        val pairs: List<Pair<Int, String>>,
+        val scale: Double,
+        val out: MutableList<VectorSegment>,
+    )
+
     private data class PolyEmitSpec(
         val vertices: List<VertexWithBulge>,
         val isClosed: Boolean,
@@ -71,6 +77,7 @@ object DxfParser {
 
     private fun parseEntities(pairs: List<Pair<Int, String>>, scale: Double): List<VectorSegment> {
         val segments = mutableListOf<VectorSegment>()
+        val ctx = ParseContext(pairs, scale, segments)
         var inEntities = false
         var idx = 0
         var nextId = 1
@@ -90,7 +97,7 @@ object DxfParser {
                     entityPairs.add(pairs[idx])
                     idx++
                 }
-                val (newIdx, newId) = dispatchEntity(entityType, entityPairs, pairs, idx, scale, nextId, segments)
+                val (newIdx, newId) = dispatchEntity(ctx, entityType, entityPairs, idx, nextId)
                 idx = newIdx
                 nextId = newId
             } else {
@@ -101,21 +108,19 @@ object DxfParser {
     }
 
     private fun dispatchEntity(
+        ctx: ParseContext,
         entityType: String,
         entityPairs: List<Pair<Int, String>>,
-        allPairs: List<Pair<Int, String>>,
         currentIdx: Int,
-        scale: Double,
         nextId: Int,
-        out: MutableList<VectorSegment>,
     ): Pair<Int, Int> {
         return when (entityType) {
-            "LINE" -> currentIdx to appendLine(entityPairs, scale, nextId, out)
-            "CIRCLE" -> currentIdx to appendCircle(entityPairs, scale, nextId, out)
-            "ARC" -> currentIdx to appendArc(entityPairs, scale, nextId, out)
-            "LWPOLYLINE" -> currentIdx to appendLwPolyline(entityPairs, scale, nextId, out)
-            "SPLINE" -> currentIdx to appendSpline(entityPairs, scale, nextId, out)
-            "POLYLINE" -> readClassicPolyline(allPairs, currentIdx, entityPairs, scale, nextId, out)
+            "LINE" -> currentIdx to appendLine(entityPairs, ctx.scale, nextId, ctx.out)
+            "CIRCLE" -> currentIdx to appendCircle(entityPairs, ctx.scale, nextId, ctx.out)
+            "ARC" -> currentIdx to appendArc(entityPairs, ctx.scale, nextId, ctx.out)
+            "LWPOLYLINE" -> currentIdx to appendLwPolyline(entityPairs, ctx.scale, nextId, ctx.out)
+            "SPLINE" -> currentIdx to appendSpline(entityPairs, ctx.scale, nextId, ctx.out)
+            "POLYLINE" -> readClassicPolyline(ctx, currentIdx, entityPairs, nextId)
             else -> currentIdx to nextId
         }
     }
@@ -253,7 +258,7 @@ object DxfParser {
             val v1 = spec.vertices[i]
             val v2 = spec.vertices[(i + 1) % spec.vertices.size]
             if (abs(v1.bulge) > 1e-4) {
-                id = emitBulgeArc(v1, v2.point, spec.layer, layerType, spec.entityType, id, out)
+                id = emitBulgeArc(v1, v2.point, spec, layerType, id, out)
             } else {
                 val len = v1.point.distanceTo(v2.point)
                 if (len > 1e-4) {
@@ -267,9 +272,8 @@ object DxfParser {
     private fun emitBulgeArc(
         v1: VertexWithBulge,
         p2: Point2D,
-        layer: String,
+        spec: PolyEmitSpec,
         layerType: VectorLayerType,
-        entityType: String,
         startId: Int,
         out: MutableList<VectorSegment>,
     ): Int {
@@ -295,9 +299,9 @@ object DxfParser {
                     start = Point2D(cx + radius * cos(a1), cy + radius * sin(a1)),
                     end = Point2D(cx + radius * cos(a2), cy + radius * sin(a2)),
                     lengthMm = segLen,
-                    layer = layer,
+                    layer = spec.layer,
                     layerType = layerType,
-                    entityType = entityType,
+                    entityType = spec.entityType,
                 ),
             )
         }
@@ -341,13 +345,13 @@ object DxfParser {
     }
 
     private fun readClassicPolyline(
-        pairs: List<Pair<Int, String>>,
+        ctx: ParseContext,
         startIdx: Int,
         headerProps: List<Pair<Int, String>>,
-        scale: Double,
         startId: Int,
-        out: MutableList<VectorSegment>,
     ): Pair<Int, Int> {
+        val pairs = ctx.pairs
+        val scale = ctx.scale
         val layer = layerOf(headerProps)
         val isClosed = (firstDouble(headerProps, 70).toInt() and 1) != 0
         val vertices = mutableListOf<VertexWithBulge>()
@@ -375,7 +379,7 @@ object DxfParser {
                 idx++
             }
         }
-        val nextId = emitPolyVertices(PolyEmitSpec(vertices, isClosed, layer, "POLYLINE"), startId, out)
+        val nextId = emitPolyVertices(PolyEmitSpec(vertices, isClosed, layer, "POLYLINE"), startId, ctx.out)
         return idx to nextId
     }
 

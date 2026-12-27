@@ -113,14 +113,14 @@ object SvgParser {
                 val cx = attrD(element, "cx") * scale
                 val cy = attrD(element, "cy") * scale
                 val r = attrD(element, "r") * scale
-                id = emitEllipse(cx, cy, r, r, target.copy(entityType = "SVG_CIRCLE"), id)
+                id = emitEllipse(Point2D(cx, cy), r, r, target.copy(entityType = "SVG_CIRCLE"), id)
             }
             "ellipse" -> {
                 val cx = attrD(element, "cx") * scale
                 val cy = attrD(element, "cy") * scale
                 val rx = attrD(element, "rx") * scale
                 val ry = attrD(element, "ry") * scale
-                id = emitEllipse(cx, cy, rx, ry, target.copy(entityType = "SVG_ELLIPSE"), id)
+                id = emitEllipse(Point2D(cx, cy), rx, ry, target.copy(entityType = "SVG_ELLIPSE"), id)
             }
             "polygon", "polyline" -> {
                 val pts = parseNumbers(element.getAttribute("points"))
@@ -154,8 +154,7 @@ object SvgParser {
     }
 
     private fun emitEllipse(
-        cx: Double,
-        cy: Double,
+        center: Point2D,
         rx: Double,
         ry: Double,
         target: EmitTarget,
@@ -166,8 +165,8 @@ object SvgParser {
         for (s in 0 until CIRCLE_STEPS) {
             val a1 = 2.0 * PI * s / CIRCLE_STEPS
             val a2 = 2.0 * PI * (s + 1) / CIRCLE_STEPS
-            val p1 = Point2D(cx + rx * cos(a1), cy + ry * sin(a1))
-            val p2 = Point2D(cx + rx * cos(a2), cy + ry * sin(a2))
+            val p1 = Point2D(center.x + rx * cos(a1), center.y + ry * sin(a1))
+            val p2 = Point2D(center.x + rx * cos(a2), center.y + ry * sin(a2))
             id = addSeg(p1, p2, target, id)
         }
         return id
