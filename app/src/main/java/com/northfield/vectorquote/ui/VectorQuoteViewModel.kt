@@ -15,6 +15,7 @@ import com.northfield.vectorquote.data.billing.PlayBillingManager
 import com.northfield.vectorquote.data.billing.ProPlanId
 import com.northfield.vectorquote.data.cloud.CloudSyncRepository
 import com.northfield.vectorquote.data.cloud.CloudSyncState
+import com.northfield.vectorquote.data.export.PdfQuoteInput
 import com.northfield.vectorquote.data.export.QuoteDocumentExporter
 import com.northfield.vectorquote.data.local.SavedQuoteEntity
 import com.northfield.vectorquote.data.local.ShopPreferences
@@ -549,12 +550,14 @@ class VectorQuoteViewModel @JvmOverloads constructor(
         }
         viewModelScope.launch(Dispatchers.IO) {
             val file = exporter.generatePdfQuote(
-                shopName = s.preferences.shopName,
-                job = s.job,
-                machine = s.selectedMachine,
-                material = s.selectedMaterial,
-                params = s.quoteParams,
-                breakdown = s.breakdown,
+                PdfQuoteInput(
+                    shopName = s.preferences.shopName,
+                    job = s.job,
+                    machine = s.selectedMachine,
+                    material = s.selectedMaterial,
+                    params = s.quoteParams,
+                    breakdown = s.breakdown,
+                ),
             )
             val msg = getApplication<Application>().getString(R.string.msg_pdf_generated, file.name)
             _uiState.update { it.copy(lastGeneratedPdfName = file.name, snackbarMessage = msg) }

@@ -7,10 +7,9 @@ object CsvSanitizer {
 
     fun sanitizeCell(raw: String): String {
         val trimmedLeading = raw.trimStart()
-        val safe = if (
-            (raw.isNotEmpty() && raw[0] in DANGEROUS_PREFIXES) ||
-            (trimmedLeading.isNotEmpty() && trimmedLeading[0] in DANGEROUS_PREFIXES)
-        ) {
+        val startsRawDangerous = raw.firstOrNull() in DANGEROUS_PREFIXES
+        val startsTrimmedDangerous = trimmedLeading.firstOrNull() in DANGEROUS_PREFIXES
+        val safe = if (startsRawDangerous || startsTrimmedDangerous) {
             "'$raw"
         } else {
             raw
@@ -70,7 +69,10 @@ object CsvSanitizer {
         appendLine("Machine: ${machine.name} | Material: ${material.name}")
         appendLine("Cut Path: ${format2(breakdown.kerfCompensatedCutLengthMm)} mm | Pierces: ${job.pierceCount}")
         appendLine("Machine Time: ${format2(breakdown.totalMachineMinutes)} min/part")
-        appendLine("Qty ${params.quantity}: $${format2(breakdown.unitSellPrice)}/ea -> Total $${format2(breakdown.batchTotalPrice)}")
+        appendLine(
+            "Qty ${params.quantity}: $${format2(breakdown.unitSellPrice)}/ea -> " +
+                "Total $${format2(breakdown.batchTotalPrice)}",
+        )
     }
 
     private fun format2(v: Double): String = String.format(Locale.US, "%.2f", v)

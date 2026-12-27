@@ -79,7 +79,8 @@ object QuoteCalculator {
             spacingMm = params.partSpacingMm.coerceAtLeast(0.0),
         )
 
-        val singlePartAreaM2 = ((job.widthMm + params.partSpacingMm) * (job.heightMm + params.partSpacingMm)) / 1_000_000.0
+        val singlePartAreaM2 =
+            ((job.widthMm + params.partSpacingMm) * (job.heightMm + params.partSpacingMm)) / 1_000_000.0
         val singlePartMatCost = singlePartAreaM2 * material.costPerSqMeter *
             (1.0 + material.scrapFactorPercent / 100.0)
         val materialCostPerPart = if (params.useBatchNesting) {

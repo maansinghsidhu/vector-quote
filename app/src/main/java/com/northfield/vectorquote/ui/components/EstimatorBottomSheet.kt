@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -92,7 +91,6 @@ fun EstimatorBottomSheet(
     onExportCleanedDxf: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptics = LocalHapticFeedback.current
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -103,160 +101,203 @@ fun EstimatorBottomSheet(
         shadowElevation = 10.dp,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Persistent Live Quote Bar
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.hud_unit_price),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = String.format(Locale.US, "$%.2f", state.breakdown.unitSellPrice),
-                        style = TabularMonoLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.testTag("tv_unit_price"),
-                    )
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.hud_machine_time),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = String.format(Locale.US, "%.2f min", state.breakdown.totalMachineMinutes),
-                        style = TabularMonoMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.testTag("tv_machine_time"),
-                    )
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.hud_batch_total),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = String.format(Locale.US, "$%.2f", state.breakdown.batchTotalPrice),
-                        style = TabularMonoMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.testTag("tv_batch_total"),
-                    )
-                }
-                Button(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onToggleExpanded(!state.sheetExpanded)
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_toggle_estimator"),
-                ) {
-                    Icon(
-                        imageVector = if (state.sheetExpanded) {
-                            Icons.Outlined.ExpandMore
-                        } else {
-                            Icons.Outlined.ExpandLess
-                        },
-                        contentDescription = stringResource(R.string.cd_expand_estimator),
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = if (state.sheetExpanded) {
-                            stringResource(R.string.action_collapse_estimator)
-                        } else {
-                            stringResource(R.string.action_expand_estimator)
-                        },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-
+            LiveQuoteHeaderBar(state = state, onToggleExpanded = onToggleExpanded)
             AnimatedVisibility(
                 visible = state.sheetExpanded,
                 enter = expandVertically(),
                 exit = shrinkVertically(),
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 420.dp),
-                ) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
-                    TabRow(selectedTabIndex = state.estimatorTab) {
-                        Tab(
-                            selected = state.estimatorTab == 0,
-                            onClick = { onSelectTab(0) },
-                            modifier = Modifier.testTag("tab_geometry"),
-                            text = { Text(stringResource(R.string.tab_geometry), maxLines = 1) },
-                        )
-                        Tab(
-                            selected = state.estimatorTab == 1,
-                            onClick = { onSelectTab(1) },
-                            modifier = Modifier.testTag("tab_machine"),
-                            text = { Text(stringResource(R.string.tab_machine), maxLines = 1) },
-                        )
-                        Tab(
-                            selected = state.estimatorTab == 2,
-                            onClick = { onSelectTab(2) },
-                            modifier = Modifier.testTag("tab_quote"),
-                            text = { Text(stringResource(R.string.tab_quote), maxLines = 1) },
-                        )
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState())
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        when (state.estimatorTab) {
-                            0 -> GeometryTabContent(
-                                state = state,
-                                onToggleKerf = onToggleKerf,
-                                onSelectSample = onSelectSample,
-                                onOpenImportSheet = onOpenImportSheet,
-                            )
-                            1 -> MachineTabContent(
-                                state = state,
-                                onSelectMachine = onSelectMachine,
-                                onUpdateFeed = onUpdateFeed,
-                                onUpdateAccel = onUpdateAccel,
-                                onUpdatePierceDelay = onUpdatePierceDelay,
-                                onUpdateShopRate = onUpdateShopRate,
-                            )
-                            else -> QuoteTabContent(
-                                state = state,
-                                onSelectMaterial = onSelectMaterial,
-                                onUpdateQuantity = onUpdateQuantity,
-                                onUpdateSetupFee = onUpdateSetupFee,
-                                onUpdateMargin = onUpdateMargin,
-                                onToggleBatchNesting = onToggleBatchNesting,
-                                onSaveQuote = onSaveQuote,
-                                onShareText = onShareText,
-                                onExportCsv = onExportCsv,
-                                onExportPdf = onExportPdf,
-                                onExportCleanedDxf = onExportCleanedDxf,
-                            )
-                        }
-                    }
-                }
+                ExpandedEstimatorBody(
+                    state = state,
+                    onSelectTab = onSelectTab,
+                    onToggleKerf = onToggleKerf,
+                    onSelectSample = onSelectSample,
+                    onOpenImportSheet = onOpenImportSheet,
+                    onSelectMachine = onSelectMachine,
+                    onUpdateFeed = onUpdateFeed,
+                    onUpdateAccel = onUpdateAccel,
+                    onUpdatePierceDelay = onUpdatePierceDelay,
+                    onUpdateShopRate = onUpdateShopRate,
+                    onSelectMaterial = onSelectMaterial,
+                    onUpdateQuantity = onUpdateQuantity,
+                    onUpdateSetupFee = onUpdateSetupFee,
+                    onUpdateMargin = onUpdateMargin,
+                    onToggleBatchNesting = onToggleBatchNesting,
+                    onSaveQuote = onSaveQuote,
+                    onShareText = onShareText,
+                    onExportCsv = onExportCsv,
+                    onExportPdf = onExportPdf,
+                    onExportCleanedDxf = onExportCleanedDxf,
+                )
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LiveQuoteHeaderBar(
+    state: VectorWorkbenchUiState,
+    onToggleExpanded: (Boolean) -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.hud_unit_price),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = String.format(Locale.US, "$%.2f", state.breakdown.unitSellPrice),
+                style = TabularMonoLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("tv_unit_price"),
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.hud_machine_time),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = String.format(Locale.US, "%.2f min", state.breakdown.totalMachineMinutes),
+                style = TabularMonoMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.testTag("tv_machine_time"),
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.hud_batch_total),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = String.format(Locale.US, "$%.2f", state.breakdown.batchTotalPrice),
+                style = TabularMonoMedium,
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.testTag("tv_batch_total"),
+            )
+        }
+        Button(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onToggleExpanded(!state.sheetExpanded)
+            },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_toggle_estimator"),
+        ) {
+            Icon(
+                imageVector = if (state.sheetExpanded) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess,
+                contentDescription = stringResource(R.string.cd_expand_estimator),
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = if (state.sheetExpanded) {
+                    stringResource(R.string.action_collapse_estimator)
+                } else {
+                    stringResource(R.string.action_expand_estimator)
+                },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExpandedEstimatorBody(
+    state: VectorWorkbenchUiState,
+    onSelectTab: (Int) -> Unit,
+    onToggleKerf: () -> Unit,
+    onSelectSample: (String) -> Unit,
+    onOpenImportSheet: () -> Unit,
+    onSelectMachine: (MachinePreset) -> Unit,
+    onUpdateFeed: (Double) -> Unit,
+    onUpdateAccel: (Double) -> Unit,
+    onUpdatePierceDelay: (Double) -> Unit,
+    onUpdateShopRate: (Double) -> Unit,
+    onSelectMaterial: (MaterialPreset) -> Unit,
+    onUpdateQuantity: (Int) -> Unit,
+    onUpdateSetupFee: (Double) -> Unit,
+    onUpdateMargin: (Double) -> Unit,
+    onToggleBatchNesting: () -> Unit,
+    onSaveQuote: () -> Unit,
+    onShareText: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+    onExportCleanedDxf: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 420.dp),
+    ) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+        TabRow(selectedTabIndex = state.estimatorTab) {
+            Tab(
+                selected = state.estimatorTab == 0,
+                onClick = { onSelectTab(0) },
+                modifier = Modifier.testTag("tab_geometry"),
+                text = { Text(stringResource(R.string.tab_geometry), maxLines = 1) },
+            )
+            Tab(
+                selected = state.estimatorTab == 1,
+                onClick = { onSelectTab(1) },
+                modifier = Modifier.testTag("tab_machine"),
+                text = { Text(stringResource(R.string.tab_machine), maxLines = 1) },
+            )
+            Tab(
+                selected = state.estimatorTab == 2,
+                onClick = { onSelectTab(2) },
+                modifier = Modifier.testTag("tab_quote"),
+                text = { Text(stringResource(R.string.tab_quote), maxLines = 1) },
+            )
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            when (state.estimatorTab) {
+                0 -> GeometryTabContent(state, onToggleKerf, onSelectSample, onOpenImportSheet)
+                1 -> MachineTabContent(
+                    state,
+                    onSelectMachine,
+                    onUpdateFeed,
+                    onUpdateAccel,
+                    onUpdatePierceDelay,
+                    onUpdateShopRate,
+                )
+                else -> QuoteTabContent(
+                    state,
+                    onSelectMaterial,
+                    onUpdateQuantity,
+                    onUpdateSetupFee,
+                    onUpdateMargin,
+                    onToggleBatchNesting,
+                    onSaveQuote,
+                    onShareText,
+                    onExportCsv,
+                    onExportPdf,
+                    onExportCleanedDxf,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun GeometryTabContent(
     state: VectorWorkbenchUiState,
@@ -265,13 +306,49 @@ private fun GeometryTabContent(
     onOpenImportSheet: () -> Unit,
 ) {
     val unit = state.preferences.displayUnit
-    val div = unit.mmPerUnit
-    val haptics = LocalHapticFeedback.current
+    Text(stringResource(R.string.section_vector_health), style = MaterialTheme.typography.titleMedium)
+    ContourHealthCard(state = state, onToggleKerf = onToggleKerf)
 
-    Text(
-        text = stringResource(R.string.section_vector_health),
-        style = MaterialTheme.typography.titleMedium,
-    )
+    Text(stringResource(R.string.section_layers), style = MaterialTheme.typography.titleMedium)
+    for (layer in state.job.layerSummaries) {
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = layer.layerName, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.label_layer_stats, layer.entityCount, layer.pierceCount),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = formatLength(layer.totalLengthMm, unit, unit.mmPerUnit),
+                    style = TabularMonoMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+    }
+
+    Text(stringResource(R.string.section_quick_samples), style = MaterialTheme.typography.titleMedium)
+    SampleButtonsRow(onSelectSample = onSelectSample, onOpenImportSheet = onOpenImportSheet)
+}
+
+@Composable
+private fun ContourHealthCard(
+    state: VectorWorkbenchUiState,
+    onToggleKerf: () -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         modifier = Modifier.fillMaxWidth(),
@@ -283,10 +360,7 @@ private fun GeometryTabContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.label_kerf_comp),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
+                    Text(stringResource(R.string.label_kerf_comp), style = MaterialTheme.typography.bodyLarge)
                     Text(
                         text = stringResource(R.string.label_kerf_value, state.selectedMachine.kerfWidthMm),
                         style = TabularMonoSmall,
@@ -324,44 +398,14 @@ private fun GeometryTabContent(
             }
         }
     }
+}
 
-    Text(
-        text = stringResource(R.string.section_layers),
-        style = MaterialTheme.typography.titleMedium,
-    )
-    for (layer in state.job.layerSummaries) {
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(text = layer.layerName, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = stringResource(R.string.label_layer_stats, layer.entityCount, layer.pierceCount),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Text(
-                    text = formatLength(layer.totalLengthMm, unit, div),
-                    style = TabularMonoMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-        }
-    }
-
-    Text(
-        text = stringResource(R.string.section_quick_samples),
-        style = MaterialTheme.typography.titleMedium,
-    )
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SampleButtonsRow(
+    onSelectSample: (String) -> Unit,
+    onOpenImportSheet: () -> Unit,
+) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -412,10 +456,7 @@ private fun MachineTabContent(
     onUpdatePierceDelay: (Double) -> Unit,
     onUpdateShopRate: (Double) -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.section_machine_preset),
-        style = MaterialTheme.typography.titleMedium,
-    )
+    Text(stringResource(R.string.section_machine_preset), style = MaterialTheme.typography.titleMedium)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -432,10 +473,7 @@ private fun MachineTabContent(
         }
     }
 
-    Text(
-        text = stringResource(R.string.section_kinematics),
-        style = MaterialTheme.typography.titleMedium,
-    )
+    Text(stringResource(R.string.section_kinematics), style = MaterialTheme.typography.titleMedium)
     KinematicsSliderRow(
         label = stringResource(R.string.label_cut_feed),
         valueText = String.format(Locale.US, "%.0f", state.selectedMachine.cutFeedMmPerMin),
@@ -465,10 +503,7 @@ private fun MachineTabContent(
         onValueChange = { onUpdateShopRate(it.toDouble()) },
     )
 
-    Text(
-        text = stringResource(R.string.section_time_breakdown),
-        style = MaterialTheme.typography.titleMedium,
-    )
+    Text(stringResource(R.string.section_time_breakdown), style = MaterialTheme.typography.titleMedium)
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         modifier = Modifier.fillMaxWidth(),
@@ -483,7 +518,6 @@ private fun MachineTabContent(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuoteTabContent(
     state: VectorWorkbenchUiState,
@@ -498,10 +532,7 @@ private fun QuoteTabContent(
     onExportPdf: () -> Unit,
     onExportCleanedDxf: () -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.section_material_spec),
-        style = MaterialTheme.typography.titleMedium,
-    )
+    Text(stringResource(R.string.section_material_spec), style = MaterialTheme.typography.titleMedium)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -518,10 +549,39 @@ private fun QuoteTabContent(
         }
     }
 
-    Text(
-        text = stringResource(R.string.section_pricing_controls),
-        style = MaterialTheme.typography.titleMedium,
+    Text(stringResource(R.string.section_pricing_controls), style = MaterialTheme.typography.titleMedium)
+    QuantityStepperRow(quantity = state.quoteParams.quantity, onUpdateQuantity = onUpdateQuantity)
+    KinematicsSliderRow(
+        label = stringResource(R.string.label_setup_fee),
+        valueText = String.format(Locale.US, "$%.0f", state.quoteParams.setupFee),
+        value = state.quoteParams.setupFee.toFloat(),
+        range = 0f..150f,
+        onValueChange = { onUpdateSetupFee(it.toDouble()) },
     )
+    KinematicsSliderRow(
+        label = stringResource(R.string.label_margin_pct),
+        valueText = String.format(Locale.US, "%.0f%%", state.quoteParams.marginPercent),
+        value = state.quoteParams.marginPercent.toFloat(),
+        range = 0f..120f,
+        onValueChange = { onUpdateMargin(it.toDouble()) },
+    )
+    BatchNestingCard(state = state, onToggleBatchNesting = onToggleBatchNesting)
+
+    Text(stringResource(R.string.section_cost_breakdown), style = MaterialTheme.typography.titleMedium)
+    CostBreakdownCard(state = state)
+
+    QuoteActionButtonsRow(
+        isProUnlocked = state.billingState.isProUnlocked,
+        onSaveQuote = onSaveQuote,
+        onShareText = onShareText,
+        onExportCsv = onExportCsv,
+        onExportPdf = onExportPdf,
+        onExportCleanedDxf = onExportCleanedDxf,
+    )
+}
+
+@Composable
+private fun QuantityStepperRow(quantity: Int, onUpdateQuantity: (Int) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -538,7 +598,7 @@ private fun QuoteTabContent(
                 Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.cd_decrease_qty))
             }
             Text(
-                text = state.quoteParams.quantity.toString(),
+                text = quantity.toString(),
                 style = TabularMonoLarge,
                 modifier = Modifier
                     .padding(horizontal = 8.dp)
@@ -554,22 +614,10 @@ private fun QuoteTabContent(
             }
         }
     }
+}
 
-    KinematicsSliderRow(
-        label = stringResource(R.string.label_setup_fee),
-        valueText = String.format(Locale.US, "$%.0f", state.quoteParams.setupFee),
-        value = state.quoteParams.setupFee.toFloat(),
-        range = 0f..150f,
-        onValueChange = { onUpdateSetupFee(it.toDouble()) },
-    )
-    KinematicsSliderRow(
-        label = stringResource(R.string.label_margin_pct),
-        valueText = String.format(Locale.US, "%.0f%%", state.quoteParams.marginPercent),
-        value = state.quoteParams.marginPercent.toFloat(),
-        range = 0f..120f,
-        onValueChange = { onUpdateMargin(it.toDouble()) },
-    )
-
+@Composable
+private fun BatchNestingCard(state: VectorWorkbenchUiState, onToggleBatchNesting: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         modifier = Modifier.fillMaxWidth(),
@@ -582,10 +630,7 @@ private fun QuoteTabContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.label_batch_nesting),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                Text(stringResource(R.string.label_batch_nesting), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     text = stringResource(
                         R.string.label_nesting_summary,
@@ -604,11 +649,10 @@ private fun QuoteTabContent(
             )
         }
     }
+}
 
-    Text(
-        text = stringResource(R.string.section_cost_breakdown),
-        style = MaterialTheme.typography.titleMedium,
-    )
+@Composable
+private fun CostBreakdownCard(state: VectorWorkbenchUiState) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.fillMaxWidth(),
@@ -621,7 +665,18 @@ private fun QuoteTabContent(
             CurrencyRow(stringResource(R.string.label_gross_profit), state.breakdown.grossProfitTotal)
         }
     }
+}
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuoteActionButtonsRow(
+    isProUnlocked: Boolean,
+    onSaveQuote: () -> Unit,
+    onShareText: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+    onExportCleanedDxf: () -> Unit,
+) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -667,7 +722,7 @@ private fun QuoteTabContent(
             Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
             Text(stringResource(R.string.btn_export_pdf))
-            if (!state.billingState.isProUnlocked) {
+            if (!isProUnlocked) {
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(Icons.Outlined.Verified, contentDescription = null, modifier = Modifier.size(14.dp))
             }
@@ -694,16 +749,9 @@ private fun KinematicsSliderRow(
     onValueChange: (Float) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(text = label, style = MaterialTheme.typography.bodyMedium)
-            Text(
-                text = valueText,
-                style = TabularMonoMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            Text(text = valueText, style = TabularMonoMedium, color = MaterialTheme.colorScheme.primary)
         }
         Slider(value = value, onValueChange = onValueChange, valueRange = range)
     }
@@ -711,33 +759,19 @@ private fun KinematicsSliderRow(
 
 @Composable
 private fun MetricRow(label: String, minutes: Double) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(text = label, style = MaterialTheme.typography.bodyMedium)
-        Text(
-            text = String.format(Locale.US, "%.2f min", minutes),
-            style = TabularMonoMedium,
-        )
+        Text(text = String.format(Locale.US, "%.2f min", minutes), style = TabularMonoMedium)
     }
 }
 
 @Composable
 private fun CurrencyRow(label: String, usd: Double) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(text = label, style = MaterialTheme.typography.bodyMedium)
-        Text(
-            text = String.format(Locale.US, "$%.2f", usd),
-            style = TabularMonoMedium,
-        )
+        Text(text = String.format(Locale.US, "$%.2f", usd), style = TabularMonoMedium)
     }
 }
 
-private fun formatLength(mm: Double, unit: LengthUnit, mmPerUnit: Double): String {
-    val converted = mm / mmPerUnit
-    return String.format(Locale.US, "%.1f %s", converted, unit.label)
-}
+private fun formatLength(mm: Double, unit: LengthUnit, mmPerUnit: Double): String =
+    String.format(Locale.US, "%.1f %s", mm / mmPerUnit, unit.label)

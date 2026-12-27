@@ -10,6 +10,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import com.northfield.vectorquote.BuildConfig
@@ -164,28 +165,7 @@ class CloudSyncRepository(
             for (doc in remoteSnap.documents) {
                 val id = doc.getString("id") ?: doc.id
                 if (localQuotes.none { it.id == id }) {
-                    val entity = SavedQuoteEntity(
-                        id = id,
-                        partName = doc.getString("partName") ?: "Synced Part",
-                        format = doc.getString("format") ?: "DXF",
-                        widthMm = doc.getDouble("widthMm") ?: 100.0,
-                        heightMm = doc.getDouble("heightMm") ?: 100.0,
-                        cutLengthMm = doc.getDouble("cutLengthMm") ?: 400.0,
-                        pierceCount = (doc.getLong("pierceCount") ?: 1L).toInt(),
-                        openLoopCount = (doc.getLong("openLoopCount") ?: 0L).toInt(),
-                        machineName = doc.getString("machineName") ?: "CO2 Laser 130W",
-                        materialName = doc.getString("materialName") ?: "Mild Steel A36 (3.0 mm)",
-                        quantity = (doc.getLong("quantity") ?: 1L).toInt(),
-                        machineMinutes = doc.getDouble("machineMinutes") ?: 1.0,
-                        unitPrice = doc.getDouble("unitPrice") ?: 25.0,
-                        batchTotalPrice = doc.getDouble("batchTotalPrice") ?: 25.0,
-                        marginPercent = doc.getDouble("marginPercent") ?: 30.0,
-                        createdAtEpochMs = doc.getLong("createdAtEpochMs") ?: System.currentTimeMillis(),
-                        updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
-                        rawVectorContent = "",
-                        syncedToCloud = true,
-                    )
-                    quoteDao.upsert(entity)
+                    quoteDao.upsert(documentToEntity(id, doc))
                     imported++
                 }
             }
@@ -203,6 +183,28 @@ class CloudSyncRepository(
             _state.update { it.copy(isSyncing = false, statusMessage = err.message ?: "Sync failed") }
         }
     }
+
+    private fun documentToEntity(id: String, doc: DocumentSnapshot): SavedQuoteEntity = SavedQuoteEntity(
+        id = id,
+        partName = doc.getString("partName") ?: "Synced Part",
+        format = doc.getString("format") ?: "DXF",
+        widthMm = doc.getDouble("widthMm") ?: 100.0,
+        heightMm = doc.getDouble("heightMm") ?: 100.0,
+        cutLengthMm = doc.getDouble("cutLengthMm") ?: 400.0,
+        pierceCount = (doc.getLong("pierceCount") ?: 1L).toInt(),
+        openLoopCount = (doc.getLong("openLoopCount") ?: 0L).toInt(),
+        machineName = doc.getString("machineName") ?: "CO2 Laser 130W",
+        materialName = doc.getString("materialName") ?: "Mild Steel A36 (3.0 mm)",
+        quantity = (doc.getLong("quantity") ?: 1L).toInt(),
+        machineMinutes = doc.getDouble("machineMinutes") ?: 1.0,
+        unitPrice = doc.getDouble("unitPrice") ?: 25.0,
+        batchTotalPrice = doc.getDouble("batchTotalPrice") ?: 25.0,
+        marginPercent = doc.getDouble("marginPercent") ?: 30.0,
+        createdAtEpochMs = doc.getLong("createdAtEpochMs") ?: System.currentTimeMillis(),
+        updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
+        rawVectorContent = "",
+        syncedToCloud = true,
+    )
 
     private fun getTenantAuth(): FirebaseAuth? = runCatching {
         if (FirebaseApp.getApps(context).isEmpty()) return null

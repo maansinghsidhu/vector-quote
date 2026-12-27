@@ -149,42 +149,18 @@ object ContourAnalyzer {
             var extended = true
 
             while (extended && currentStart.distanceTo(currentEnd) > ENDPOINT_TOLERANCE_MM) {
-                extended = false
-                val forwardIdx = remaining.indexOfFirst {
-                    it.layer == seed.layer && (
-                        it.start.distanceTo(currentEnd) <= ENDPOINT_TOLERANCE_MM ||
-                            it.end.distanceTo(currentEnd) <= ENDPOINT_TOLERANCE_MM
-                        )
-                }
-                if (forwardIdx >= 0) {
-                    val next = remaining.removeAt(forwardIdx)
-                    val oriented = if (next.start.distanceTo(currentEnd) <= ENDPOINT_TOLERANCE_MM) {
-                        next
+                val fwd = popConnected(remaining, seed.layer, currentEnd, matchStartFirst = true)
+                if (fwd != null) {
+                    chain.add(fwd)
+                    currentEnd = fwd.end
+                } else {
+                    val bwd = popConnected(remaining, seed.layer, currentStart, matchStartFirst = false)
+                    if (bwd != null) {
+                        chain.add(0, bwd)
+                        currentStart = bwd.start
                     } else {
-                        next.copy(start = next.end, end = next.start)
+                        extended = false
                     }
-                    chain.add(oriented)
-                    currentEnd = oriented.end
-                    extended = true
-                    continue
-                }
-
-                val backwardIdx = remaining.indexOfFirst {
-                    it.layer == seed.layer && (
-                        it.end.distanceTo(currentStart) <= ENDPOINT_TOLERANCE_MM ||
-                            it.start.distanceTo(currentStart) <= ENDPOINT_TOLERANCE_MM
-                        )
-                }
-                if (backwardIdx >= 0) {
-                    val prev = remaining.removeAt(backwardIdx)
-                    val oriented = if (prev.end.distanceTo(currentStart) <= ENDPOINT_TOLERANCE_MM) {
-                        prev
-                    } else {
-                        prev.copy(start = prev.end, end = prev.start)
-                    }
-                    chain.add(0, oriented)
-                    currentStart = oriented.start
-                    extended = true
                 }
             }
 
@@ -218,6 +194,28 @@ object ContourAnalyzer {
             cursor = chosen.endPoint
         }
         return ordered
+    }
+
+    private fun popConnected(
+        remaining: MutableList<VectorSegment>,
+        layer: String,
+        target: Point2D,
+        matchStartFirst: Boolean,
+    ): VectorSegment? {
+        val idx = remaining.indexOfFirst { seg ->
+            seg.layer == layer && (
+                seg.start.distanceTo(target) <= ENDPOINT_TOLERANCE_MM ||
+                    seg.end.distanceTo(target) <= ENDPOINT_TOLERANCE_MM
+                )
+        }
+        if (idx < 0) return null
+        val item = remaining.removeAt(idx)
+        val matchesStart = item.start.distanceTo(target) <= ENDPOINT_TOLERANCE_MM
+        return if (matchStartFirst == matchesStart) {
+            item
+        } else {
+            item.copy(start = item.end, end = item.start)
+        }
     }
 
     fun exportCleanedDxf(job: ParsedVectorJob): String {

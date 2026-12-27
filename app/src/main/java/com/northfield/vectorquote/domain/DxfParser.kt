@@ -1,15 +1,25 @@
 package com.northfield.vectorquote.domain
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.atan
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
-import kotlin.math.tan
 
 object DxfParser {
     private const val MAX_LINES = 200_000
     private const val CIRCLE_SEGMENTS = 36
+
+    private data class VertexWithBulge(val point: Point2D, val bulge: Double = 0.0)
+
+    private data class PolyEmitSpec(
+        val vertices: List<VertexWithBulge>,
+        val isClosed: Boolean,
+        val layer: String,
+        val entityType: String,
+    )
 
     fun parse(
         content: String,
@@ -23,8 +33,7 @@ object DxfParser {
 
         val pairs = buildPairs(lines)
         val unit = detectUnit(pairs)
-        val scale = unit.mmPerUnit
-        val segments = parseEntities(pairs, scale)
+        val segments = parseEntities(pairs, unit.mmPerUnit)
 
         return ContourAnalyzer.analyze(
             sourceName = sourceName,
@@ -52,14 +61,9 @@ object DxfParser {
 
     private fun detectUnit(pairs: List<Pair<Int, String>>): LengthUnit {
         for (i in 0 until pairs.size - 1) {
-            if (pairs[i].first == 9 && pairs[i].second.equals("\$INSUNITS", ignoreCase = true)) {
-                val next = pairs[i + 1]
-                if (next.first == 70) {
-                    return when (next.second.toIntOrNull()) {
-                        1 -> LengthUnit.INCH
-                        else -> LengthUnit.MM
-                    }
-                }
+            val isInsUnits = pairs[i].first == 9 && pairs[i].second.equals("\$INSUNITS", ignoreCase = true)
+            if (isInsUnits && pairs[i + 1].first == 70 && pairs[i + 1].second.toIntOrNull() == 1) {
+                return LengthUnit.INCH
             }
         }
         return LengthUnit.MM
@@ -76,38 +80,44 @@ object DxfParser {
             if (code == 2 && value.equals("ENTITIES", ignoreCase = true)) {
                 inEntities = true
                 idx++
-                continue
-            }
-            if (inEntities && code == 0 && value.equals("ENDSEC", ignoreCase = true)) {
-                break
-            }
-            if (!inEntities || code != 0) {
+            } else if (inEntities && code == 0 && value.equals("ENDSEC", ignoreCase = true)) {
+                idx = pairs.size
+            } else if (inEntities && code == 0) {
+                val entityType = value.uppercase()
+                val entityPairs = mutableListOf<Pair<Int, String>>()
                 idx++
-                continue
-            }
-
-            val entityType = value.uppercase()
-            val entityPairs = mutableListOf<Pair<Int, String>>()
-            idx++
-            while (idx < pairs.size && pairs[idx].first != 0) {
-                entityPairs.add(pairs[idx])
-                idx++
-            }
-
-            when (entityType) {
-                "LINE" -> nextId = appendLine(entityPairs, scale, nextId, segments)
-                "CIRCLE" -> nextId = appendCircle(entityPairs, scale, nextId, segments)
-                "ARC" -> nextId = appendArc(entityPairs, scale, nextId, segments)
-                "LWPOLYLINE" -> nextId = appendLwPolyline(entityPairs, scale, nextId, segments)
-                "SPLINE" -> nextId = appendSpline(entityPairs, scale, nextId, segments)
-                "POLYLINE" -> {
-                    val result = readClassicPolyline(pairs, idx, entityPairs, scale, nextId, segments)
-                    idx = result.first
-                    nextId = result.second
+                while (idx < pairs.size && pairs[idx].first != 0) {
+                    entityPairs.add(pairs[idx])
+                    idx++
                 }
+                val (newIdx, newId) = dispatchEntity(entityType, entityPairs, pairs, idx, scale, nextId, segments)
+                idx = newIdx
+                nextId = newId
+            } else {
+                idx++
             }
         }
         return segments
+    }
+
+    private fun dispatchEntity(
+        entityType: String,
+        entityPairs: List<Pair<Int, String>>,
+        allPairs: List<Pair<Int, String>>,
+        currentIdx: Int,
+        scale: Double,
+        nextId: Int,
+        out: MutableList<VectorSegment>,
+    ): Pair<Int, Int> {
+        return when (entityType) {
+            "LINE" -> currentIdx to appendLine(entityPairs, scale, nextId, out)
+            "CIRCLE" -> currentIdx to appendCircle(entityPairs, scale, nextId, out)
+            "ARC" -> currentIdx to appendArc(entityPairs, scale, nextId, out)
+            "LWPOLYLINE" -> currentIdx to appendLwPolyline(entityPairs, scale, nextId, out)
+            "SPLINE" -> currentIdx to appendSpline(entityPairs, scale, nextId, out)
+            "POLYLINE" -> readClassicPolyline(allPairs, currentIdx, entityPairs, scale, nextId, out)
+            else -> currentIdx to nextId
+        }
     }
 
     private fun appendLine(
@@ -117,28 +127,14 @@ object DxfParser {
         out: MutableList<VectorSegment>,
     ): Int {
         val layer = layerOf(props)
-        val x1 = firstDouble(props, 10) * scale
-        val y1 = firstDouble(props, 20) * scale
-        val x2 = firstDouble(props, 11) * scale
-        val y2 = firstDouble(props, 21) * scale
-        val p1 = Point2D(x1, y1)
-        val p2 = Point2D(x2, y2)
+        val p1 = Point2D(firstDouble(props, 10) * scale, firstDouble(props, 20) * scale)
+        val p2 = Point2D(firstDouble(props, 11) * scale, firstDouble(props, 21) * scale)
         val len = p1.distanceTo(p2)
-        if (len > 1e-4) {
-            out.add(
-                VectorSegment(
-                    id = startId,
-                    start = p1,
-                    end = p2,
-                    lengthMm = len,
-                    layer = layer,
-                    layerType = ContourAnalyzer.classifyLayerType(layer),
-                    entityType = "LINE",
-                ),
-            )
-            return startId + 1
-        }
-        return startId
+        if (len <= 1e-4) return startId
+        out.add(
+            VectorSegment(startId, p1, p2, len, layer, ContourAnalyzer.classifyLayerType(layer), "LINE"),
+        )
+        return startId + 1
     }
 
     private fun appendCircle(
@@ -189,8 +185,7 @@ object DxfParser {
         if (endDeg <= startDeg) endDeg += 360.0
         val sweepDeg = endDeg - startDeg
         val steps = max(8, (sweepDeg / 10.0).toInt())
-        val sweepRad = Math.toRadians(sweepDeg)
-        val segArcLen = (r * sweepRad) / steps
+        val segArcLen = (r * Math.toRadians(sweepDeg)) / steps
         val layerType = ContourAnalyzer.classifyLayerType(layer)
         var id = startId
         for (s in 0 until steps) {
@@ -211,8 +206,6 @@ object DxfParser {
         return id
     }
 
-    private data class VertexWithBulge(val point: Point2D, val bulge: Double = 0.0)
-
     private fun appendLwPolyline(
         props: List<Pair<Int, String>>,
         scale: Double,
@@ -220,8 +213,7 @@ object DxfParser {
         out: MutableList<VectorSegment>,
     ): Int {
         val layer = layerOf(props)
-        val flags = firstDouble(props, 70).toInt()
-        val isClosed = (flags and 1) != 0
+        val isClosed = (firstDouble(props, 70).toInt() and 1) != 0
         val vertices = mutableListOf<VertexWithBulge>()
         var currentX: Double? = null
         var currentY: Double? = null
@@ -245,40 +237,27 @@ object DxfParser {
         if (currentX != null && currentY != null) {
             vertices.add(VertexWithBulge(Point2D(currentX * scale, currentY * scale), currentBulge))
         }
-        return emitPolyVertices(vertices, isClosed, layer, "LWPOLYLINE", startId, out)
+        return emitPolyVertices(PolyEmitSpec(vertices, isClosed, layer, "LWPOLYLINE"), startId, out)
     }
 
     private fun emitPolyVertices(
-        vertices: List<VertexWithBulge>,
-        isClosed: Boolean,
-        layer: String,
-        entityType: String,
+        spec: PolyEmitSpec,
         startId: Int,
         out: MutableList<VectorSegment>,
     ): Int {
-        if (vertices.size < 2) return startId
-        val layerType = ContourAnalyzer.classifyLayerType(layer)
+        if (spec.vertices.size < 2) return startId
+        val layerType = ContourAnalyzer.classifyLayerType(spec.layer)
         var id = startId
-        val count = if (isClosed) vertices.size else vertices.size - 1
+        val count = if (spec.isClosed) spec.vertices.size else spec.vertices.size - 1
         for (i in 0 until count) {
-            val v1 = vertices[i]
-            val v2 = vertices[(i + 1) % vertices.size]
-            if (kotlin.math.abs(v1.bulge) > 1e-4) {
-                id = emitBulgeArc(v1.point, v2.point, v1.bulge, layer, layerType, entityType, id, out)
+            val v1 = spec.vertices[i]
+            val v2 = spec.vertices[(i + 1) % spec.vertices.size]
+            if (abs(v1.bulge) > 1e-4) {
+                id = emitBulgeArc(v1, v2.point, spec.layer, layerType, spec.entityType, id, out)
             } else {
                 val len = v1.point.distanceTo(v2.point)
                 if (len > 1e-4) {
-                    out.add(
-                        VectorSegment(
-                            id = id++,
-                            start = v1.point,
-                            end = v2.point,
-                            lengthMm = len,
-                            layer = layer,
-                            layerType = layerType,
-                            entityType = entityType,
-                        ),
-                    )
+                    out.add(VectorSegment(id++, v1.point, v2.point, len, spec.layer, layerType, spec.entityType))
                 }
             }
         }
@@ -286,29 +265,26 @@ object DxfParser {
     }
 
     private fun emitBulgeArc(
-        p1: Point2D,
+        v1: VertexWithBulge,
         p2: Point2D,
-        bulge: Double,
         layer: String,
         layerType: VectorLayerType,
         entityType: String,
         startId: Int,
         out: MutableList<VectorSegment>,
     ): Int {
+        val p1 = v1.point
+        val bulge = v1.bulge
         val chord = p1.distanceTo(p2)
         if (chord <= 1e-4) return startId
         val theta = 4.0 * atan(bulge)
-        val radius = chord / (2.0 * sin(kotlin.math.abs(theta) / 2.0))
-        val steps = max(6, (kotlin.math.abs(theta) / 0.25).toInt())
-        val midX = (p1.x + p2.x) / 2.0
-        val midY = (p1.y + p2.y) / 2.0
-        val dx = p2.x - p1.x
-        val dy = p2.y - p1.y
+        val radius = chord / (2.0 * sin(abs(theta) / 2.0))
+        val steps = max(6, (abs(theta) / 0.25).toInt())
         val sagittaFactor = (1.0 / bulge - bulge) / 4.0
-        val cx = midX - dy * sagittaFactor
-        val cy = midY + dx * sagittaFactor
-        val aStart = kotlin.math.atan2(p1.y - cy, p1.x - cx)
-        val segLen = (radius * kotlin.math.abs(theta)) / steps
+        val cx = (p1.x + p2.x) / 2.0 - (p2.y - p1.y) * sagittaFactor
+        val cy = (p1.y + p2.y) / 2.0 + (p2.x - p1.x) * sagittaFactor
+        val aStart = atan2(p1.y - cy, p1.x - cx)
+        val segLen = (radius * abs(theta)) / steps
         var id = startId
         for (s in 0 until steps) {
             val a1 = aStart + theta * s / steps
@@ -335,14 +311,13 @@ object DxfParser {
         out: MutableList<VectorSegment>,
     ): Int {
         val layer = layerOf(props)
-        val flags = firstDouble(props, 70).toInt()
-        val isClosed = (flags and 1) != 0
+        val isClosed = (firstDouble(props, 70).toInt() and 1) != 0
         val fitPoints = collectPoints(props, 11, 21, scale)
         val ctrlPoints = collectPoints(props, 10, 20, scale)
         val pts = if (fitPoints.size >= 2) fitPoints else ctrlPoints
         if (pts.size < 2) return startId
         val vertices = pts.map { VertexWithBulge(it, 0.0) }
-        return emitPolyVertices(vertices, isClosed, layer, "SPLINE", startId, out)
+        return emitPolyVertices(PolyEmitSpec(vertices, isClosed, layer, "SPLINE"), startId, out)
     }
 
     private fun collectPoints(
@@ -374,32 +349,33 @@ object DxfParser {
         out: MutableList<VectorSegment>,
     ): Pair<Int, Int> {
         val layer = layerOf(headerProps)
-        val flags = firstDouble(headerProps, 70).toInt()
-        val isClosed = (flags and 1) != 0
+        val isClosed = (firstDouble(headerProps, 70).toInt() and 1) != 0
         val vertices = mutableListOf<VertexWithBulge>()
         var idx = startIdx
-        while (idx < pairs.size) {
+        var finished = false
+        while (idx < pairs.size && !finished) {
             val (code, value) = pairs[idx]
             if (code == 0 && value.equals("SEQEND", ignoreCase = true)) {
                 idx++
-                break
-            }
-            if (code == 0 && value.equals("VERTEX", ignoreCase = true)) {
+                finished = true
+            } else if (code == 0 && value.equals("VERTEX", ignoreCase = true)) {
                 idx++
                 val vProps = mutableListOf<Pair<Int, String>>()
                 while (idx < pairs.size && pairs[idx].first != 0) {
                     vProps.add(pairs[idx])
                     idx++
                 }
-                val x = firstDouble(vProps, 10) * scale
-                val y = firstDouble(vProps, 20) * scale
-                val bulge = firstDouble(vProps, 42)
-                vertices.add(VertexWithBulge(Point2D(x, y), bulge))
-                continue
+                vertices.add(
+                    VertexWithBulge(
+                        Point2D(firstDouble(vProps, 10) * scale, firstDouble(vProps, 20) * scale),
+                        firstDouble(vProps, 42),
+                    ),
+                )
+            } else {
+                idx++
             }
-            idx++
         }
-        val nextId = emitPolyVertices(vertices, isClosed, layer, "POLYLINE", startId, out)
+        val nextId = emitPolyVertices(PolyEmitSpec(vertices, isClosed, layer, "POLYLINE"), startId, out)
         return idx to nextId
     }
 

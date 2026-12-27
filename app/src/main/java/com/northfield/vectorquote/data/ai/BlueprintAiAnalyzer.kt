@@ -110,7 +110,11 @@ class BlueprintAiAnalyzer(private val context: Context) {
         }
         val perimeter = 2.0 * (w + h) + (holes * 25.13)
         return AiBlueprintEstimate(
-            partName = if (hasBitmap) "Sketch_Estimate_${w.toInt()}x${h.toInt()}" else "RFQ_Part_${w.toInt()}x${h.toInt()}",
+            partName = if (hasBitmap) {
+                "Sketch_Estimate_${w.toInt()}x${h.toInt()}"
+            } else {
+                "RFQ_Part_${w.toInt()}x${h.toInt()}"
+            },
             widthMm = w,
             heightMm = h,
             estimatedPerimeterMm = perimeter,
@@ -131,12 +135,12 @@ class BlueprintAiAnalyzer(private val context: Context) {
                 val buf = ByteArray(8192)
                 var total = 0
                 val maxBytes = 8 * 1024 * 1024
-                while (true) {
-                    val read = stream.read(buf)
-                    if (read <= 0) break
-                    total += read
-                    if (total > maxBytes) break
-                    out.write(buf, 0, read)
+                var read = stream.read(buf)
+                while (read > 0 && total < maxBytes) {
+                    val toWrite = minOf(read, maxBytes - total)
+                    out.write(buf, 0, toWrite)
+                    total += toWrite
+                    read = stream.read(buf)
                 }
                 out.toByteArray()
             } ?: return null

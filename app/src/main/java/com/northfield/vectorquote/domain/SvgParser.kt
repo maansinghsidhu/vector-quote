@@ -3,17 +3,34 @@ package com.northfield.vectorquote.domain
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 import org.xml.sax.InputSource
+import org.xml.sax.SAXException
+import java.io.IOException
 import java.io.StringReader
 import javax.xml.parsers.DocumentBuilderFactory
+import javax.xml.parsers.ParserConfigurationException
 import kotlin.math.PI
 import kotlin.math.cos
-import kotlin.math.max
 import kotlin.math.sin
 
 object SvgParser {
     private const val PX_TO_MM = 25.4 / 96.0
     private const val CURVE_STEPS = 12
     private const val CIRCLE_STEPS = 36
+
+    private data class EmitTarget(
+        val layer: String,
+        val layerType: VectorLayerType,
+        val entityType: String,
+        val scale: Double,
+        val out: MutableList<VectorSegment>,
+    )
+
+    private class PathCursor(
+        var cmd: Char = 'M',
+        var curr: Point2D = Point2D(0.0, 0.0),
+        var subStart: Point2D = Point2D(0.0, 0.0),
+        var nextId: Int = 1,
+    )
 
     fun parse(
         content: String,
@@ -22,7 +39,6 @@ object SvgParser {
         val warnings = mutableListOf<String>()
         val segments = mutableListOf<VectorSegment>()
         var detectedUnit = LengthUnit.MM
-        var scaleToMm = 1.0
 
         try {
             val factory = DocumentBuilderFactory.newInstance().apply {
@@ -33,30 +49,15 @@ object SvgParser {
             }
             val doc = factory.newDocumentBuilder().parse(InputSource(StringReader(content)))
             val root = doc.documentElement
-            val widthAttr = root.getAttribute("width")
-            val viewBox = parseNumbers(root.getAttribute("viewBox"))
-
-            if (widthAttr.endsWith("in", ignoreCase = true)) {
-                detectedUnit = LengthUnit.INCH
-                if (viewBox.size == 4 && viewBox[2] > 0.0) {
-                    val widthInches = widthAttr.dropLast(2).trim().toDoubleOrNull()
-                    if (widthInches != null) {
-                        scaleToMm = (widthInches * 25.4) / viewBox[2]
-                    }
-                } else {
-                    scaleToMm = 25.4
-                }
-            } else if (widthAttr.endsWith("mm", ignoreCase = true) && viewBox.size == 4 && viewBox[2] > 0.0) {
-                val widthMm = widthAttr.dropLast(2).trim().toDoubleOrNull()
-                if (widthMm != null) scaleToMm = widthMm / viewBox[2]
-            } else if (viewBox.isEmpty() && widthAttr.endsWith("px", ignoreCase = true)) {
-                scaleToMm = PX_TO_MM
-            }
-
-            var nextId = 1
-            nextId = walkElement(root, "CUT", scaleToMm, nextId, segments)
-        } catch (e: Exception) {
+            val (unit, scaleToMm) = resolveScale(root)
+            detectedUnit = unit
+            walkElement(root, "CUT", scaleToMm, 1, segments)
+        } catch (e: SAXException) {
             warnings.add("SVG parse notice: ${e.message ?: "malformed XML"}")
+        } catch (e: IOException) {
+            warnings.add("SVG read notice: ${e.message ?: "I/O error"}")
+        } catch (e: ParserConfigurationException) {
+            warnings.add("SVG parser error: ${e.message ?: "config"}")
         }
 
         return ContourAnalyzer.analyze(
@@ -66,6 +67,26 @@ object SvgParser {
             rawSegments = segments,
             preWarnings = warnings,
         )
+    }
+
+    private fun resolveScale(root: Element): Pair<LengthUnit, Double> {
+        val widthAttr = root.getAttribute("width")
+        val viewBox = parseNumbers(root.getAttribute("viewBox"))
+        val hasViewBoxW = viewBox.size == 4 && viewBox[2] > 0.0
+
+        return when {
+            widthAttr.endsWith("in", ignoreCase = true) -> {
+                val widthIn = widthAttr.dropLast(2).trim().toDoubleOrNull()
+                val scale = if (hasViewBoxW && widthIn != null) (widthIn * 25.4) / viewBox[2] else 25.4
+                LengthUnit.INCH to scale
+            }
+            widthAttr.endsWith("mm", ignoreCase = true) && hasViewBoxW -> {
+                val widthMm = widthAttr.dropLast(2).trim().toDoubleOrNull()
+                LengthUnit.MM to (if (widthMm != null) widthMm / viewBox[2] else 1.0)
+            }
+            viewBox.isEmpty() && widthAttr.endsWith("px", ignoreCase = true) -> LengthUnit.MM to PX_TO_MM
+            else -> LengthUnit.MM to 1.0
+        }
     }
 
     private fun walkElement(
@@ -79,39 +100,37 @@ object SvgParser {
         val idAttr = element.getAttribute("id")
         val layer = if (idAttr.isNotBlank()) idAttr else inheritedLayer
         val layerType = ContourAnalyzer.classifyLayerType(layer)
+        val target = EmitTarget(layer, layerType, element.tagName.uppercase(), scale, out)
 
         when (element.tagName.lowercase()) {
             "line" -> {
                 val p1 = Point2D(attrD(element, "x1") * scale, attrD(element, "y1") * scale)
                 val p2 = Point2D(attrD(element, "x2") * scale, attrD(element, "y2") * scale)
-                id = addSeg(p1, p2, layer, layerType, "SVG_LINE", id, out)
+                id = addSeg(p1, p2, target.copy(entityType = "SVG_LINE"), id)
             }
-            "rect" -> id = parseRect(element, layer, layerType, scale, id, out)
+            "rect" -> id = parseRect(element, target.copy(entityType = "SVG_RECT"), id)
             "circle" -> {
                 val cx = attrD(element, "cx") * scale
                 val cy = attrD(element, "cy") * scale
                 val r = attrD(element, "r") * scale
-                id = emitEllipse(cx, cy, r, r, layer, layerType, "SVG_CIRCLE", id, out)
+                id = emitEllipse(cx, cy, r, r, target.copy(entityType = "SVG_CIRCLE"), id)
             }
             "ellipse" -> {
                 val cx = attrD(element, "cx") * scale
                 val cy = attrD(element, "cy") * scale
                 val rx = attrD(element, "rx") * scale
                 val ry = attrD(element, "ry") * scale
-                id = emitEllipse(cx, cy, rx, ry, layer, layerType, "SVG_ELLIPSE", id, out)
+                id = emitEllipse(cx, cy, rx, ry, target.copy(entityType = "SVG_ELLIPSE"), id)
             }
             "polygon", "polyline" -> {
                 val pts = parseNumbers(element.getAttribute("points"))
                 val closed = element.tagName.equals("polygon", ignoreCase = true)
-                val vertices = mutableListOf<Point2D>()
-                var i = 0
-                while (i + 1 < pts.size) {
-                    vertices.add(Point2D(pts[i] * scale, pts[i + 1] * scale))
-                    i += 2
+                val vertices = (0 until pts.size - 1 step 2).map { i ->
+                    Point2D(pts[i] * scale, pts[i + 1] * scale)
                 }
-                id = emitPolygonPoints(vertices, closed, layer, layerType, "SVG_POLY", id, out)
+                id = emitPolygonPoints(vertices, closed, target.copy(entityType = "SVG_POLY"), id)
             }
-            "path" -> id = parsePathD(element.getAttribute("d"), layer, layerType, scale, id, out)
+            "path" -> id = parsePathD(element.getAttribute("d"), target.copy(entityType = "SVG_PATH"), id)
         }
 
         val children = element.childNodes
@@ -124,26 +143,14 @@ object SvgParser {
         return id
     }
 
-    private fun parseRect(
-        element: Element,
-        layer: String,
-        layerType: VectorLayerType,
-        scale: Double,
-        startId: Int,
-        out: MutableList<VectorSegment>,
-    ): Int {
-        val x = attrD(element, "x") * scale
-        val y = attrD(element, "y") * scale
-        val w = attrD(element, "width") * scale
-        val h = attrD(element, "height") * scale
+    private fun parseRect(element: Element, target: EmitTarget, startId: Int): Int {
+        val x = attrD(element, "x") * target.scale
+        val y = attrD(element, "y") * target.scale
+        val w = attrD(element, "width") * target.scale
+        val h = attrD(element, "height") * target.scale
         if (w <= 1e-4 || h <= 1e-4) return startId
-        val pts = listOf(
-            Point2D(x, y),
-            Point2D(x + w, y),
-            Point2D(x + w, y + h),
-            Point2D(x, y + h),
-        )
-        return emitPolygonPoints(pts, true, layer, layerType, "SVG_RECT", startId, out)
+        val pts = listOf(Point2D(x, y), Point2D(x + w, y), Point2D(x + w, y + h), Point2D(x, y + h))
+        return emitPolygonPoints(pts, closed = true, target = target, startId = startId)
     }
 
     private fun emitEllipse(
@@ -151,11 +158,8 @@ object SvgParser {
         cy: Double,
         rx: Double,
         ry: Double,
-        layer: String,
-        layerType: VectorLayerType,
-        entityType: String,
+        target: EmitTarget,
         startId: Int,
-        out: MutableList<VectorSegment>,
     ): Int {
         if (rx <= 1e-4 || ry <= 1e-4) return startId
         var id = startId
@@ -164,7 +168,7 @@ object SvgParser {
             val a2 = 2.0 * PI * (s + 1) / CIRCLE_STEPS
             val p1 = Point2D(cx + rx * cos(a1), cy + ry * sin(a1))
             val p2 = Point2D(cx + rx * cos(a2), cy + ry * sin(a2))
-            id = addSeg(p1, p2, layer, layerType, entityType, id, out)
+            id = addSeg(p1, p2, target, id)
         }
         return id
     }
@@ -172,162 +176,159 @@ object SvgParser {
     private fun emitPolygonPoints(
         pts: List<Point2D>,
         closed: Boolean,
-        layer: String,
-        layerType: VectorLayerType,
-        entityType: String,
+        target: EmitTarget,
         startId: Int,
-        out: MutableList<VectorSegment>,
     ): Int {
         if (pts.size < 2) return startId
         var id = startId
         val count = if (closed) pts.size else pts.size - 1
         for (i in 0 until count) {
-            id = addSeg(pts[i], pts[(i + 1) % pts.size], layer, layerType, entityType, id, out)
+            id = addSeg(pts[i], pts[(i + 1) % pts.size], target, id)
         }
         return id
     }
 
-    private fun parsePathD(
-        d: String,
-        layer: String,
-        layerType: VectorLayerType,
-        scale: Double,
-        startId: Int,
-        out: MutableList<VectorSegment>,
-    ): Int {
-        val tokens = tokenizePath(d)
+    private fun parsePathD(d: String, target: EmitTarget, startId: Int): Int {
+        val tokens = Regex("[A-Za-z]|[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?")
+            .findAll(d)
+            .map { it.value }
+            .toList()
+        val cursor = PathCursor(nextId = startId)
         var idx = 0
-        var cmd = 'M'
-        var curr = Point2D(0.0, 0.0)
-        var subStart = curr
-        var id = startId
 
         while (idx < tokens.size) {
             val t = tokens[idx]
             if (t.length == 1 && t[0].isLetter()) {
-                cmd = t[0]
+                cursor.cmd = t[0]
                 idx++
-                if (cmd == 'Z' || cmd == 'z') {
-                    id = addSeg(curr, subStart, layer, layerType, "SVG_PATH", id, out)
-                    curr = subStart
+                if (cursor.cmd == 'Z' || cursor.cmd == 'z') {
+                    cursor.nextId = addSeg(cursor.curr, cursor.subStart, target, cursor.nextId)
+                    cursor.curr = cursor.subStart
                 }
-                continue
-            }
-
-            val isRel = cmd.isLowerCase()
-            when (cmd.uppercaseChar()) {
-                'M' -> {
-                    val x = nextNum(tokens, idx) * scale
-                    val y = nextNum(tokens, idx + 1) * scale
-                    idx += 2
-                    curr = if (isRel) Point2D(curr.x + x, curr.y + y) else Point2D(x, y)
-                    subStart = curr
-                    cmd = if (isRel) 'l' else 'L'
-                }
-                'L' -> {
-                    val x = nextNum(tokens, idx) * scale
-                    val y = nextNum(tokens, idx + 1) * scale
-                    idx += 2
-                    val next = if (isRel) Point2D(curr.x + x, curr.y + y) else Point2D(x, y)
-                    id = addSeg(curr, next, layer, layerType, "SVG_PATH", id, out)
-                    curr = next
-                }
-                'H' -> {
-                    val x = nextNum(tokens, idx) * scale
-                    idx += 1
-                    val next = if (isRel) Point2D(curr.x + x, curr.y) else Point2D(x, curr.y)
-                    id = addSeg(curr, next, layer, layerType, "SVG_PATH", id, out)
-                    curr = next
-                }
-                'V' -> {
-                    val y = nextNum(tokens, idx) * scale
-                    idx += 1
-                    val next = if (isRel) Point2D(curr.x, curr.y + y) else Point2D(curr.x, y)
-                    id = addSeg(curr, next, layer, layerType, "SVG_PATH", id, out)
-                    curr = next
-                }
-                'Q' -> {
-                    val cx = nextNum(tokens, idx) * scale
-                    val cy = nextNum(tokens, idx + 1) * scale
-                    val ex = nextNum(tokens, idx + 2) * scale
-                    val ey = nextNum(tokens, idx + 3) * scale
-                    idx += 4
-                    val c = if (isRel) Point2D(curr.x + cx, curr.y + cy) else Point2D(cx, cy)
-                    val end = if (isRel) Point2D(curr.x + ex, curr.y + ey) else Point2D(ex, ey)
-                    var prev = curr
-                    for (step in 1..CURVE_STEPS) {
-                        val u = step.toDouble() / CURVE_STEPS
-                        val inv = 1.0 - u
-                        val pt = Point2D(
-                            inv * inv * curr.x + 2 * inv * u * c.x + u * u * end.x,
-                            inv * inv * curr.y + 2 * inv * u * c.y + u * u * end.y,
-                        )
-                        id = addSeg(prev, pt, layer, layerType, "SVG_PATH", id, out)
-                        prev = pt
-                    }
-                    curr = end
-                }
-                'C' -> {
-                    val c1x = nextNum(tokens, idx) * scale
-                    val c1y = nextNum(tokens, idx + 1) * scale
-                    val c2x = nextNum(tokens, idx + 2) * scale
-                    val c2y = nextNum(tokens, idx + 3) * scale
-                    val ex = nextNum(tokens, idx + 4) * scale
-                    val ey = nextNum(tokens, idx + 5) * scale
-                    idx += 6
-                    val c1 = if (isRel) Point2D(curr.x + c1x, curr.y + c1y) else Point2D(c1x, c1y)
-                    val c2 = if (isRel) Point2D(curr.x + c2x, curr.y + c2y) else Point2D(c2x, c2y)
-                    val end = if (isRel) Point2D(curr.x + ex, curr.y + ey) else Point2D(ex, ey)
-                    var prev = curr
-                    for (step in 1..CURVE_STEPS) {
-                        val u = step.toDouble() / CURVE_STEPS
-                        val inv = 1.0 - u
-                        val pt = Point2D(
-                            inv * inv * inv * curr.x + 3 * inv * inv * u * c1.x +
-                                3 * inv * u * u * c2.x + u * u * u * end.x,
-                            inv * inv * inv * curr.y + 3 * inv * inv * u * c1.y +
-                                3 * inv * u * u * c2.y + u * u * u * end.y,
-                        )
-                        id = addSeg(prev, pt, layer, layerType, "SVG_PATH", id, out)
-                        prev = pt
-                    }
-                    curr = end
-                }
-                'A' -> {
-                    // Approximate endpoint chord across arc parameters (rx ry rot largeArc sweep x y)
-                    val ex = nextNum(tokens, idx + 5) * scale
-                    val ey = nextNum(tokens, idx + 6) * scale
-                    idx += 7
-                    val end = if (isRel) Point2D(curr.x + ex, curr.y + ey) else Point2D(ex, ey)
-                    id = addSeg(curr, end, layer, layerType, "SVG_PATH", id, out)
-                    curr = end
-                }
-                else -> idx++
+            } else {
+                idx = applyPathCommand(tokens, idx, target, cursor)
             }
         }
-        return id
+        return cursor.nextId
     }
 
-    private fun tokenizePath(d: String): List<String> {
-        val regex = Regex("[A-Za-z]|[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?")
-        return regex.findAll(d).map { it.value }.toList()
+    private fun applyPathCommand(
+        tokens: List<String>,
+        idx: Int,
+        target: EmitTarget,
+        cursor: PathCursor,
+    ): Int {
+        val isRel = cursor.cmd.isLowerCase()
+        val s = target.scale
+        return when (cursor.cmd.uppercaseChar()) {
+            'M' -> {
+                val x = nextNum(tokens, idx) * s
+                val y = nextNum(tokens, idx + 1) * s
+                cursor.curr = if (isRel) Point2D(cursor.curr.x + x, cursor.curr.y + y) else Point2D(x, y)
+                cursor.subStart = cursor.curr
+                cursor.cmd = if (isRel) 'l' else 'L'
+                idx + 2
+            }
+            'L' -> {
+                val next = readPoint(tokens, idx, s, isRel, cursor.curr)
+                cursor.nextId = addSeg(cursor.curr, next, target, cursor.nextId)
+                cursor.curr = next
+                idx + 2
+            }
+            'H' -> {
+                val x = nextNum(tokens, idx) * s
+                val next = if (isRel) Point2D(cursor.curr.x + x, cursor.curr.y) else Point2D(x, cursor.curr.y)
+                cursor.nextId = addSeg(cursor.curr, next, target, cursor.nextId)
+                cursor.curr = next
+                idx + 1
+            }
+            'V' -> {
+                val y = nextNum(tokens, idx) * s
+                val next = if (isRel) Point2D(cursor.curr.x, cursor.curr.y + y) else Point2D(cursor.curr.x, y)
+                cursor.nextId = addSeg(cursor.curr, next, target, cursor.nextId)
+                cursor.curr = next
+                idx + 1
+            }
+            'Q' -> {
+                val ctrl = readPoint(tokens, idx, s, isRel, cursor.curr)
+                val end = readPoint(tokens, idx + 2, s, isRel, cursor.curr)
+                emitQuadCurve(cursor, ctrl, end, target)
+                idx + 4
+            }
+            'C' -> {
+                val c1 = readPoint(tokens, idx, s, isRel, cursor.curr)
+                val c2 = readPoint(tokens, idx + 2, s, isRel, cursor.curr)
+                val end = readPoint(tokens, idx + 4, s, isRel, cursor.curr)
+                emitCubicCurve(cursor, c1, c2, end, target)
+                idx + 6
+            }
+            'A' -> {
+                val end = readPoint(tokens, idx + 5, s, isRel, cursor.curr)
+                cursor.nextId = addSeg(cursor.curr, end, target, cursor.nextId)
+                cursor.curr = end
+                idx + 7
+            }
+            else -> idx + 1
+        }
+    }
+
+    private fun readPoint(
+        tokens: List<String>,
+        idx: Int,
+        scale: Double,
+        isRel: Boolean,
+        origin: Point2D,
+    ): Point2D {
+        val x = nextNum(tokens, idx) * scale
+        val y = nextNum(tokens, idx + 1) * scale
+        return if (isRel) Point2D(origin.x + x, origin.y + y) else Point2D(x, y)
+    }
+
+    private fun emitQuadCurve(cursor: PathCursor, ctrl: Point2D, end: Point2D, target: EmitTarget) {
+        var prev = cursor.curr
+        for (step in 1..CURVE_STEPS) {
+            val u = step.toDouble() / CURVE_STEPS
+            val inv = 1.0 - u
+            val pt = Point2D(
+                inv * inv * cursor.curr.x + 2 * inv * u * ctrl.x + u * u * end.x,
+                inv * inv * cursor.curr.y + 2 * inv * u * ctrl.y + u * u * end.y,
+            )
+            cursor.nextId = addSeg(prev, pt, target, cursor.nextId)
+            prev = pt
+        }
+        cursor.curr = end
+    }
+
+    private fun emitCubicCurve(
+        cursor: PathCursor,
+        c1: Point2D,
+        c2: Point2D,
+        end: Point2D,
+        target: EmitTarget,
+    ) {
+        var prev = cursor.curr
+        for (step in 1..CURVE_STEPS) {
+            val u = step.toDouble() / CURVE_STEPS
+            val inv = 1.0 - u
+            val pt = Point2D(
+                inv * inv * inv * cursor.curr.x + 3 * inv * inv * u * c1.x +
+                    3 * inv * u * u * c2.x + u * u * u * end.x,
+                inv * inv * inv * cursor.curr.y + 3 * inv * inv * u * c1.y +
+                    3 * inv * u * u * c2.y + u * u * u * end.y,
+            )
+            cursor.nextId = addSeg(prev, pt, target, cursor.nextId)
+            prev = pt
+        }
+        cursor.curr = end
     }
 
     private fun nextNum(tokens: List<String>, idx: Int): Double =
         tokens.getOrNull(idx)?.toDoubleOrNull() ?: 0.0
 
-    private fun addSeg(
-        p1: Point2D,
-        p2: Point2D,
-        layer: String,
-        layerType: VectorLayerType,
-        entityType: String,
-        id: Int,
-        out: MutableList<VectorSegment>,
-    ): Int {
+    private fun addSeg(p1: Point2D, p2: Point2D, target: EmitTarget, id: Int): Int {
         val len = p1.distanceTo(p2)
         if (len <= 1e-4) return id
-        out.add(VectorSegment(id, p1, p2, len, layer, layerType, entityType))
+        target.out.add(VectorSegment(id, p1, p2, len, target.layer, target.layerType, target.entityType))
         return id + 1
     }
 
