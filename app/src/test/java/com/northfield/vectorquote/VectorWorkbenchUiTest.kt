@@ -6,8 +6,10 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.vectorquote.data.local.ShopPreferencesRepository
 import kotlinx.coroutines.runBlocking
@@ -33,9 +35,15 @@ class VectorWorkbenchUiTest {
     }
 
     private fun waitForTag(tag: String) {
-        composeRule.waitUntil(5000) {
-            ShadowLooper.idleMainLooper()
-            composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        try {
+            composeRule.waitUntil(5000) {
+                ShadowLooper.idleMainLooper()
+                composeRule.waitForIdle()
+                composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (t: Throwable) {
+            val tree = runCatching { composeRule.onRoot().printToString() }.getOrElse { it.toString() }
+            throw AssertionError("Timed out waiting for tag '$tag'. Semantics tree:\n$tree", t)
         }
     }
 
