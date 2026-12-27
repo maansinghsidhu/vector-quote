@@ -131,6 +131,12 @@ tasks.configureEach {
 }
 
 tasks.withType<Test>().configureEach {
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showExceptions = true
+        showCauses = true
+        showStackTraces = true
+    }
     systemProperty(
         "robolectric.dependency.repo.url",
         "https://maven-central.storage-download.googleapis.com/maven2",

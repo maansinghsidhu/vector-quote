@@ -38,7 +38,6 @@ class VectorWorkbenchUiTest {
         try {
             composeRule.waitUntil(5000) {
                 ShadowLooper.idleMainLooper()
-                composeRule.waitForIdle()
                 composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
             }
         } catch (t: Throwable) {
