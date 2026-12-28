@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.vectorquote.BuildConfig
 import com.northfield.vectorquote.data.local.ShopPreferencesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +43,8 @@ data class BillingUiState(
     val activePlanProductId: String? = null,
     val statusMessage: String? = null,
 ) {
-    val isProUnlocked: Boolean get() = hasPlayProEntitlement || hasDebugPreviewPro
+    val isProUnlocked: Boolean
+        get() = hasPlayProEntitlement || ((BuildConfig.DEBUG || !BuildConfig.BILLING_ENABLED) && hasDebugPreviewPro)
 }
 
 class PlayBillingManager(
@@ -56,6 +58,8 @@ class PlayBillingManager(
     private val productDetailsCache = mutableMapOf<ProPlanId, ProductDetails>()
     private var hasActiveSub = false
     private var hasActiveInApp = false
+    private var pendingSub = false
+    private var pendingInApp = false
 
     private val purchasesUpdatedListener = PurchasesUpdatedListener { billingResult, purchases ->
         when (billingResult.responseCode) {
@@ -108,8 +112,10 @@ class PlayBillingManager(
 
     fun restorePurchases() {
         if (billingClient.isReady) {
+            _state.update { it.copy(statusMessage = "Checking Play Store purchases...") }
             queryPurchases()
         } else {
+            _state.update { it.copy(statusMessage = "Play Store billing is offline.") }
             connectAndSync()
         }
     }
@@ -142,7 +148,7 @@ class PlayBillingManager(
         if (!billingClient.isReady || details == null) {
             _state.update {
                 it.copy(
-                    statusMessage = "Play Store unavailable offline. Use Preview Mode in Settings for local QA.",
+                    statusMessage = "Play Store billing is offline.",
                 )
             }
             connectAndSync()
@@ -225,10 +231,15 @@ class PlayBillingManager(
         var foundPurchased = false
         var foundPending = false
         var activeId: String? = null
+        var inferredFromSubs = fromSubs
 
         for (purchase in purchases) {
             val matchesPro = purchase.products.any { it in proIds }
             if (!matchesPro) continue
+
+            if (inferredFromSubs == null) {
+                inferredFromSubs = !purchase.products.contains(ProPlanId.LIFETIME.productId)
+            }
 
             when (purchase.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
@@ -238,7 +249,13 @@ class PlayBillingManager(
                         val ackParams = AcknowledgePurchaseParams.newBuilder()
                             .setPurchaseToken(purchase.purchaseToken)
                             .build()
-                        billingClient.acknowledgePurchase(ackParams) { }
+                        billingClient.acknowledgePurchase(ackParams) { ackResult ->
+                            if (ackResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                                _state.update {
+                                    it.copy(statusMessage = "Purchase pending acknowledgment")
+                                }
+                            }
+                        }
                     }
                 }
                 Purchase.PurchaseState.PENDING -> {
@@ -247,19 +264,27 @@ class PlayBillingManager(
             }
         }
 
-        when (fromSubs) {
-            true -> hasActiveSub = foundPurchased
-            false -> hasActiveInApp = foundPurchased
-            null -> if (foundPurchased) {
-                hasActiveSub = true
+        when (inferredFromSubs) {
+            true -> {
+                hasActiveSub = foundPurchased
+                pendingSub = foundPending
+            }
+            false -> {
+                hasActiveInApp = foundPurchased
+                pendingInApp = foundPending
+            }
+            null -> {
+                if (foundPurchased) hasActiveSub = true
+                if (foundPending) pendingSub = true
             }
         }
 
+        val unlocked = hasActiveSub || hasActiveInApp
         _state.update {
             it.copy(
-                hasPlayProEntitlement = hasActiveSub || hasActiveInApp,
-                isPendingPurchase = foundPending,
-                activePlanProductId = activeId ?: it.activePlanProductId,
+                hasPlayProEntitlement = unlocked,
+                isPendingPurchase = pendingSub || pendingInApp,
+                activePlanProductId = if (unlocked) (activeId ?: it.activePlanProductId) else null,
             )
         }
     }

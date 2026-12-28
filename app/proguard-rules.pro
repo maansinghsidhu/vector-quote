@@ -1,7 +1,7 @@
 # VectorQuote R8 Full Mode ProGuard Rules
 
 # Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
+-keepattributes *Annotation*, EnclosingMethod, InnerClasses, Signature, Exceptions, SourceFile, LineNumberTable
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
@@ -14,7 +14,7 @@
 }
 
 # Room Database
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
 -dontwarn androidx.room.paging.**
 -keepclassmembers class com.northfield.vectorquote.data.local.** { *; }
 
@@ -29,10 +29,9 @@
 -dontwarn com.google.android.gms.**
 
 # Firebase Auth, Firestore, AI Logic
--keepattributes Signature
--keepattributes Exceptions
 -keep class com.google.firebase.** { *; }
 -dontwarn com.google.firebase.**
 
 # Glance AppWidget
 -keep class androidx.glance.** { *; }
+-keep class com.northfield.vectorquote.widget.** { *; }

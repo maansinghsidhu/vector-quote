@@ -1,0 +1,28 @@
+appId: com.northfield.vectorquote
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "tv_machine_time"
+- tapOn:
+    id: "btn_toggle_estimator"
+- assertVisible:
+    id: "switch_kerf_comp"
+- tapOn:
+    id: "switch_kerf_comp"
+- tapOn:
+    id: "tab_machine"
+- assertVisible:
+    id: "tab_machine"
+- tapOn:
+    id: "tab_quote"
+- assertVisible:
+    id: "btn_qty_plus"
+- tapOn:
+    id: "btn_qty_plus"
+- tapOn:
+    id: "btn_qty_plus"
+- assertVisible:
+    id: "tv_quantity"
+    text: "3"
+- takeScreenshot: "maestro-artifacts/02-kerf-quote"

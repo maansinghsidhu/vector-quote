@@ -235,7 +235,7 @@ private fun ExpandedEstimatorBody(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(max = 320.dp),
+            .heightIn(max = 360.dp),
     ) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
         TabRow(selectedTabIndex = state.estimatorTab) {
@@ -243,19 +243,37 @@ private fun ExpandedEstimatorBody(
                 selected = state.estimatorTab == 0,
                 onClick = { onSelectTab(0) },
                 modifier = Modifier.testTag("tab_geometry"),
-                text = { Text(stringResource(R.string.tab_geometry), maxLines = 1) },
+                text = {
+                    Text(
+                        stringResource(R.string.tab_geometry),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
             )
             Tab(
                 selected = state.estimatorTab == 1,
                 onClick = { onSelectTab(1) },
                 modifier = Modifier.testTag("tab_machine"),
-                text = { Text(stringResource(R.string.tab_machine), maxLines = 1) },
+                text = {
+                    Text(
+                        stringResource(R.string.tab_machine),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
             )
             Tab(
                 selected = state.estimatorTab == 2,
                 onClick = { onSelectTab(2) },
                 modifier = Modifier.testTag("tab_quote"),
-                text = { Text(stringResource(R.string.tab_quote), maxLines = 1) },
+                text = {
+                    Text(
+                        stringResource(R.string.tab_quote),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
             )
         }
         Column(
@@ -582,7 +600,13 @@ private fun QuantityStepperRow(quantity: Int, onUpdateQuantity: (Int) -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.label_quantity), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            text = stringResource(R.string.label_quantity),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 8.dp),
+        )
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(
                 onClick = { onUpdateQuantity(-1) },
@@ -745,7 +769,13 @@ private fun KinematicsSliderRow(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(text = label, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+            )
             Text(text = valueText, style = TabularMonoMedium, color = MaterialTheme.colorScheme.primary)
         }
         Slider(value = value, onValueChange = onValueChange, valueRange = range)
@@ -755,7 +785,13 @@ private fun KinematicsSliderRow(
 @Composable
 private fun MetricRow(label: String, minutes: Double) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(text = label, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 8.dp),
+        )
         Text(text = String.format(Locale.US, "%.2f min", minutes), style = TabularMonoMedium)
     }
 }
@@ -763,7 +799,13 @@ private fun MetricRow(label: String, minutes: Double) {
 @Composable
 private fun CurrencyRow(label: String, usd: Double) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(text = label, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 8.dp),
+        )
         Text(text = String.format(Locale.US, "$%.2f", usd), style = TabularMonoMedium)
     }
 }

@@ -16,8 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
@@ -75,26 +77,35 @@ fun VectorCadCanvas(
     fitTrigger: Int,
     modifier: Modifier = Modifier,
 ) {
+    val bgColor = MaterialTheme.colorScheme.background
+    val isDark = bgColor.luminance() < 0.5f
     val palette = CadPalette(
         minorGrid = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f),
         majorGrid = MaterialTheme.colorScheme.outline.copy(alpha = 0.34f),
         cut = MaterialTheme.colorScheme.primary,
         engrave = MaterialTheme.colorScheme.tertiary,
         openLoop = MaterialTheme.colorScheme.secondary,
-        drill = Color(0xFF8B5CF6),
+        drill = if (isDark) Color(0xFFA78BFA) else Color(0xFF6D28D9),
         rapid = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
         badgeBg = MaterialTheme.colorScheme.surfaceContainerHigh,
         badgeText = MaterialTheme.colorScheme.onSurface,
     )
-    val bgColor = MaterialTheme.colorScheme.background
     val cdCanvas = stringResource(R.string.cd_cad_canvas)
 
-    var userZoom by remember { mutableFloatStateOf(1f) }
-    var userPan by remember { mutableStateOf(Offset.Zero) }
+    var userZoom by rememberSaveable { mutableFloatStateOf(1f) }
+    var userPanX by rememberSaveable { mutableFloatStateOf(0f) }
+    var userPanY by rememberSaveable { mutableFloatStateOf(0f) }
+    var lastFitTrigger by rememberSaveable { mutableIntStateOf(fitTrigger) }
+    var lastPartName by rememberSaveable { mutableStateOf(job.sourceName) }
 
     LaunchedEffect(fitTrigger, job.sourceName) {
-        userZoom = 1f
-        userPan = Offset.Zero
+        if (fitTrigger != lastFitTrigger || job.sourceName != lastPartName) {
+            userZoom = 1f
+            userPanX = 0f
+            userPanY = 0f
+            lastFitTrigger = fitTrigger
+            lastPartName = job.sourceName
+        }
     }
 
     val traceProgress = if (animateToolpath) {
@@ -121,14 +132,16 @@ fun VectorCadCanvas(
             .pointerInput(Unit) {
                 detectTransformGestures { _, pan, zoom, _ ->
                     userZoom = (userZoom * zoom).coerceIn(0.35f, 12f)
-                    userPan += pan
+                    userPanX += pan.x
+                    userPanY += pan.y
                 }
             }
             .pointerInput(Unit) {
                 detectTapGestures(
                     onDoubleTap = {
                         userZoom = 1f
-                        userPan = Offset.Zero
+                        userPanX = 0f
+                        userPanY = 0f
                     },
                 )
             },
@@ -138,7 +151,7 @@ fun VectorCadCanvas(
         val baseScale = minOf((size.width * 0.78f) / partW, (size.height * 0.56f) / partH)
         val viewport = CadViewport(
             scale = baseScale * userZoom,
-            screenCenter = Offset(size.width / 2f + userPan.x, size.height * 0.44f + userPan.y),
+            screenCenter = Offset(size.width / 2f + userPanX, size.height * 0.44f + userPanY),
             centerWorldX = ((job.boundsMinX + job.boundsMaxX) / 2.0).toFloat(),
             centerWorldY = ((job.boundsMinY + job.boundsMaxY) / 2.0).toFloat(),
         )

@@ -1,0 +1,51 @@
+appId: com.northfield.vectorquote
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "btn_ai_sketch"
+- assertVisible:
+    id: "btn_run_ai_analyze"
+- tapOn:
+    id: "btn_run_ai_analyze"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_ai_quote"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "btn_apply_ai_quote"
+- assertVisible:
+    id: "vector_cad_canvas"
+- tapOn:
+    id: "btn_settings"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_pro_preview"
+- tapOn:
+    id: "btn_close_modal"
+- assertVisible:
+    id: "btn_pro_badge"
+- tapOn:
+    id: "btn_toggle_estimator"
+- tapOn:
+    id: "tab_quote"
+- swipe:
+    start: "50%, 84%"
+    end: "50%, 48%"
+- swipe:
+    start: "50%, 84%"
+    end: "50%, 48%"
+- assertVisible:
+    id: "btn_save_quote"
+- tapOn:
+    id: "btn_save_quote"
+- takeScreenshot: "maestro-artifacts/03-pro-quote"
+- assertVisible:
+    id: "btn_export_pdf"
+- tapOn:
+    id: "btn_export_pdf"
+- pressKey: Back

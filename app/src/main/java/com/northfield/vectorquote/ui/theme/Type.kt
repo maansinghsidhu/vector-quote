@@ -54,11 +54,41 @@ val TabularMonoSmall = TextStyle(
 )
 
 val VectorQuoteTypography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = SpaceGroteskDisplay,
+        fontWeight = FontWeight.Bold,
+        fontSize = 36.sp,
+        lineHeight = 42.sp,
+    ),
+    displayMedium = TextStyle(
+        fontFamily = SpaceGroteskDisplay,
+        fontWeight = FontWeight.Bold,
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
+    ),
+    displaySmall = TextStyle(
+        fontFamily = SpaceGroteskDisplay,
+        fontWeight = FontWeight.Bold,
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
+    ),
+    headlineLarge = TextStyle(
+        fontFamily = SpaceGroteskDisplay,
+        fontWeight = FontWeight.Bold,
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
+    ),
     headlineMedium = TextStyle(
         fontFamily = SpaceGroteskDisplay,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         lineHeight = 28.sp,
+    ),
+    headlineSmall = TextStyle(
+        fontFamily = SpaceGroteskDisplay,
+        fontWeight = FontWeight.Bold,
+        fontSize = 18.sp,
+        lineHeight = 24.sp,
     ),
     titleLarge = TextStyle(
         fontFamily = SpaceGroteskDisplay,
@@ -72,6 +102,12 @@ val VectorQuoteTypography = Typography(
         fontSize = 15.sp,
         lineHeight = 20.sp,
     ),
+    titleSmall = TextStyle(
+        fontFamily = IbmPlexBody,
+        fontWeight = FontWeight.Medium,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+    ),
     bodyLarge = TextStyle(
         fontFamily = IbmPlexBody,
         fontWeight = FontWeight.Normal,
@@ -84,11 +120,23 @@ val VectorQuoteTypography = Typography(
         fontSize = 13.sp,
         lineHeight = 18.sp,
     ),
+    bodySmall = TextStyle(
+        fontFamily = IbmPlexBody,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+    ),
     labelLarge = TextStyle(
         fontFamily = IbmPlexBody,
         fontWeight = FontWeight.Medium,
         fontSize = 13.sp,
         lineHeight = 18.sp,
+    ),
+    labelMedium = TextStyle(
+        fontFamily = IbmPlexBody,
+        fontWeight = FontWeight.Medium,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
     ),
     labelSmall = TextStyle(
         fontFamily = JetBrainsMono,

@@ -28,6 +28,7 @@ android {
         buildConfigField("String", "FIREBASE_PROJECT_ID", "\"fleet-03-maani\"")
         buildConfigField("String", "FIREBASE_TENANT_ID", "\"vector-quote-ru1d5\"")
         buildConfigField("String", "FIRESTORE_DATABASE_ID", "\"vector-quote\"")
+        buildConfigField("boolean", "BILLING_ENABLED", "false")
     }
 
     signingConfigs {

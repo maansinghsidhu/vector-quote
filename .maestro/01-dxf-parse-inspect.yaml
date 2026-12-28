@@ -1,0 +1,24 @@
+appId: com.northfield.vectorquote
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "vector_cad_canvas"
+- assertVisible:
+    id: "tv_unit_price"
+- tapOn:
+    id: "btn_unit_toggle"
+- assertVisible: "IN"
+- tapOn:
+    id: "btn_import"
+- assertVisible:
+    id: "btn_modal_sample_gusset"
+- tapOn:
+    id: "btn_modal_sample_gusset"
+- assertVisible:
+    id: "chip_open_loops"
+- tapOn:
+    id: "btn_toggle_estimator"
+- assertVisible:
+    id: "tab_geometry"
+- takeScreenshot: "maestro-artifacts/01-dxf-inspect"

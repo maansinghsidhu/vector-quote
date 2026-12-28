@@ -57,11 +57,17 @@ val LightBlueprintColors = lightColorScheme(
     onSurface = BlueprintLightOnSurface,
     surfaceVariant = BlueprintLightSurfaceContainer,
     onSurfaceVariant = BlueprintLightOnSurfaceVariant,
+    surfaceContainerLowest = Color(0xFFFFFFFF),
     surfaceContainerLow = BlueprintLightSurfaceContainer,
     surfaceContainer = BlueprintLightSurfaceContainer,
     surfaceContainerHigh = BlueprintLightSurfaceHigh,
+    surfaceContainerHighest = Color(0xFFCDE0EE),
     outline = BlueprintLightOutline,
+    outlineVariant = Color(0xFFC4CFD9),
     error = BlueprintLightError,
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFEE2E2),
+    onErrorContainer = Color(0xFF7F1D1D),
 )
 
 val DarkBlueprintColors = darkColorScheme(
@@ -81,9 +87,15 @@ val DarkBlueprintColors = darkColorScheme(
     onSurface = BlueprintDarkOnSurface,
     surfaceVariant = BlueprintDarkSurfaceContainer,
     onSurfaceVariant = BlueprintDarkOnSurfaceVariant,
+    surfaceContainerLowest = Color(0xFF0A0E12),
     surfaceContainerLow = BlueprintDarkSurfaceContainer,
     surfaceContainer = BlueprintDarkSurfaceContainer,
     surfaceContainerHigh = BlueprintDarkSurfaceHigh,
+    surfaceContainerHighest = Color(0xFF293647),
     outline = BlueprintDarkOutline,
+    outlineVariant = Color(0xFF2D3947),
     error = BlueprintDarkError,
+    onError = Color(0xFF450A0A),
+    errorContainer = Color(0xFF7F1D1D),
+    onErrorContainer = Color(0xFFFEE2E2),
 )
