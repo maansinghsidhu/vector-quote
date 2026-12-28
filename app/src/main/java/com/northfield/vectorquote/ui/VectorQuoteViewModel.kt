@@ -139,17 +139,33 @@ class VectorQuoteViewModel @JvmOverloads constructor(
     }
 
     private fun observePersistence() {
+        var appliedInitialPrefs = false
+        var lastPrefsMachineId = ""
+        var lastPrefsMaterialId = ""
         viewModelScope.launch {
             prefsRepo.preferencesFlow.collect { prefs ->
                 _uiState.update { state ->
-                    val matchedMachine = state.machinePresets.firstOrNull { it.id == prefs.selectedMachineId }
-                        ?: state.selectedMachine
-                    val matchedMaterial = state.materialPresets.firstOrNull { it.id == prefs.selectedMaterialId }
-                        ?: state.selectedMaterial
+                    val shouldUpdateMachine = !appliedInitialPrefs || prefs.selectedMachineId != lastPrefsMachineId
+                    val shouldUpdateMaterial = !appliedInitialPrefs || prefs.selectedMaterialId != lastPrefsMaterialId
+                    val matchedMachine = if (shouldUpdateMachine) {
+                        state.machinePresets.firstOrNull { it.id == prefs.selectedMachineId }
+                            ?: state.selectedMachine
+                    } else {
+                        state.selectedMachine
+                    }
+                    val matchedMaterial = if (shouldUpdateMaterial) {
+                        state.materialPresets.firstOrNull { it.id == prefs.selectedMaterialId }
+                            ?: state.selectedMaterial
+                    } else {
+                        state.selectedMaterial
+                    }
                     val updatedParams = state.quoteParams.copy(
                         setupFee = prefs.defaultSetupFee,
                         marginPercent = prefs.defaultMarginPercent,
                     )
+                    appliedInitialPrefs = true
+                    lastPrefsMachineId = prefs.selectedMachineId
+                    lastPrefsMaterialId = prefs.selectedMaterialId
                     state.copy(
                         preferences = prefs,
                         selectedMachine = matchedMachine,

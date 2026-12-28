@@ -50,7 +50,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -60,6 +60,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.vectorquote.BuildConfig
 import com.northfield.vectorquote.R
 import com.northfield.vectorquote.data.billing.ProPlanId
 import com.northfield.vectorquote.data.local.SavedQuoteEntity
@@ -73,42 +74,48 @@ import com.northfield.vectorquote.ui.theme.TabularMonoMedium
 import com.northfield.vectorquote.ui.theme.TabularMonoSmall
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun WorkbenchModalHost(
     state: VectorWorkbenchUiState,
     viewModel: VectorQuoteViewModel,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetModifier = Modifier.semantics { testTagsAsResourceId = true }
     when (state.activeModal) {
         ActiveModalSheet.NONE -> Unit
         ActiveModalSheet.IMPORT -> ModalBottomSheet(
             onDismissRequest = viewModel::closeModal,
             sheetState = sheetState,
+            modifier = sheetModifier,
         ) {
             ImportVectorSheetContent(viewModel = viewModel)
         }
         ActiveModalSheet.AI_SKETCH -> ModalBottomSheet(
             onDismissRequest = viewModel::closeModal,
             sheetState = sheetState,
+            modifier = sheetModifier,
         ) {
             AiSketchSheetContent(state = state, viewModel = viewModel)
         }
         ActiveModalSheet.HISTORY -> ModalBottomSheet(
             onDismissRequest = viewModel::closeModal,
             sheetState = sheetState,
+            modifier = sheetModifier,
         ) {
             SavedQuotesSheetContent(state = state, viewModel = viewModel)
         }
         ActiveModalSheet.SETTINGS -> ModalBottomSheet(
             onDismissRequest = viewModel::closeModal,
             sheetState = sheetState,
+            modifier = sheetModifier,
         ) {
             SettingsSheetContent(state = state, viewModel = viewModel)
         }
         ActiveModalSheet.PAYWALL -> ModalBottomSheet(
             onDismissRequest = viewModel::closeModal,
             sheetState = sheetState,
+            modifier = sheetModifier,
         ) {
             PaywallSheetContent(state = state, viewModel = viewModel)
         }
@@ -118,7 +125,7 @@ fun WorkbenchModalHost(
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
 @Composable
 private fun ImportVectorSheetContent(viewModel: VectorQuoteViewModel) {
-    var rawPaste by remember { mutableStateOf("") }
+    var rawPaste by rememberSaveable { mutableStateOf("") }
     val docLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri -> uri?.let { viewModel.importVectorFromUri(it) } }
@@ -324,7 +331,8 @@ private fun SavedQuotesSheetContent(
     state: VectorWorkbenchUiState,
     viewModel: VectorQuoteViewModel,
 ) {
-    var pendingDelete by remember { mutableStateOf<SavedQuoteEntity?>(null) }
+    var pendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDelete = state.savedQuotes.firstOrNull { it.id == pendingDeleteId }
 
     Column(
         modifier = Modifier
@@ -358,7 +366,8 @@ private fun SavedQuotesSheetContent(
         SavedQuotesListBody(
             quotes = state.savedQuotes,
             onLoadQuote = viewModel::loadSavedQuote,
-            onRequestDelete = { pendingDelete = it },
+            onRequestDelete = { pendingDeleteId = it.id },
+            modifier = Modifier.weight(1f, fill = false),
         )
         Spacer(modifier = Modifier.height(12.dp))
     }
@@ -366,10 +375,10 @@ private fun SavedQuotesSheetContent(
     pendingDelete?.let { target ->
         DeleteQuoteConfirmDialog(
             target = target,
-            onDismiss = { pendingDelete = null },
+            onDismiss = { pendingDeleteId = null },
             onConfirm = {
                 viewModel.deleteSavedQuote(target.id)
-                pendingDelete = null
+                pendingDeleteId = null
             },
         )
     }
@@ -380,6 +389,7 @@ private fun SavedQuotesListBody(
     quotes: List<SavedQuoteEntity>,
     onLoadQuote: (SavedQuoteEntity) -> Unit,
     onRequestDelete: (SavedQuoteEntity) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     if (quotes.isEmpty()) {
         Card(
@@ -398,7 +408,7 @@ private fun SavedQuotesListBody(
         return
     }
     LazyColumn(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .heightIn(max = 360.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -452,6 +462,7 @@ private fun DeleteQuoteConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.confirm_delete_title),
@@ -538,7 +549,13 @@ private fun SettingsSheetContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.label_dynamic_color), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                stringResource(R.string.label_dynamic_color),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+            )
             Switch(checked = state.preferences.dynamicColorEnabled, onCheckedChange = viewModel::setDynamicColor)
         }
         SettingsCloudAndProSection(state = state, viewModel = viewModel)
@@ -601,24 +618,26 @@ private fun SettingsCloudAndProSection(
         Spacer(modifier = Modifier.width(8.dp))
         Text(stringResource(R.string.btn_open_paywall))
     }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(R.string.label_debug_pro_preview), style = MaterialTheme.typography.bodyLarge)
-            Text(
-                stringResource(R.string.label_debug_pro_desc),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+    if (BuildConfig.DEBUG || !BuildConfig.BILLING_ENABLED) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(stringResource(R.string.label_debug_pro_preview), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.label_debug_pro_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(
+                checked = state.preferences.debugProPreview,
+                onCheckedChange = viewModel::setDebugProPreview,
+                modifier = Modifier.testTag("switch_pro_preview"),
             )
         }
-        Switch(
-            checked = state.preferences.debugProPreview,
-            onCheckedChange = viewModel::setDebugProPreview,
-            modifier = Modifier.testTag("switch_pro_preview"),
-        )
     }
 }
 
@@ -710,6 +729,7 @@ private fun ModalSheetHeader(title: String, onClose: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PaywallPlanCard(
     title: String,
@@ -736,10 +756,10 @@ private fun PaywallPlanCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(title, style = MaterialTheme.typography.titleMedium)
                     if (badgeLabel != null) {
