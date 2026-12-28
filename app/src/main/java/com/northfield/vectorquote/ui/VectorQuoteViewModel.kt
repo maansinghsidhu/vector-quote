@@ -148,12 +148,14 @@ class VectorQuoteViewModel @JvmOverloads constructor(
                     val shouldUpdateMachine = !appliedInitialPrefs || prefs.selectedMachineId != lastPrefsMachineId
                     val shouldUpdateMaterial = !appliedInitialPrefs || prefs.selectedMaterialId != lastPrefsMaterialId
                     val matchedMachine = if (shouldUpdateMachine) {
-                        state.machinePresets.firstOrNull { it.id == prefs.selectedMachineId } ?: state.selectedMachine
+                        state.machinePresets.firstOrNull { it.id == prefs.selectedMachineId }
+                            ?: state.selectedMachine
                     } else {
                         state.selectedMachine
                     }
                     val matchedMaterial = if (shouldUpdateMaterial) {
-                        state.materialPresets.firstOrNull { it.id == prefs.selectedMaterialId } ?: state.selectedMaterial
+                        state.materialPresets.firstOrNull { it.id == prefs.selectedMaterialId }
+                            ?: state.selectedMaterial
                     } else {
                         state.selectedMaterial
                     }
