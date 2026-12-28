@@ -1,0 +1,16 @@
+VectorQuote trasforma qualsiasi file DXF o SVG in un preventivo istantaneo di taglio laser, plasma o fresatura CNC direttamente sul tuo smartphone — 100% offline, senza pubblicità e senza alcuna registrazione obbligatoria.
+
+ISPEZIONA FILE CAD DIRETTAMENTE IN OFFICINA
+- Apri file .dxf e .svg direttamente da email, WhatsApp o File tramite l'integrazione di condivisione Android.
+- Naviga con panoramica e zoom pinch su un'area di lavoro CAD di livello professionale.
+- Rileva automaticamente contorni aperti con evidenziazione dei gap, rimuovi segmenti sovrapposti duplicati e visualizza l'ordine di perforazione (P1, P2...) su livelli di Taglio, Incisione e Foratura.
+
+CINEMATICA MACCHINA REALISTICA E MOTORE KERF
+- Stima del tempo ciclo limitata dall'accelerazione trapezoidale con rallentamento sugli angoli vivi e calcolo dei movimenti rapidi.
+- Compensazione della larghezza di taglio (kerf) per contorni chiusi, inclusi i tempi di sosta, gas/potenza e usura degli utensili.
+- Preset personalizzabili per Laser CO2, Laser Fibra, Fresatrice CNC e Plasma CNC.
+
+STRUMENTI PROFESSIONALI PER OFFICINA
+- Genera preventivi PDF di lavorazione professionali pronti per i clienti, completi di anteprima vettoriale ed esportazione DXF pulito.
+- Analizza schizzi cartacei, disegni tecnici o note RFQ con Gemini 2.5 Flash per ottenere dimensioni e conteggio dei fori.
+- Nesting di fogli multipli per lotti e sincronizzazione opzionale dei preventivi su cloud Google Firestore.

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">최신 벡터 견적</string>
+    <string name="widget_description">가장 최근의 DXF 또는 SVG 가공 견적과 머신 사이클 타임을 표시합니다.</string>
+    <string name="widget_open_canvas">CAD 워크벤치 열기</string>
+    <string name="shortcut_import_short">DXF 가져오기</string>
+    <string name="shortcut_import_long">DXF 또는 SVG 파일 가져오기</string>
+    <string name="shortcut_ai_short">AI 스케치</string>
+    <string name="shortcut_ai_long">AI 도면 견적</string>
+
+    <string name="cd_import_vector">DXF 또는 SVG 가져오기</string>
+    <string name="cd_ai_sketch">AI 도면 스케치 견적</string>
+    <string name="cd_saved_quotes">저장된 견적 내역</string>
+    <string name="cd_settings">작업장 설정</string>
+    <string name="cd_fit_canvas">화면에 형상 맞추기</string>
+    <string name="cd_expand_estimator">견적서 시트 토글</string>
+    <string name="cd_cad_canvas">인터랙티브 패닝 및 줌 벡터 CAD 캔버스</string>
+    <string name="cd_close_sheet">닫기</string>
+    <string name="cd_delete_quote">견적 삭제</string>
+    <string name="cd_decrease_qty">수량 감소</string>
+    <string name="cd_increase_qty">수량 증가</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">in</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_cut">절단</string>
+    <string name="filter_engrave">각인</string>
+    <string name="filter_drill">드릴</string>
+    <string name="chip_pierce_order">피어스 순서</string>
+    <string name="chip_animate_path">경로 추적</string>
+    <string name="warning_open_loops">열린 루프 %1$d개</string>
+    <string name="warning_duplicates">중복 요소 %1$d개 제거됨</string>
+
+    <string name="hud_footprint">외형 크기</string>
+    <string name="hud_cut_length">절단 경로</string>
+    <string name="hud_pierces">피어스 횟수</string>
+    <string name="hud_machine_time">사이클 타임</string>
+    <string name="hud_unit_price">단품 견적</string>
+    <string name="hud_batch_total">배치 총액</string>
+    <string name="action_expand_estimator">견적</string>
+    <string name="action_collapse_estimator">접기</string>
+
+    <string name="tab_geometry">지오메트리</string>
+    <string name="tab_machine">머신</string>
+    <string name="tab_quote">견적</string>
+
+    <string name="section_vector_health">외곽선 무결성 &amp; 커프</string>
+    <string name="section_layers">벡터 레이어</string>
+    <string name="section_quick_samples">작업장 샘플 부품</string>
+    <string name="label_kerf_comp">커프 폭 보정</string>
+    <string name="label_kerf_value">커프 허용 오차: %1$.2f mm</string>
+    <string name="label_open_loops_ok">모든 절단 외곽선이 닫혀 있습니다</string>
+    <string name="label_layer_stats">엔티티 %1$d개 · 피어스 %2$d회</string>
+    <string name="sample_flange">플랜지 브래킷 (DXF)</string>
+    <string name="sample_gusset">거싯 열린 루프 (DXF)</string>
+    <string name="sample_panel">제어 패널 (SVG)</string>
+    <string name="btn_import_dxf_svg">DXF / SVG 파일 열기</string>
+
+    <string name="section_machine_preset">머신 가공 프리셋</string>
+    <string name="section_kinematics">사다리꼴 기네마틱스</string>
+    <string name="section_time_breakdown">사이클 타임 세부내역</string>
+    <string name="label_cut_feed">절단 이송 속도 (mm/min)</string>
+    <string name="label_acceleration">가속도 (mm/s²)</string>
+    <string name="label_pierce_delay">피어스 지연 (s)</string>
+    <string name="label_shop_rate">작업장 시간당 단가 ($/hr)</string>
+    <string name="label_time_cut">절단 이송</string>
+    <string name="label_time_engrave">각인</string>
+    <string name="label_time_drill">드릴 사이클</string>
+    <string name="label_time_rapid">급속 이송</string>
+    <string name="label_time_pierce">피어스 체류</string>
+
+    <string name="section_material_spec">소재 시트</string>
+    <string name="section_pricing_controls">가격 책정 &amp; 배치 제어</string>
+    <string name="section_cost_breakdown">항목별 비용 요약</string>
+    <string name="label_quantity">배치 수량</string>
+    <string name="label_setup_fee">셋업 비용 ($)</string>
+    <string name="label_margin_pct" formatted="false">이익률 (%)</string>
+    <string name="label_batch_nesting">Pro 배치 시트 네스팅</string>
+    <string name="label_nesting_summary">장당 %1$d개 · 시트 %2$d장 · 사용률 %3$.0f%%</string>
+    <string name="label_cost_machine">머신 가동 시간</string>
+    <string name="label_cost_consumables">가스, 전력 &amp; 공구 마모</string>
+    <string name="label_cost_material">소재 분담금</string>
+    <string name="label_cost_setup">분할 셋업 비용</string>
+    <string name="label_gross_profit">예상 매출총이익</string>
+
+    <string name="btn_save_quote">견적 저장</string>
+    <string name="btn_share_text">텍스트 공유</string>
+    <string name="btn_export_csv">CSV 내보내기</string>
+    <string name="btn_export_pdf">PDF 견적서</string>
+    <string name="btn_export_dxf">클린 DXF</string>
+
+    <string name="sheet_import_title">벡터 부품 가져오기</string>
+    <string name="sheet_import_subtitle">.dxf 또는 .svg 파일을 로드하거나 원시 CAD 마크업을 붙여넣거나 작업장 샘플을 테스트하세요.</string>
+    <string name="label_paste_vector">원시 DXF 또는 SVG 붙여넣기</string>
+    <string name="btn_parse_pasted">마크업 분석</string>
+
+    <string name="sheet_ai_title">AI 도면 견적기</string>
+    <string name="sheet_ai_subtitle">Gemini 2.5 Flash 기반 — 작업장 스케치나 RFQ 메모를 치수 및 대략적인 견적으로 변환합니다.</string>
+    <string name="btn_pick_sketch_photo">스케치 사진 선택</string>
+    <string name="label_rfq_notes">RFQ 치수 또는 소재 메모</string>
+    <string name="hint_rfq_notes">예: 180x120mm 알루미늄 6061 브래킷, M6 홀 6개</string>
+    <string name="btn_analyze_sketch">도면 분석</string>
+    <string name="btn_apply_ai_quote">견적에 적용</string>
+    <string name="ai_offline_badge">오프라인 미리보기 견적</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 라이브</string>
+
+    <string name="sheet_history_title">저장된 작업장 견적</string>
+    <string name="history_empty_title">저장된 견적 없음</string>
+    <string name="history_empty_body">DXF 또는 SVG 파일을 검사하고 견적 저장을 탭하여 가공 마진을 로컬에 저장하세요.</string>
+    <string name="analytics_pro_title">작업장 마진 분석</string>
+    <string name="analytics_summary">견적 %1$d건 · 평균 마진 %2$.1f%% · 총액 $%3$.2f</string>
+    <string name="confirm_delete_title">저장된 견적을 삭제하시겠습니까?</string>
+    <string name="confirm_delete_body">로컬 견적 기록에서 %1$s을(를) 제거하시겠습니까?</string>
+    <string name="btn_confirm_delete">삭제</string>
+    <string name="btn_cancel">취소</string>
+
+    <string name="sheet_settings_title">작업장 설정 &amp; 동기화</string>
+    <string name="label_shop_name">작업장 / 회사명</string>
+    <string name="label_default_units">표시 단위</string>
+    <string name="label_theme_mode">외관</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="label_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="section_cloud_sync">멀티 디바이스 클라우드 동기화</string>
+    <string name="btn_google_sign_in">Google로 로그인</string>
+    <string name="btn_sign_out">로그아웃</string>
+    <string name="btn_sync_now">지금 견적 동기화</string>
+    <string name="cloud_signed_in_as">로그인됨: %1$s</string>
+    <string name="cloud_signed_out">오프라인 모드 — 작업장 견적을 백업하려면 선택적으로 로그인하세요.</string>
+    <string name="cloud_signed_in_fallback">Google 계정</string>
+    <string name="section_subscription">VectorQuote Pro 라이선스</string>
+    <string name="btn_open_paywall">Pro 플랜 보기</string>
+    <string name="label_debug_pro_preview">개발자 / 오프라인 Pro 미리보기</string>
+    <string name="label_debug_pro_desc">오프라인 QA 검증을 위해 로컬에서 Pro 기능을 잠금 해제합니다.</string>
+
+    <string name="paywall_title">VectorQuote Pro로 업그레이드</string>
+    <string name="paywall_subtitle">상업용 견적 패킷, Gemini 2.5 Flash 도면 분석기, 배치 네스팅 &amp; 클라우드 동기화.</string>
+    <string name="paywall_plan_monthly">월간 Pro</string>
+    <string name="paywall_plan_yearly">연간 Pro</string>
+    <string name="paywall_plan_lifetime">평생 작업장 라이선스</string>
+    <string name="paywall_best_value">베스트 가치</string>
+    <string name="paywall_pending">스토어 승인 대기 중…</string>
+    <string name="btn_restore_purchases">구매 복원</string>
+    <string name="btn_unlock_plan">플랜 선택</string>
+
+    <string name="msg_quote_saved">%1$s을(를) 작업장 기록에 저장했습니다</string>
+    <string name="msg_pdf_generated">PDF 견적서 생성됨: %1$s</string>
+    <string name="msg_dxf_cleaned">정리된 DXF 내보내기 완료: %1$s</string>
+    <string name="msg_file_too_large">파일이 5MB 안전 제한을 초과합니다</string>
+    <string name="msg_parse_error">파일에서 벡터 엔티티를 분석할 수 없습니다</string>
+</resources>

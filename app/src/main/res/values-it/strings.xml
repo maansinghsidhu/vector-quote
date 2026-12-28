@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">Ultimo Preventivo Vector</string>
+    <string name="widget_description">Mostra il tuo preventivo DXF o SVG più recente e il tempo ciclo della macchina.</string>
+    <string name="widget_open_canvas">Apri Area di Lavoro CAD</string>
+    <string name="shortcut_import_short">Importa DXF</string>
+    <string name="shortcut_import_long">Importa file DXF o SVG</string>
+    <string name="shortcut_ai_short">Bozza IA</string>
+    <string name="shortcut_ai_long">Preventivo Blueprint IA</string>
+
+    <string name="cd_import_vector">Importa DXF o SVG</string>
+    <string name="cd_ai_sketch">Preventivo da Schizzo Blueprint IA</string>
+    <string name="cd_saved_quotes">Cronologia Preventivi Salvati</string>
+    <string name="cd_settings">Impostazioni Officina</string>
+    <string name="cd_fit_canvas">Adatta Geometria allo Schermo</string>
+    <string name="cd_expand_estimator">Attiva/Disattiva Foglio Preventivo</string>
+    <string name="cd_cad_canvas">Area di Lavoro CAD Vettoriale Interattiva con Zoom e Pan</string>
+    <string name="cd_close_sheet">Chiudi</string>
+    <string name="cd_delete_quote">Elimina Preventivo</string>
+    <string name="cd_decrease_qty">Diminuisci Quantità</string>
+    <string name="cd_increase_qty">Aumenta Quantità</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">in</string>
+    <string name="filter_all">Tutti</string>
+    <string name="filter_cut">Taglio</string>
+    <string name="filter_engrave">Incisione</string>
+    <string name="filter_drill">Foratura</string>
+    <string name="chip_pierce_order">Ordine Perforazione</string>
+    <string name="chip_animate_path">Traccia Percorso</string>
+    <string name="warning_open_loops">%1$d Contorno/i Aperto/i</string>
+    <string name="warning_duplicates">%1$d Elemento/i Duplicato/i Rimosso/i</string>
+
+    <string name="hud_footprint">Ingombro</string>
+    <string name="hud_cut_length">Percorso Taglio</string>
+    <string name="hud_pierces">Perforazioni</string>
+    <string name="hud_machine_time">Tempo Ciclo</string>
+    <string name="hud_unit_price">Prezzo Unitario</string>
+    <string name="hud_batch_total">Totale Lotto</string>
+    <string name="action_expand_estimator">Preventivo</string>
+    <string name="action_collapse_estimator">Comprimi</string>
+
+    <string name="tab_geometry">Geometria</string>
+    <string name="tab_machine">Macchina</string>
+    <string name="tab_quote">Preventivo</string>
+
+    <string name="section_vector_health">Integrità Contorno &amp; Kerf</string>
+    <string name="section_layers">Livelli Vettoriali</string>
+    <string name="section_quick_samples">Parti Campione Officina</string>
+    <string name="label_kerf_comp">Compensazione Larghezza Kerf</string>
+    <string name="label_kerf_value">Tolleranza Kerf: %1$.2f mm</string>
+    <string name="label_open_loops_ok">Tutti i contorni di taglio sono chiusi</string>
+    <string name="label_layer_stats">%1$d entità · %2$d perforazioni</string>
+    <string name="sample_flange">Staffa Flangia (DXF)</string>
+    <string name="sample_gusset">Rinforzo Contorno Aperto (DXF)</string>
+    <string name="sample_panel">Pannello di Controllo (SVG)</string>
+    <string name="btn_import_dxf_svg">Apri File DXF / SVG</string>
+
+    <string name="section_machine_preset">Preset Processo Macchina</string>
+    <string name="section_kinematics">Cinematica Trapezoidale</string>
+    <string name="section_time_breakdown">Ripartizione Tempo Ciclo</string>
+    <string name="label_cut_feed">Avanzamento Taglio (mm/min)</string>
+    <string name="label_acceleration">Accelerazione (mm/s²)</string>
+    <string name="label_pierce_delay">Ritardo Perforazione (s)</string>
+    <string name="label_shop_rate">Tariffa Oraria Officina ($/h)</string>
+    <string name="label_time_cut">Movimento Taglio</string>
+    <string name="label_time_engrave">Incisione</string>
+    <string name="label_time_drill">Cicli Foratura</string>
+    <string name="label_time_rapid">Spostamento Rapido</string>
+    <string name="label_time_pierce">Sosta Perforazione</string>
+
+    <string name="section_material_spec">Foglio Materiale</string>
+    <string name="section_pricing_controls">Prezzi &amp; Controlli Lotto</string>
+    <string name="section_cost_breakdown">Riepilogo Costi Dettagliato</string>
+    <string name="label_quantity">Quantità Lotto</string>
+    <string name="label_setup_fee">Costo Allestimento ($)</string>
+    <string name="label_margin_pct" formatted="false">Margine di Profitto (%)</string>
+    <string name="label_batch_nesting">Nesting Fogli Lotto Pro</string>
+    <string name="label_nesting_summary">%1$d/foglio · %2$d foglio/i · %3$.0f%% utilizzato</string>
+    <string name="label_cost_machine">Tempo Macchina</string>
+    <string name="label_cost_consumables">Gas, Potenza &amp; Usura Utensile</string>
+    <string name="label_cost_material">Quota Materiale</string>
+    <string name="label_cost_setup">Allestimento Ammortizzato</string>
+    <string name="label_gross_profit">Profitto Lordo Stimato</string>
+
+    <string name="btn_save_quote">Salva Preventivo</string>
+    <string name="btn_share_text">Condividi Testo</string>
+    <string name="btn_export_csv">Esporta CSV</string>
+    <string name="btn_export_pdf">Preventivo PDF</string>
+    <string name="btn_export_dxf">DXF Pulito</string>
+
+    <string name="sheet_import_title">Importa Parte Vettoriale</string>
+    <string name="sheet_import_subtitle">Carica un file .dxf o .svg, incolla codice CAD grezzo o prova un campione d\'officina.</string>
+    <string name="label_paste_vector">Incolla DXF o SVG Grezzo</string>
+    <string name="btn_parse_pasted">Analizza Codice</string>
+
+    <string name="sheet_ai_title">Estimator Blueprint IA</string>
+    <string name="sheet_ai_subtitle">Alimentato da Gemini 2.5 Flash — trasforma schizzi d\'officina o note RFQ in dimensioni e preventivi stimati.</string>
+    <string name="btn_pick_sketch_photo">Scegli Foto Schizzo</string>
+    <string name="label_rfq_notes">Dimensioni RFQ o Note Materiale</string>
+    <string name="hint_rfq_notes">es. Staffa in Alluminio 6061 180x120mm, 6 fori M6</string>
+    <string name="btn_analyze_sketch">Analizza Blueprint</string>
+    <string name="btn_apply_ai_quote">Applica al Preventivo</string>
+    <string name="ai_offline_badge">Stima Anteprima Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+
+    <string name="sheet_history_title">Preventivi Officina Salvati</string>
+    <string name="history_empty_title">Nessun Preventivo Salvato</string>
+    <string name="history_empty_body">Ispeziona un file DXF o SVG e tocca Salva Preventivo per archiviare i margini di lavorazione localmente.</string>
+    <string name="analytics_pro_title">Analisi Margini Officina</string>
+    <string name="analytics_summary">%1$d preventivi · Margine medio %2$.1f%% · Totale $%3$.2f</string>
+    <string name="confirm_delete_title">Eliminare Preventivo Salvato?</string>
+    <string name="confirm_delete_body">Rimuovere %1$s dalla cronologia locale dei preventivi?</string>
+    <string name="btn_confirm_delete">Elimina</string>
+    <string name="btn_cancel">Annulla</string>
+
+    <string name="sheet_settings_title">Impostazioni Officina &amp; Sincronizzazione</string>
+    <string name="label_shop_name">Nome Officina / Azienda</string>
+    <string name="label_default_units">Unità di Misura</string>
+    <string name="label_theme_mode">Aspetto</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="label_dynamic_color">Colore Dinamico Material You</string>
+    <string name="section_cloud_sync">Sincronizzazione Cloud Multi-Dispositivo</string>
+    <string name="btn_google_sign_in">Accedi con Google</string>
+    <string name="btn_sign_out">Disconnetti</string>
+    <string name="btn_sync_now">Sincronizza Preventivi Ora</string>
+    <string name="cloud_signed_in_as">Accesso eseguito come: %1$s</string>
+    <string name="cloud_signed_out">Modalità offline — accedi facoltativamente per eseguire il backup dei preventivi.</string>
+    <string name="cloud_signed_in_fallback">Account Google</string>
+    <string name="section_subscription">Licenza VectorQuote Pro</string>
+    <string name="btn_open_paywall">Visualizza Piani Pro</string>
+    <string name="label_debug_pro_preview">Anteprima Pro Sviluppatore / Offline</string>
+    <string name="label_debug_pro_desc">Sblocca le funzioni Pro localmente per la verifica QA offline.</string>
+
+    <string name="paywall_title">Passa a VectorQuote Pro</string>
+    <string name="paywall_subtitle">Pacchetto di preventivo commerciale, analizzatore blueprint Gemini 2.5 Flash, nesting lotti &amp; sincronizzazione cloud.</string>
+    <string name="paywall_plan_monthly">Pro Mensile</string>
+    <string name="paywall_plan_yearly">Pro Annuale</string>
+    <string name="paywall_plan_lifetime">Licenza Officina a Vita</string>
+    <string name="paywall_best_value">MIGLIOR VALORE</string>
+    <string name="paywall_pending">Acquisto in attesa di conferma dallo store…</string>
+    <string name="btn_restore_purchases">Ripristina Acquisti</string>
+    <string name="btn_unlock_plan">Seleziona Piano</string>
+
+    <string name="msg_quote_saved">%1$s salvato nella cronologia officina</string>
+    <string name="msg_pdf_generated">Preventivo PDF generato: %1$s</string>
+    <string name="msg_dxf_cleaned">DXF pulito esportato: %1$s</string>
+    <string name="msg_file_too_large">Il file supera il limite di sicurezza di 5 MB</string>
+    <string name="msg_parse_error">Impossibile analizzare le entità vettoriali dal file</string>
+</resources>

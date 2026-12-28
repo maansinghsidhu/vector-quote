@@ -1,0 +1,16 @@
+VectorQuote mengubah berkas DXF atau SVG apa pun menjadi kutipan fabrikasi router CNC, laser, atau plasma instan langsung di ponsel Anda—100% offline tanpa iklan dan tanpa kewajiban masuk.
+
+PERIKSA BERKAS CAD DI LANTAI BENGKEL
+- Buka lampiran .dxf dan .svg langsung dari email, WhatsApp, atau Berkas melalui integrasi Bagikan & Buka-Dengan Android.
+- Geser dan cubit-zoom pada kanvas CAD Cetak Biru Teknisi yang dipercepat perangkat keras.
+- Deteksi otomatis kontur potong terbuka dengan halo celah, hapus segmen tumpang tindih duplikat, dan pratinjau urutan mulai penusukan (P1, P2...) di seluruh layer CUT, ENGRAVE, dan DRILL.
+
+KINEMATIKA MESIN REALISTIS & MESIN KERF
+- Estimasi waktu siklus terbatas akselerasi trapesium dengan perlambatan sudut tajam dan perhitungan perjalanan cepat.
+- Kompensasi lebar kerf untuk lingkaran potong tertutup ditambah waktu tinggal penusukan, gas/daya, dan biaya keausan mata bor/nosel.
+- Preset yang dapat disesuaikan untuk Laser CO2, Laser Serat, Router CNC, dan Plasma CNC.
+
+ALAT BENGKEL PRO
+- Hasilkan kutipan fabrikasi PDF bermerek siap klien dengan sketsa bagian tersemat dan ekspor kontur DXF bersih.
+- Analisis sketsa serbet bengkel, gambar teknik, atau catatan RFQ dengan Gemini 2.5 Flash menjadi dimensi kasar dan jumlah lubang.
+- Pemanfaatan nesting lembar batch multi-bagian & sinkronisasi kutipan cloud Masuk dengan Google opsional.

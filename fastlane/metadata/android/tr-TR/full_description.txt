@@ -1,0 +1,16 @@
+VectorQuote, herhangi bir DXF veya SVG dosyasını doğrudan telefonunuzda anında CNC router, lazer veya plazma imalat teklifine dönüştürür; %100 çevrimdışı, reklam yok ve zorunlu kayıt olma zorunluluğu yok.
+
+ATÖLYEDE CAD DOSYALARINI İNCELEYİN
+- Android Paylaş ve Birlikte-Aç entegrasyonu ile e-posta, WhatsApp veya Dosyalardan doğrudan .dxf ve .svg eklerini açın.
+- Donanım hızlandırmalı Makinist Taslak CAD tuvalinde kaydırın ve parmakla yakınlaştırın.
+- Boşluk halkalarıyla açık kesim konturlarını otomatik olarak tespit edin,yinelenen çakışan segmentleri kaldırın ve CUT, ENGRAVE ve DRILL katmanlarında delme başlangıç sırasını (P1, P2...) önizleyin.
+
+GERÇEKÇİ MAKİNE KİNEMATİĞİ VE KESİM PAYI (KERF) MOTORU
+- Keskin köşe yavaşlaması ve hızlı hareket hesaplaması ile trapez ivme sınırlı çevrim süresi tahmini.
+- Kapalı kesim döngüleri için kesim payı genişliği telafisi, delme beklemesi, gaz/güç ve uç/meme aşınma maliyetleri.
+- CO2 Lazer, Fiber Lazer, CNC Router ve CNC Plazma için özelleştirilebilir ön ayarlar.
+
+PROFESYONEL ATÖLYE ARAÇLARI
+- Gömülü parça taslağına sahip, müşteriye hazır markalı PDF imalat teklifleri oluşturun ve temizlenmiş DXF konturlarını dışa aktarın.
+- Atölye peçete taslaklarını, mühendislik çizimlerini veya RFQ notlarını Gemini 2.5 Flash ile kaba ölçülere ve delik sayılarına dönüştürün.
+- Çoklu parça parti sac yerleşimi (nesting) kullanımı ve isteğe bağlı Google ile Giriş Yap bulut teklif senkronizasyonu.

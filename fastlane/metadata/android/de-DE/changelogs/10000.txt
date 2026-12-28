@@ -1,0 +1,5 @@
+Erste Version v1.0.0:
+- DXF & SVG CAD-Inspektor mit Erkennung offener Konturen
+- Maschinenkinematik, Schnittfugenkompensation und Materialkostenrechner
+- Teilen-Unterstützung und Startbildschirm-Widget
+- Pro PDF-Angebote, sauberer DXF-Export und Gemini 2.5 Flash Skizzenanalyse

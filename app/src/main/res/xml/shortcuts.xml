@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_import"
+        android:shortcutId="import_vector"
+        android:shortcutLongLabel="@string/shortcut_import_long"
+        android:shortcutShortLabel="@string/shortcut_import_short">
+        <intent
+            android:action="com.northfield.vectorquote.ACTION_IMPORT"
+            android:targetClass="com.northfield.vectorquote.MainActivity"
+            android:targetPackage="com.northfield.vectorquote" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_ai"
+        android:shortcutId="ai_sketch"
+        android:shortcutLongLabel="@string/shortcut_ai_long"
+        android:shortcutShortLabel="@string/shortcut_ai_short">
+        <intent
+            android:action="com.northfield.vectorquote.ACTION_AI_SKETCH"
+            android:targetClass="com.northfield.vectorquote.MainActivity"
+            android:targetPackage="com.northfield.vectorquote" />
+    </shortcut>
+</shortcuts>

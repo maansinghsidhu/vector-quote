@@ -1,0 +1,1 @@
+Calcola tagli DXF/SVG, contorni aperti, forature e preventivi CNC e laser.

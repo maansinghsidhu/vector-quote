@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">En Son Vektör Teklifi</string>
+    <string name="widget_description">En son DXF veya SVG imalat teklifinizi ve makine çevrim sürenizi gösterir.</string>
+    <string name="widget_open_canvas">CAD Çalışma Alanını Aç</string>
+    <string name="shortcut_import_short">DXF İçeri Aktar</string>
+    <string name="shortcut_import_long">DXF veya SVG dosyası içeri aktar</string>
+    <string name="shortcut_ai_short">YZ Taslak</string>
+    <string name="shortcut_ai_long">YZ Taslak Teklifi</string>
+
+    <string name="cd_import_vector">DXF veya SVG İçeri Aktar</string>
+    <string name="cd_ai_sketch">YZ Taslak Çizim Teklifi</string>
+    <string name="cd_saved_quotes">Kaydedilen Teklifler Geçmişi</string>
+    <string name="cd_settings">Atölye Ayarları</string>
+    <string name="cd_fit_canvas">Geometriyi Ekrana Sığdır</string>
+    <string name="cd_expand_estimator">Maliyet Hesaplayıcı Sayfasını Aç/Kapat</string>
+    <string name="cd_cad_canvas">Etkileşimli Kaydırma ve Yakınlaştırma Vektör CAD Tuvali</string>
+    <string name="cd_close_sheet">Kapat</string>
+    <string name="cd_delete_quote">Teklifi Sil</string>
+    <string name="cd_decrease_qty">Miktarı Azalt</string>
+    <string name="cd_increase_qty">Miktarı Artır</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">ÜCRETSİZ</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">inç</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_cut">Kesim</string>
+    <string name="filter_engrave">Kazıma</string>
+    <string name="filter_drill">Delme</string>
+    <string name="chip_pierce_order">Delme Sırası</string>
+    <string name="chip_animate_path">Yolu İzle</string>
+    <string name="warning_open_loops">%1$d Açık Döngü</string>
+    <string name="warning_duplicates">%1$d Yinelenen Kaldırıldı</string>
+
+    <string name="hud_footprint">Kaplama Alanı</string>
+    <string name="hud_cut_length">Kesim Yolu</string>
+    <string name="hud_pierces">Delmeler</string>
+    <string name="hud_machine_time">Çevrim Süresi</string>
+    <string name="hud_unit_price">Birim Teklifi</string>
+    <string name="hud_batch_total">Parti Toplamı</string>
+    <string name="action_expand_estimator">Hesaplayıcı</string>
+    <string name="action_collapse_estimator">Daralt</string>
+
+    <string name="tab_geometry">Geometri</string>
+    <string name="tab_machine">Makine</string>
+    <string name="tab_quote">Teklif</string>
+
+    <string name="section_vector_health">Kontur Sağlığı ve Kesim Payı</string>
+    <string name="section_layers">Vektör Katmanları</string>
+    <string name="section_quick_samples">Atölye Örnek Parçaları</string>
+    <string name="label_kerf_comp">Kesim Payı Genişliği Telafisi</string>
+    <string name="label_kerf_value">Kesim Payı Toleransı: %1$.2f mm</string>
+    <string name="label_open_loops_ok">Tüm kesim konturları kapalı</string>
+    <string name="label_layer_stats">%1$d öğe · %2$d delme</string>
+    <string name="sample_flange">Flanş Braketi (DXF)</string>
+    <string name="sample_gusset">Takviye Açık Döngü (DXF)</string>
+    <string name="sample_panel">Kontrol Paneli (SVG)</string>
+    <string name="btn_import_dxf_svg">DXF / SVG Dosyası Aç</string>
+
+    <string name="section_machine_preset">Makine İşlem Ön Ayarı</string>
+    <string name="section_kinematics">Trapez Kinematiği</string>
+    <string name="section_time_breakdown">Çevrim Süresi Dağılımı</string>
+    <string name="label_cut_feed">Kesim İlerlemesi (mm/dk)</string>
+    <string name="label_acceleration">İvmelenme (mm/s²)</string>
+    <string name="label_pierce_delay">Delme Gecikmesi (s)</string>
+    <string name="label_shop_rate">Atölye Saatlik Ücreti ($/saat)</string>
+    <string name="label_time_cut">Kesim Hareketi</string>
+    <string name="label_time_engrave">Kazıma</string>
+    <string name="label_time_drill">Delme Döngüleri</string>
+    <string name="label_time_rapid">Hızlı Hareket</string>
+    <string name="label_time_pierce">Delme Beklemesi</string>
+
+    <string name="section_material_spec">Malzeme Tabakası</string>
+    <string name="section_pricing_controls">Fiyatlandırma &amp; Parti Kontrolleri</string>
+    <string name="section_cost_breakdown">Kalem Kalem Maliyet Özeti</string>
+    <string name="label_quantity">Parti Miktarı</string>
+    <string name="label_setup_fee">Kurulum Ücreti ($)</string>
+    <string name="label_margin_pct" formatted="false">Kar Marjı (%)</string>
+    <string name="label_batch_nesting">Pro Parti Sac Yerleşimi (Nesting)</string>
+    <string name="label_nesting_summary">%1$d/sac · %2$d sac · %3$.0f%% kullanım</string>
+    <string name="label_cost_machine">Makine Çalışma Süresi</string>
+    <string name="label_cost_consumables">Gaz, Güç &amp; Uç Aşınması</string>
+    <string name="label_cost_material">Malzeme Payı</string>
+    <string name="label_cost_setup">Amortize Edilmiş Kurulum</string>
+    <string name="label_gross_profit">Tahmini Brüt Kar</string>
+
+    <string name="btn_save_quote">Teklifi Kaydet</string>
+    <string name="btn_share_text">Metni Paylaş</string>
+    <string name="btn_export_csv">CSV Dışa Aktar</string>
+    <string name="btn_export_pdf">PDF Teklifi</string>
+    <string name="btn_export_dxf">Temiz DXF</string>
+
+    <string name="sheet_import_title">Vektör Parça İçeri Aktar</string>
+    <string name="sheet_import_subtitle">Bir .dxf veya .svg dosyası yükleyin, ham CAD işaretlemesi yapıştırın veya atölye örneğini test edin.</string>
+    <string name="label_paste_vector">Ham DXF veya SVG Yapıştır</string>
+    <string name="btn_parse_pasted">İşaretlemeyi Ayrıştır</string>
+
+    <string name="sheet_ai_title">YZ Taslak Tahmincisi</string>
+    <string name="sheet_ai_subtitle">Gemini 2.5 Flash tarafından desteklenmektedir — atölye taslaklarını veya RFQ notlarını boyutlara ve kaba tekliflere dönüştürün.</string>
+    <string name="btn_pick_sketch_photo">Taslak Fotoğrafı Seç</string>
+    <string name="label_rfq_notes">RFQ Boyutları veya Malzeme Notları</string>
+    <string name="hint_rfq_notes">örn. 180x120mm Alüminyum 6061 braket, 6 adet M6 delik</string>
+    <string name="btn_analyze_sketch">Taslağı Analiz Et</string>
+    <string name="btn_apply_ai_quote">Hesaplayıcıya Uygula</string>
+    <string name="ai_offline_badge">Çevrimdışı Önizleme Tahmini</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Canlı</string>
+
+    <string name="sheet_history_title">Kaydedilen Atölye Teklifleri</string>
+    <string name="history_empty_title">Henüz Kaydedilen Teklif Yok</string>
+    <string name="history_empty_body">Bir DXF veya SVG dosyasını inceleyin ve imalat marjlarını yerel olarak saklamak için Teklifi Kaydet\'e dokunun.</string>
+    <string name="analytics_pro_title">Atölye Marjı Analitiği</string>
+    <string name="analytics_summary">%1$d teklif · Ort. marj %2$.1f%% · Toplam $%3$.2f</string>
+    <string name="confirm_delete_title">Kaydedilen Teklif Silinsin mi?</string>
+    <string name="confirm_delete_body">%1$s yerel teklif geçmişinden kaldırılsın mı?</string>
+    <string name="btn_confirm_delete">Sil</string>
+    <string name="btn_cancel">İptal</string>
+
+    <string name="sheet_settings_title">Atölye Ayarları ve Senkronizasyon</string>
+    <string name="label_shop_name">Atölye / Şirket Adı</string>
+    <string name="label_default_units">Görüntüleme Birimleri</string>
+    <string name="label_theme_mode">Görünüm</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="label_dynamic_color">Material You Dinamik Renk</string>
+    <string name="section_cloud_sync">Çoklu Cihaz Bulut Senkronizasyonu</string>
+    <string name="btn_google_sign_in">Google ile Giriş Yap</string>
+    <string name="btn_sign_out">Çıkış Yap</string>
+    <string name="btn_sync_now">Teklifleri Şimdi Senkronize Et</string>
+    <string name="cloud_signed_in_as">Giriş yapıldı: %1$s</string>
+    <string name="cloud_signed_out">Çevrimdışı mod — atölye tekliflerini yedeklemek için isteğe bağlı olarak giriş yapın.</string>
+    <string name="cloud_signed_in_fallback">Google Hesabı</string>
+    <string name="section_subscription">VectorQuote Pro Lisansı</string>
+    <string name="btn_open_paywall">Pro Planları Gör</string>
+    <string name="label_debug_pro_preview">Geliştirici / Çevrimdışı Pro Önizlemesi</string>
+    <string name="label_debug_pro_desc">Çevrimdışı QA doğrulaması için Pro özellikleri yerel olarak açın.</string>
+
+    <string name="paywall_title">VectorQuote Pro\'ya Yükselt</string>
+    <string name="paywall_subtitle">Ticari teklif paketi, Gemini 2.5 Flash taslak analizcisi, parti yerleşimi &amp; bulut senkronizasyonu.</string>
+    <string name="paywall_plan_monthly">Aylık Pro</string>
+    <string name="paywall_plan_yearly">Yıllık Pro</string>
+    <string name="paywall_plan_lifetime">Ömür Boyu Atölye Lisansı</string>
+    <string name="paywall_best_value">EN İYİ DEĞER</string>
+    <string name="paywall_pending">Mağaza onayı bekleniyor…</string>
+    <string name="btn_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="btn_unlock_plan">Planı Seç</string>
+
+    <string name="msg_quote_saved">%1$s atölye geçmişine kaydedildi</string>
+    <string name="msg_pdf_generated">PDF teklifi oluşturuldu: %1$s</string>
+    <string name="msg_dxf_cleaned">Temizlenmiş DXF dışa aktarıldı: %1$s</string>
+    <string name="msg_file_too_large">Dosya 5 MB güvenlik sınırını aşıyor</string>
+    <string name="msg_parse_error">Dosyadan vektör öğeleri ayrıştırılamadı</string>
+</resources>

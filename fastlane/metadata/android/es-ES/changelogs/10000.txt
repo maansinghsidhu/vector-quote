@@ -1,0 +1,5 @@
+Lanzamiento inicial v1.0.0:
+- Inspector CAD DXF y SVG con detección de bucles abiertos
+- Cinemática de máquina, compensación de kerf y estimador de costos
+- Soporte para compartir archivos y widget de pantalla de inicio
+- Cotizaciones PDF Pro, exportación DXF limpia y análisis de bocetos por Gemini 2.5 Flash

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">最新矢量报价</string>
+    <string name="widget_description">显示您最近的 DXF 或 SVG 加工报价及机床循环时间。</string>
+    <string name="widget_open_canvas">打开 CAD 工作台</string>
+    <string name="shortcut_import_short">导入 DXF</string>
+    <string name="shortcut_import_long">导入 DXF 或 SVG 文件</string>
+    <string name="shortcut_ai_short">AI 草图</string>
+    <string name="shortcut_ai_long">AI 图纸报价</string>
+
+    <string name="cd_import_vector">导入 DXF 或 SVG</string>
+    <string name="cd_ai_sketch">AI 图纸草图报价</string>
+    <string name="cd_saved_quotes">已保存报价历史</string>
+    <string name="cd_settings">车间设置</string>
+    <string name="cd_fit_canvas">将几何图形适应屏幕</string>
+    <string name="cd_expand_estimator">切换报价单</string>
+    <string name="cd_cad_canvas">交互式平移和缩放矢量 CAD 画布</string>
+    <string name="cd_close_sheet">关闭</string>
+    <string name="cd_delete_quote">删除报价</string>
+    <string name="cd_decrease_qty">减少数量</string>
+    <string name="cd_increase_qty">增加数量</string>
+
+    <string name="badge_pro">专业版</string>
+    <string name="badge_free">免费版</string>
+    <string name="unit_mm">毫米</string>
+    <string name="unit_inch">英寸</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_cut">切割</string>
+    <string name="filter_engrave">雕刻</string>
+    <string name="filter_drill">钻孔</string>
+    <string name="chip_pierce_order">穿孔顺序</string>
+    <string name="chip_animate_path">追踪路径</string>
+    <string name="warning_open_loops">%1$d 个开放轮廓</string>
+    <string name="warning_duplicates">已剥离 %1$d 个重复元素</string>
+
+    <string name="hud_footprint">外形尺寸</string>
+    <string name="hud_cut_length">切割路径</string>
+    <string name="hud_pierces">穿孔次数</string>
+    <string name="hud_machine_time">循环时间</string>
+    <string name="hud_unit_price">单件报价</string>
+    <string name="hud_batch_total">批次总价</string>
+    <string name="action_expand_estimator">报价计算</string>
+    <string name="action_collapse_estimator">折叠</string>
+
+    <string name="tab_geometry">几何图形</string>
+    <string name="tab_machine">机床</string>
+    <string name="tab_quote">报价</string>
+
+    <string name="section_vector_health">轮廓健康度 &amp; 割缝补偿</string>
+    <string name="section_layers">矢量图层</string>
+    <string name="section_quick_samples">车间样件</string>
+    <string name="label_kerf_comp">割缝宽度补偿</string>
+    <string name="label_kerf_value">割缝余量: %1$.2f mm</string>
+    <string name="label_open_loops_ok">所有切割轮廓均已闭合</string>
+    <string name="label_layer_stats">%1$d 个图元 · %2$d 次穿孔</string>
+    <string name="sample_flange">法兰支架 (DXF)</string>
+    <string name="sample_gusset">角撑板开放轮廓 (DXF)</string>
+    <string name="sample_panel">控制面板 (SVG)</string>
+    <string name="btn_import_dxf_svg">打开 DXF / SVG 文件</string>
+
+    <string name="section_machine_preset">机床加工预设</string>
+    <string name="section_kinematics">梯形运动学</string>
+    <string name="section_time_breakdown">循环时间明细</string>
+    <string name="label_cut_feed">切割进给 (mm/min)</string>
+    <string name="label_acceleration">加速度 (mm/s²)</string>
+    <string name="label_pierce_delay">穿孔延时 (s)</string>
+    <string name="label_shop_rate">车间工时费 ($/hr)</string>
+    <string name="label_time_cut">切割运动</string>
+    <string name="label_time_engrave">雕刻</string>
+    <string name="label_time_drill">钻孔循环</string>
+    <string name="label_time_rapid">快速移动</string>
+    <string name="label_time_pierce">穿孔驻留</string>
+
+    <string name="section_material_spec">材料板材</string>
+    <string name="section_pricing_controls">定价 &amp; 批次控制</string>
+    <string name="section_cost_breakdown">分项成本汇总</string>
+    <string name="label_quantity">批次数量</string>
+    <string name="label_setup_fee">设置费 ($)</string>
+    <string name="label_margin_pct" formatted="false">利润率 (%)</string>
+    <string name="label_batch_nesting">Pro 批量排版套料</string>
+    <string name="label_nesting_summary">%1$d件/张 · %2$d张板材 · 利用率 %3$.0f%%</string>
+    <string name="label_cost_machine">机床运行工时</string>
+    <string name="label_cost_consumables">气体、电力 &amp; 刀具损耗</string>
+    <string name="label_cost_material">材料分摊</string>
+    <string name="label_cost_setup">分摊设置费</string>
+    <string name="label_gross_profit">预计毛利润</string>
+
+    <string name="btn_save_quote">保存报价</string>
+    <string name="btn_share_text">分享文本</string>
+    <string name="btn_export_csv">导出 CSV</string>
+    <string name="btn_export_pdf">PDF 报价单</string>
+    <string name="btn_export_dxf">清理 DXF</string>
+
+    <string name="sheet_import_title">导入矢量零件</string>
+    <string name="sheet_import_subtitle">加载 .dxf 或 .svg 文件、粘贴原始 CAD 标记，或测试车间样件。</string>
+    <string name="label_paste_vector">粘贴原始 DXF 或 SVG</string>
+    <string name="btn_parse_pasted">解析标记</string>
+
+    <string name="sheet_ai_title">AI 图纸估算器</string>
+    <string name="sheet_ai_subtitle">由 Gemini 2.5 Flash 提供支持 — 将车间草图或 RFQ 备注转化为尺寸和大致报价。</string>
+    <string name="btn_pick_sketch_photo">选择草图照片</string>
+    <string name="label_rfq_notes">RFQ 尺寸或材料备注</string>
+    <string name="hint_rfq_notes">例如 180x120mm 6061铝合金支架，6个M6孔</string>
+    <string name="btn_analyze_sketch">分析图纸</string>
+    <string name="btn_apply_ai_quote">应用至报价</string>
+    <string name="ai_offline_badge">离线预览估算</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 实时</string>
+
+    <string name="sheet_history_title">已保存的车间报价</string>
+    <string name="history_empty_title">暂无保存的报价</string>
+    <string name="history_empty_body">检查 DXF 或 SVG 文件并点击“保存报价”以在本地存储加工利润率。</string>
+    <string name="analytics_pro_title">车间利润分析</string>
+    <string name="analytics_summary">%1$d 个报价 · 平均利润率 %2$.1f%% · 总计 $%3$.2f</string>
+    <string name="confirm_delete_title">删除已保存的报价？</string>
+    <string name="confirm_delete_body">从本地报价历史中移除 %1$s？</string>
+    <string name="btn_confirm_delete">删除</string>
+    <string name="btn_cancel">取消</string>
+
+    <string name="sheet_settings_title">车间设置 &amp; 同步</string>
+    <string name="label_shop_name">车间 / 公司名称</string>
+    <string name="label_default_units">显示单位</string>
+    <string name="label_theme_mode">外观</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="label_dynamic_color">Material You 动态色彩</string>
+    <string name="section_cloud_sync">多设备云端同步</string>
+    <string name="btn_google_sign_in">使用 Google 账号登录</string>
+    <string name="btn_sign_out">退出登录</string>
+    <string name="btn_sync_now">立即同步报价</string>
+    <string name="cloud_signed_in_as">已登录: %1$s</string>
+    <string name="cloud_signed_out">离线模式 — 可选择登录以备份车间报价。</string>
+    <string name="cloud_signed_in_fallback">Google 账号</string>
+    <string name="section_subscription">VectorQuote 专业版许可</string>
+    <string name="btn_open_paywall">查看专业版方案</string>
+    <string name="label_debug_pro_preview">开发者 / 离线专业版预览</string>
+    <string name="label_debug_pro_desc">在本地解锁专业版功能以进行离线 QA 验证。</string>
+
+    <string name="paywall_title">升级至 VectorQuote 专业版</string>
+    <string name="paywall_subtitle">商业报价包、Gemini 2.5 Flash 图纸分析器、批量排版 &amp; 云端同步。</string>
+    <string name="paywall_plan_monthly">月度专业版</string>
+    <string name="paywall_plan_yearly">年度专业版</string>
+    <string name="paywall_plan_lifetime">永久车间许可</string>
+    <string name="paywall_best_value">超值推荐</string>
+    <string name="paywall_pending">正在等待应用商店确认…</string>
+    <string name="btn_restore_purchases">恢复购买</string>
+    <string name="btn_unlock_plan">选择方案</string>
+
+    <string name="msg_quote_saved">已将 %1$s 保存至车间历史</string>
+    <string name="msg_pdf_generated">已生成 PDF 报价单: %1$s</string>
+    <string name="msg_dxf_cleaned">已导出清理后的 DXF: %1$s</string>
+    <string name="msg_file_too_large">文件超过 5 MB 安全限制</string>
+    <string name="msg_parse_error">无法从文件中解析矢量图元</string>
+</resources>

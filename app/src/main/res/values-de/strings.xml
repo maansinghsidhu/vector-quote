@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">Neuestes Vektorangebot</string>
+    <string name="widget_description">Zeigt Ihr jüngstes DXF- oder SVG-Fertigungsangebot und die Maschinenzykluszeit an.</string>
+    <string name="widget_open_canvas">CAD-Arbeitsbereich öffnen</string>
+    <string name="shortcut_import_short">DXF importieren</string>
+    <string name="shortcut_import_long">DXF- oder SVG-Datei importieren</string>
+    <string name="shortcut_ai_short">KI-Skizze</string>
+    <string name="shortcut_ai_long">KI-Bauplanangebot</string>
+
+    <string name="cd_import_vector">DXF oder SVG importieren</string>
+    <string name="cd_ai_sketch">KI-Skizzen-Bauplanangebot</string>
+    <string name="cd_saved_quotes">Gespeicherter Angebotsverlauf</string>
+    <string name="cd_settings">Werkstatteinstellungen</string>
+    <string name="cd_fit_canvas">Geometrie an Bildschirm anpassen</string>
+    <string name="cd_expand_estimator">Kalkulationstabelle umschalten</string>
+    <string name="cd_cad_canvas">Interaktive CAD-Vektorenleinwand mit Schwenken und Zoom</string>
+    <string name="cd_close_sheet">Schließen</string>
+    <string name="cd_delete_quote">Angebot löschen</string>
+    <string name="cd_decrease_qty">Menge verringern</string>
+    <string name="cd_increase_qty">Menge erhöhen</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREI</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">in</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_cut">Schneiden</string>
+    <string name="filter_engrave">Gravieren</string>
+    <string name="filter_drill">Bohren</string>
+    <string name="chip_pierce_order">Einstechreihenfolge</string>
+    <string name="chip_animate_path">Pfad verfolgen</string>
+    <string name="warning_open_loops">%1$d offene(r) Bogen/Schleife</string>
+    <string name="warning_duplicates">%1$d Duplikat(e) entfernt</string>
+
+    <string name="hud_footprint">Abmessungen</string>
+    <string name="hud_cut_length">Schnittpfad</string>
+    <string name="hud_pierces">Einstiche</string>
+    <string name="hud_machine_time">Zykluszeit</string>
+    <string name="hud_unit_price">Stückpreis</string>
+    <string name="hud_batch_total">Chargensumme</string>
+    <string name="action_expand_estimator">Kalkulator</string>
+    <string name="action_collapse_estimator">Einklappen</string>
+
+    <string name="tab_geometry">Geometrie</string>
+    <string name="tab_machine">Maschine</string>
+    <string name="tab_quote">Angebot</string>
+
+    <string name="section_vector_health">Konturprüfung &amp; Schnittfuge</string>
+    <string name="section_layers">Vektorebenen</string>
+    <string name="section_quick_samples">Werkstatt-Beispielteile</string>
+    <string name="label_kerf_comp">Schnittfugenkompensation (Kerf)</string>
+    <string name="label_kerf_value">Schnittfugenzugabe: %1$.2f mm</string>
+    <string name="label_open_loops_ok">Alle Schnittkonturen sind geschlossen</string>
+    <string name="label_layer_stats">%1$d Elemente · %2$d Einstiche</string>
+    <string name="sample_flange">Flanschhalterung (DXF)</string>
+    <string name="sample_gusset">Versteifungsblech offen (DXF)</string>
+    <string name="sample_panel">Bedienfeld (SVG)</string>
+    <string name="btn_import_dxf_svg">DXF / SVG-Datei öffnen</string>
+
+    <string name="section_machine_preset">Maschinenprozess-Voreinstellung</string>
+    <string name="section_kinematics">Trapezkinematik</string>
+    <string name="section_time_breakdown">Zykluszeitaufteilung</string>
+    <string name="label_cut_feed">Schnittvorschub (mm/min)</string>
+    <string name="label_acceleration">Beschleunigung (mm/s²)</string>
+    <string name="label_pierce_delay">Einstichverzögerung (s)</string>
+    <string name="label_shop_rate">Stundensatz der Werkstatt ($/h)</string>
+    <string name="label_time_cut">Schnittbewegung</string>
+    <string name="label_time_engrave">Gravur</string>
+    <string name="label_time_drill">Bohrzyklen</string>
+    <string name="label_time_rapid">Eilgang</string>
+    <string name="label_time_pierce">Einstichverweilzeit</string>
+
+    <string name="section_material_spec">Materialtafel</string>
+    <string name="section_pricing_controls">Preise &amp; Chargensteuerung</string>
+    <string name="section_cost_breakdown">Detaillierte Kostenübersicht</string>
+    <string name="label_quantity">Chargengröße</string>
+    <string name="label_setup_fee">Rüstgebühr ($)</string>
+    <string name="label_margin_pct" formatted="false">Gewinnmarge (%)</string>
+    <string name="label_batch_nesting">Pro-Plattennestung</string>
+    <string name="label_nesting_summary">%1$d/Platte · %2$d Platte(n) · %3$.0f%% genutzt</string>
+    <string name="label_cost_machine">Maschinenlaufzeit</string>
+    <string name="label_cost_consumables">Gas, Strom &amp; Verschleiß</string>
+    <string name="label_cost_material">Materialanteil</string>
+    <string name="label_cost_setup">Amortisiertes Rüsten</string>
+    <string name="label_gross_profit">Gesch. Bruttogewinn</string>
+
+    <string name="btn_save_quote">Angebot speichern</string>
+    <string name="btn_share_text">Text teilen</string>
+    <string name="btn_export_csv">CSV exportieren</string>
+    <string name="btn_export_pdf">PDF-Angebot</string>
+    <string name="btn_export_dxf">Sauberes DXF</string>
+
+    <string name="sheet_import_title">Vektorteil importieren</string>
+    <string name="sheet_import_subtitle">Laden Sie eine .dxf- oder .svg-Datei, fügen Sie CAD-Code ein oder testen Sie ein Muster.</string>
+    <string name="label_paste_vector">Roh-DXF oder SVG einfügen</string>
+    <string name="btn_parse_pasted">Markup analysieren</string>
+
+    <string name="sheet_ai_title">KI-Bauplankalkulator</string>
+    <string name="sheet_ai_subtitle">Angetrieben durch Gemini 2.5 Flash — verwandeln Sie Skizzen oder RFQ-Notizen in Maße und Angebote.</string>
+    <string name="btn_pick_sketch_photo">Skizzenfoto auswählen</string>
+    <string name="label_rfq_notes">RFQ-Abmessungen oder Materialhinweise</string>
+    <string name="hint_rfq_notes">z. B. 180x120mm Alu 6061 Halterung, 6 M6 Löcher</string>
+    <string name="btn_analyze_sketch">Bauplan analysieren</string>
+    <string name="btn_apply_ai_quote">Auf Kalkulator anwenden</string>
+    <string name="ai_offline_badge">Offline-Vorschätzung</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+
+    <string name="sheet_history_title">Gespeicherte Angebote</string>
+    <string name="history_empty_title">Keine Angebote gespeichert</string>
+    <string name="history_empty_body">Prüfen Sie eine DXF/SVG-Datei und tippen Sie auf Angebot speichern, um Margen zu sichern.</string>
+    <string name="analytics_pro_title">Werkstatt-Margenanalyse</string>
+    <string name="analytics_summary">%1$d Angebote · Durchschn. Marge %2$.1f%% · Gesamt $%3$.2f</string>
+    <string name="confirm_delete_title">Gespeichertes Angebot löschen?</string>
+    <string name="confirm_delete_body">%1$s aus dem lokalen Angebotsverlauf entfernen?</string>
+    <string name="btn_confirm_delete">Löschen</string>
+    <string name="btn_cancel">Abbrechen</string>
+
+    <string name="sheet_settings_title">Werkstatteinstellungen &amp; Sync</string>
+    <string name="label_shop_name">Werkstatt- / Firmenname</string>
+    <string name="label_default_units">Anzeigeeinheiten</string>
+    <string name="label_theme_mode">Erscheinungsbild</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="label_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="section_cloud_sync">Geräteübergreifende Cloud-Synchronisierung</string>
+    <string name="btn_google_sign_in">Mit Google anmelden</string>
+    <string name="btn_sign_out">Abmelden</string>
+    <string name="btn_sync_now">Angebote jetzt synchronisieren</string>
+    <string name="cloud_signed_in_as">Angemeldet als: %1$s</string>
+    <string name="cloud_signed_out">Offline-Modus — optional anmelden, um Angebote zu sichern.</string>
+    <string name="cloud_signed_in_fallback">Google-Konto</string>
+    <string name="section_subscription">VectorQuote Pro-Lizenz</string>
+    <string name="btn_open_paywall">Pro-Pläne anzeigen</string>
+    <string name="label_debug_pro_preview">Entwickler- / Offline-Pro-Vorschau</string>
+    <string name="label_debug_pro_desc">Schalten Sie Pro-Funktionen lokal für QA-Tests frei.</string>
+
+    <string name="paywall_title">Auf VectorQuote Pro upgraden</string>
+    <string name="paywall_subtitle">Kommerzielles Angebotspaket, Gemini 2.5 Flash Bauplananalysator, Nesting &amp; Cloud-Sync.</string>
+    <string name="paywall_plan_monthly">Monatliches Pro</string>
+    <string name="paywall_plan_yearly">Jährliches Pro</string>
+    <string name="paywall_plan_lifetime">Lebenslange Werkstattlizenz</string>
+    <string name="paywall_best_value">BESTER WERT</string>
+    <string name="paywall_pending">Kauf wartet auf Bestätigung durch den Store…</string>
+    <string name="btn_restore_purchases">Käufe wiederherstellen</string>
+    <string name="btn_unlock_plan">Plan auswählen</string>
+
+    <string name="msg_quote_saved">%1$s im Werkstattverlauf gespeichert</string>
+    <string name="msg_pdf_generated">PDF-Angebot generiert: %1$s</string>
+    <string name="msg_dxf_cleaned">Sauberes DXF exportiert: %1$s</string>
+    <string name="msg_file_too_large">Datei überschreitet das Sicherheitslimit von 5 MB</string>
+    <string name="msg_parse_error">Vektorelemente konnten nicht aus der Datei gelesen werden</string>
+</resources>

@@ -1,0 +1,5 @@
+Rilis v1.0.0 awal:
+- Inspektur CAD DXF & SVG pan/zoom spasial dengan lingkaran terbuka dan deteksi segmen duplikat
+- Kinematika mesin trapesium, kompensasi kerf, dan estimator biaya lembar material
+- Dukungan target bagikan & buka-dengan untuk lampiran .dxf/.svg ditambah widget Glance layar beranda
+- Kutipan fabrikasi PDF Pro, ekspor DXF bersih, nesting batch, penganalisis sketsa Gemini 2.5 Flash, dan sinkronisasi cloud

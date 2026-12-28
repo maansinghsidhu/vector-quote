@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VectorQuote</string>
+    <string name="widget_title">Dernier devis vectoriel</string>
+    <string name="widget_description">Affiche votre devis de fabrication DXF ou SVG le plus récent et le temps de cycle machine.</string>
+    <string name="widget_open_canvas">Ouvrir l\'atelier CAD</string>
+    <string name="shortcut_import_short">Importer DXF</string>
+    <string name="shortcut_import_long">Importer un fichier DXF ou SVG</string>
+    <string name="shortcut_ai_short">Croquis IA</string>
+    <string name="shortcut_ai_long">Devis par plan IA</string>
+
+    <string name="cd_import_vector">Importer DXF ou SVG</string>
+    <string name="cd_ai_sketch">Devis de croquis par plan IA</string>
+    <string name="cd_saved_quotes">Historique des devis enregistrés</string>
+    <string name="cd_settings">Paramètres de l\'atelier</string>
+    <string name="cd_fit_canvas">Ajuster la géométrie à l\'écran</string>
+    <string name="cd_expand_estimator">Basculer la feuille d\'estimation</string>
+    <string name="cd_cad_canvas">Canevas CAD vectoriel interactif avec panoramique et zoom</string>
+    <string name="cd_close_sheet">Fermer</string>
+    <string name="cd_delete_quote">Supprimer le devis</string>
+    <string name="cd_decrease_qty">Diminuer la quantité</string>
+    <string name="cd_increase_qty">Augmenter la quantité</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATUIT</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_inch">po</string>
+    <string name="filter_all">Tout</string>
+    <string name="filter_cut">Découpe</string>
+    <string name="filter_engrave">Gravure</string>
+    <string name="filter_drill">Perçage</string>
+    <string name="chip_pierce_order">Ordre de perçage</string>
+    <string name="chip_animate_path">Tracer le chemin</string>
+    <string name="warning_open_loops">%1$d boucle(s) ouverte(s)</string>
+    <string name="warning_duplicates">%1$d doublon(s) supprimé(s)</string>
+
+    <string name="hud_footprint">Dimensions</string>
+    <string name="hud_cut_length">Chemin de coupe</string>
+    <string name="hud_pierces">Perçages</string>
+    <string name="hud_machine_time">Temps de cycle</string>
+    <string name="hud_unit_price">Prix unitaire</string>
+    <string name="hud_batch_total">Total du lot</string>
+    <string name="action_expand_estimator">Estimateur</string>
+    <string name="action_collapse_estimator">Réduire</string>
+
+    <string name="tab_geometry">Géométrie</string>
+    <string name="tab_machine">Machine</string>
+    <string name="tab_quote">Devis</string>
+
+    <string name="section_vector_health">Intégrité du contour &amp; Kerf</string>
+    <string name="section_layers">Calques vectoriels</string>
+    <string name="section_quick_samples">Pièces d\'échantillon d\'atelier</string>
+    <string name="label_kerf_comp">Compensation de largeur de kerf</string>
+    <string name="label_kerf_value">Tolérance de kerf : %1$.2f mm</string>
+    <string name="label_open_loops_ok">Tous les contours de coupe sont fermés</string>
+    <string name="label_layer_stats">%1$d entités · %2$d perçages</string>
+    <string name="sample_flange">Support de bride (DXF)</string>
+    <string name="sample_gusset">Gousset à boucle ouverte (DXF)</string>
+    <string name="sample_panel">Panneau de contrôle (SVG)</string>
+    <string name="btn_import_dxf_svg">Ouvrir un fichier DXF / SVG</string>
+
+    <string name="section_machine_preset">Préréglage du processus machine</string>
+    <string name="section_kinematics">Cinématique trapézoïdale</string>
+    <string name="section_time_breakdown">Répartition du temps de cycle</string>
+    <string name="label_cut_feed">Avance de coupe (mm/min)</string>
+    <string name="label_acceleration">Accélération (mm/s²)</string>
+    <string name="label_pierce_delay">Délai de perçage (s)</string>
+    <string name="label_shop_rate">Taux horaire de l\'atelier ($/h)</string>
+    <string name="label_time_cut">Mouvement de coupe</string>
+    <string name="label_time_engrave">Gravure</string>
+    <string name="label_time_drill">Cycles de perçage</string>
+    <string name="label_time_rapid">Déplacement rapide</string>
+    <string name="label_time_pierce">Attente de perçage</string>
+
+    <string name="section_material_spec">Feuille de matière</string>
+    <string name="section_pricing_controls">Tarification &amp; contrôles de lot</string>
+    <string name="section_cost_breakdown">Résumé détaillé des coûts</string>
+    <string name="label_quantity">Quantité du lot</string>
+    <string name="label_setup_fee">Frais de configuration ($)</string>
+    <string name="label_margin_pct" formatted="false">Marge bénéficiaire (%)</string>
+    <string name="label_batch_nesting">Imbrication de tôles Pro</string>
+    <string name="label_nesting_summary">%1$d/tôle · %2$d tôle(s) · %3$.0f%% utilisé</string>
+    <string name="label_cost_machine">Temps machine</string>
+    <string name="label_cost_consumables">Gaz, énergie &amp; usure</string>
+    <string name="label_cost_material">Part de matière</string>
+    <string name="label_cost_setup">Configuration amortie</string>
+    <string name="label_gross_profit">Bénéfice brut est.</string>
+
+    <string name="btn_save_quote">Enregistrer le devis</string>
+    <string name="btn_share_text">Partager le texte</string>
+    <string name="btn_export_csv">Exporter en CSV</string>
+    <string name="btn_export_pdf">Devis PDF</string>
+    <string name="btn_export_dxf">DXF nettoyé</string>
+
+    <string name="sheet_import_title">Importer une pièce vectorielle</string>
+    <string name="sheet_import_subtitle">Chargez un fichier .dxf ou .svg, collez du code CAD ou testez un échantillon.</string>
+    <string name="label_paste_vector">Coller le DXF ou SVG brut</string>
+    <string name="btn_parse_pasted">Analyser le code</string>
+
+    <string name="sheet_ai_title">Estimateur de plans par IA</string>
+    <string name="sheet_ai_subtitle">Propulsé par Gemini 2.5 Flash — transformez des croquis en dimensions et devis approximatifs.</string>
+    <string name="btn_pick_sketch_photo">Choisir la photo du croquis</string>
+    <string name="label_rfq_notes">Dimensions RFQ ou notes de matière</string>
+    <string name="hint_rfq_notes">ex. Support alu 6061 180x120mm, 6 trous M6</string>
+    <string name="btn_analyze_sketch">Analyser le plan</string>
+    <string name="btn_apply_ai_quote">Appliquer à l\'estimateur</string>
+    <string name="ai_offline_badge">Estimation hors ligne</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash en direct</string>
+
+    <string name="sheet_history_title">Devis enregistrés</string>
+    <string name="history_empty_title">Aucun devis enregistré</string>
+    <string name="history_empty_body">Inspectez un fichier DXF ou SVG et appuyez sur Enregistrer le devis pour stocker les marges.</string>
+    <string name="analytics_pro_title">Analyse des marges de l\'atelier</string>
+    <string name="analytics_summary">%1$d devis · Marge moy. %2$.1f%% · Total $%3$.2f</string>
+    <string name="confirm_delete_title">Supprimer le devis enregistré ?</string>
+    <string name="confirm_delete_body">Retirer %1$s de l\'historique des devis locaux ?</string>
+    <string name="btn_confirm_delete">Supprimer</string>
+    <string name="btn_cancel">Annuler</string>
+
+    <string name="sheet_settings_title">Paramètres de l\'atelier &amp; Sync</string>
+    <string name="label_shop_name">Nom de l\'atelier / entreprise</string>
+    <string name="label_default_units">Unités d\'affichage</string>
+    <string name="label_theme_mode">Apparence</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="label_dynamic_color">Couleur dynamique Material You</string>
+    <string name="section_cloud_sync">Synchronisation cloud multi-appareil</string>
+    <string name="btn_google_sign_in">Se connecter avec Google</string>
+    <string name="btn_sign_out">Se déconnecter</string>
+    <string name="btn_sync_now">Synchroniser les devis maintenant</string>
+    <string name="cloud_signed_in_as">Connecté en tant que : %1$s</string>
+    <string name="cloud_signed_out">Mode hors ligne — connectez-vous pour sauvegarder vos devis.</string>
+    <string name="cloud_signed_in_fallback">Compte Google</string>
+    <string name="section_subscription">Licence VectorQuote Pro</string>
+    <string name="btn_open_paywall">Voir les offres Pro</string>
+    <string name="label_debug_pro_preview">Aperçu Pro développeur / hors ligne</string>
+    <string name="label_debug_pro_desc">Débloquez les fonctionnalités Pro localement pour les tests QA.</string>
+
+    <string name="paywall_title">Passer à VectorQuote Pro</string>
+    <string name="paywall_subtitle">Pack de devis commercial, analyseur de plans Gemini 2.5 Flash, imbrication &amp; cloud.</string>
+    <string name="paywall_plan_monthly">Pro mensuel</string>
+    <string name="paywall_plan_yearly">Pro annuel</string>
+    <string name="paywall_plan_lifetime">Licence d\'atelier à vie</string>
+    <string name="paywall_best_value">MEILLEURE VALEUR</string>
+    <string name="paywall_pending">Achat en attente de confirmation par le store…</string>
+    <string name="btn_restore_purchases">Restaurer les achats</string>
+    <string name="btn_unlock_plan">Sélectionner l\'offre</string>
+
+    <string name="msg_quote_saved">%1$s enregistré dans l\'historique de l\'atelier</string>
+    <string name="msg_pdf_generated">Devis PDF généré : %1$s</string>
+    <string name="msg_dxf_cleaned">DXF nettoyé exporté : %1$s</string>
+    <string name="msg_file_too_large">Le fichier dépasse la limite de sécurité de 5 Mo</string>
+    <string name="msg_parse_error">Impossible d\'analyser les entités vectorielles du fichier</string>
+</resources>

@@ -1,0 +1,16 @@
+VectorQuote transforme n'importe quel fichier DXF ou SVG en devis instantané de découpe laser, plasma ou fraisage CNC directement sur votre téléphone : 100 % hors ligne, sans publicité et sans inscription obligatoire.
+
+INSPECTIONNEZ LES FICHIERS CAD À L'ATELIER
+- Ouvrez les fichiers .dxf et .svg directement depuis vos e-mails, WhatsApp ou gestionnaire de fichiers.
+- Canevas CAD tactile avec panoramique et zoom accélérés matériellement.
+- Détection automatique des contours ouverts avec halos de tolérance, suppression des doublons et ordre de perçage.
+
+CINÉMATIQUE & COMPENSATION DE KERF
+- Estimation du temps de cycle avec accélération trapézoïdale et ralentissement dans les angles.
+- Compensation de largeur de kerf pour les boucles fermées et coûts des consommables.
+- Préréglages personnalisables pour laser CO2, laser fibre, routeur et plasma CNC.
+
+OUTILS PROFESSIONNELS D'ATELIER
+- Générez des devis PDF professionnels avec miniature et exportez des fichiers DXF nettoyés.
+- Analysez des croquis d'atelier ou notes RFQ avec Gemini 2.5 Flash pour estimer les dimensions.
+- Imbrication de tôles pour lots multiples et synchronisation cloud optionnelle.

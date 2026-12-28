@@ -1,0 +1,5 @@
+Lançamento inicial v1.0.0:
+- Inspetor CAD DXF e SVG com detecção de loops abertos
+- Cinemática de máquina, compensação de kerf e estimador de custos
+- Suporte para compartilhamento e widget de tela inicial
+- Cotações PDF Pro, exportação DXF limpa e análise de esboços via Gemini 2.5 Flash

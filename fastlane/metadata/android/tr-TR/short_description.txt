@@ -1,0 +1,1 @@
+DXF/SVG kesim uzunluğu, açık kontur, delme süresi ve CNC/lazer maliyet hesabı.
