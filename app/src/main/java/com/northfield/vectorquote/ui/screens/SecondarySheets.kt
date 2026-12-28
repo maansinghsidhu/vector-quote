@@ -729,6 +729,7 @@ private fun ModalSheetHeader(title: String, onClose: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PaywallPlanCard(
     title: String,
